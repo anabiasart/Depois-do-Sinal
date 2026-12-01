@@ -5821,6 +5821,21 @@ function renderEntrelinhasIdentity(app) {
     frame.className = 'bloom-stage';
     scene.before(frame);
     frame.append(scene, dialog);
+    // A camera crop changes only the displayed SVG, never the original art.
+    const actor = scene.querySelector('.sprite > svg.bloom-full-body');
+    if (actor) {
+        const view = actor.getAttribute('viewBox')?.trim().split(/\s+/).map(Number);
+        if (view?.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
+            const [x,y,w,h] = view;
+            const mood = actor.dataset.mood;
+            const fraction = mood === 'annoyed' || mood === 'shy' ? .49 : .60;
+            actor.setAttribute('viewBox', [x,y,w,h*fraction].join(' '));
+            actor.setAttribute('preserveAspectRatio','xMidYMin meet');
+            actor.classList.add('bloom-dialogue-crop');
+            scene.classList.add('bloom-camera-medium');
+        }
+    }
+    if (scene.querySelector('.sprite.protagonist')) scene.classList.add('bloom-camera-protagonist');
     const controls = document.createElement('div');
     controls.className = 'bloom-controls';
     const next = dialog.querySelector('.nextrow');

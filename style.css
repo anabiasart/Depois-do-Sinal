@@ -4870,3 +4870,44 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
  .bp90 .bpnavbtn { min-height:44px; }
 }
 @media(prefers-reduced-motion:reduce) { .bloom-cover *, .bloom-shell *,#modal * { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+
+/* Dialogue camera: reserve space for controls; the stage must not grow beyond the viewport. */
+.shell12.bell-editorial.bloom-shell .main:has(> .bloom-stage) { overflow:hidden; }
+.shell12.bell-editorial.bloom-shell .main > .episode { flex:0 0 auto; }
+.shell12.bell-editorial.bloom-shell .main > .bloom-stage {
+    display:grid; grid-template-rows:minmax(0,1fr) auto;
+    flex:1 1 0; min-height:0; height:auto; overflow:hidden;
+}
+.shell12.bell-editorial.bloom-shell .bloom-stage > .scene {
+    height:100%; min-height:0; max-height:none; flex:none; overflow:hidden;
+}
+.shell12.bell-editorial.bloom-shell .bloom-stage > .dialog {
+    box-sizing:border-box; min-height:0; max-height:48dvh;
+    margin:0; padding:clamp(12px,1.5vw,22px);
+    border-radius:0 0 var(--bloom-radius) var(--bloom-radius);
+    overflow-y:auto; overscroll-behavior:contain;
+}
+.bloom-shell .bloom-stage .dialog p { margin:6px 0 10px; }
+.bloom-shell .bloom-controls { margin-top:6px; }
+.bloom-shell .bloom-stage .scene.bloom-camera-medium .sprite:has(.bloom-dialogue-crop) {
+    height:100%; bottom:0; width:auto; max-width:94%;
+    display:flex; align-items:flex-end; justify-content:center;
+}
+.bloom-shell .scene.bloom-camera-medium .bloom-dialogue-crop {
+    height:100%!important; width:auto!important; max-width:100%;
+    overflow:hidden; filter:saturate(.95) drop-shadow(0 3px 6px #30263026);
+}
+.bloom-shell .scene.bloom-camera-medium .bg { filter:brightness(.94) saturate(.9); }
+.bloom-shell .scene.bloom-camera-medium:after { pointer-events:none; }
+.shell12.bell-editorial.bloom-shell .bell-rail-brand { display:none; }
+.shell12.bell-editorial.bloom-shell .rail12 { padding-top:12px; }
+@media(max-width:767px) {
+    .shell12.bell-editorial.bloom-shell .main > .bloom-stage { border-radius:0; }
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { max-height:55dvh; padding:10px 12px; border-radius:0; }
+    .bloom-shell .bloom-stage .dialog p { font-size:16px; line-height:1.45; }
+    .bloom-shell .bloom-stage .choice { min-height:42px; }
+}
+@media(max-height:480px) and (orientation:landscape) {
+    .shell12.bell-editorial.bloom-shell .main > .bloom-stage { grid-template-columns:minmax(0,1fr) minmax(260px,44%); grid-template-rows:minmax(0,1fr); }
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { max-height:none; border-radius:0; }
+}
