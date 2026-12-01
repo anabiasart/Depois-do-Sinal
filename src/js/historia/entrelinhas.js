@@ -139,7 +139,7 @@ function renderEntrelinhasIdentity(app) {
     if (group) group.insertAdjacentHTML('beforeend', '<button data-act="entreArchive"><svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v4H4z M5 10h14v11H5z M9 14h6"/></svg><span>Arquivo</span></button>');
     nav.querySelector('[data-act="sound"]')?.remove();
     const more = nav.querySelector('.bell-nav-more');
-    if (more) more.open = true;
+    if (more) more.open = bellMore43;
 
     const quick = document.createElement('nav');
     quick.className = 'bloom-mobile-nav';
@@ -170,7 +170,7 @@ function renderEntrelinhasIdentity(app) {
     controls.className = 'bloom-controls';
     const next = dialog.querySelector('.nextrow');
     if (next) controls.append(next);
-    controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="saves">Salvar</button><button class="soft" data-act="history12">Histórico</button>');
+    controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="history12">Histórico</button>');
     dialog.append(controls);
 }
 

@@ -9,7 +9,7 @@ function sprite(id,mood='neutral',custom=null){
      const [data,w,h] = art;
      if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
        const actual = pack?.[pose] ? pose : 'neutral';
-       return sheetSprite({[actual]:[data,w,h],neutral:[data,w,h]},actual,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
+       return sheetSprite({[actual]:[data,w,h],neutral:[data,w,h]},actual,chars[id].name,'anime-sprite mood-sprite bloom-full-body').replace('role="img"', 'data-character="'+id+'" role="img"');
      }
    }
  }
