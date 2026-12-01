@@ -4716,3 +4716,18 @@ body:has(.bloom-shell) #modal .bppanel { background:#e9e0f1; color:#40364d; }
     .shell12.bell-editorial.bloom-shell .layout,.shell12.bell-editorial.bloom-shell.story-focus .layout { grid-template-columns:170px minmax(0,1fr) !important; }
 }
 @media(prefers-reduced-motion:reduce) { .bloom-shell * { scroll-behavior:auto !important; } }
+
+/* Signature: one scrolling panel, no overlapping save footer. */
+#modal .panel:has(.signature83) .studiofoot8 {
+    position: static !important;
+    inset: auto !important;
+    margin-top: 20px;
+    background: transparent;
+    z-index: auto;
+    padding: 14px 0 4px;
+}
+#modal .panel:has(.signature83) .fashionmirror9 { position: static; }
+#modal .panel:has(.signature83) .fashioncatalog9 { max-height: none; overflow: visible; }
+@media (max-width: 700px) {
+    #modal .panel:has(.signature83) .studiofoot8 .primary { width: 100%; }
+}
