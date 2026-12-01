@@ -160,3 +160,43 @@ body:has(.bloom-shell) #modal .bppanel { background:#e9e0f1; color:#40364d; }
 @media (max-width: 700px) {
     #modal .panel:has(.signature83) .studiofoot8 .primary { width: 100%; }
 }
+
+/* Bloom Lab 05: consistent editorial surfaces and readable controls. */
+#modal .panel:has(.signature83) { scroll-padding-top:70px; }
+#modal .signature83 { gap:clamp(14px,2vw,26px); }
+#modal .signature83 .mirrorart9 { height:clamp(260px,48dvh,520px); background:radial-gradient(ellipse at 50% 30%,#fff8f5,#eadbe6); }
+#modal .signature83 .mirrorart9.bg9-night { background:radial-gradient(ellipse,#8b778e,#393044); }
+#modal .signature83 .mirrorart9.bg9-garden { background:radial-gradient(ellipse,#f4f2e1,#cfdecf); }
+#modal .signature83 .caption83 { padding:9px 0; }
+#modal .signature83 .fashiontabs9 { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+#modal .signature83 button.soft { min-height:38px; border-radius:8px; }
+#modal .signature83 button[aria-pressed="true"] { background:#e6d5e7; color:#51374f; border:1px solid #ad81a5; box-shadow:none; }
+#modal .signature83 .acc8 { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px; border-radius:12px; }
+#modal .signature83 .acc8.is-equipped { border-color:#bd99b7; background:#f6ecf4; }
+#modal .signature83 .accicon8 { width:56px; height:56px; display:grid; place-items:center; }
+#modal .signature83 .acc8 b { font-size:15px; line-height:1.3; }
+#modal .signature83 .acc8 small { line-height:1.45; }
+#modal .signature83 .filter9,#modal .signature83 .pose7 { justify-content:center; }
+#modal .signature83 .heading83 h3 { font-size:clamp(23px,3vw,32px); line-height:1.15; }
+#modal .signature83 .heading83 p { line-height:1.5; }
+#modal .signature83 .look83 { min-width:0; overflow:hidden; }
+#modal .signature83 .look83[aria-pressed="true"] { outline:2px solid #ad81a5; outline-offset:-2px; }
+#modal .panel:has(.signature83) .studiofoot8 { border-top:1px solid #d7c8e4; }
+.bloom-shell .bloom-stage .scene .sprite:has(.bloom-full-body) { height:100%; bottom:0; }
+.bloom-shell .bloom-stage .scene .sprite .bloom-full-body { max-width:100%; }
+.bloom-shell .portrait .bloom-full-body { transform:scale(2.6); transform-origin:50% 5%; }
+.bloom-shell button:focus-visible,#modal button:focus-visible { outline:2px solid #82629f; outline-offset:2px; }
+.bloom-shell .bloom-stage .dialog { backdrop-filter:none; }
+@media(max-width:767px) {
+  #modal .panel:has(.signature83) { scroll-padding-top:60px; }
+  #modal .signature83 { grid-template-columns:minmax(0,1fr); }
+  #modal .signature83 .mirrorart9 { height:clamp(240px,42dvh,380px); }
+  #modal .signature83 .fashiontabs9 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #modal .signature83 .fashiontabs9 button { white-space:normal; padding:7px 4px; }
+  #modal .signature83 .acc8 { grid-template-columns:46px minmax(0,1fr) auto; gap:8px; padding:9px; }
+  #modal .signature83 .accicon8 { width:46px; height:46px; }
+  #modal .signature83 .acc8 button { padding:6px 8px; }
+  #modal .signature83 .collection83 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bloom-shell .bloom-stage .choice { min-height:48px; }
+  .bloom-shell .bloom-stage .dialog { border-radius:12px; }
+}
