@@ -30,7 +30,7 @@ cover = function () {
             <div class="bell-cover-brand">${bellmontCrest43()}<span>COLÉGIO BELLMONT</span></div>
             <h1 class="bell-title">${bellmontTitle43()}</h1>
             <div class="bell-ornament" aria-hidden="true">✦</div>
-            <p class="bell-cover-line">Há coisas que só descobrimos<br>quando o colégio fica em silêncio.</p><div class="entre-cover-edition">BLOOM <span> / </span> TEMPORADA 01</div>
+            <p class="bell-cover-line">Há coisas que só descobrimos<br>quando o colégio fica em silêncio.</p><div class="entre-cover-edition">BLOOM 2.0 <span> / </span> TEMPORADA 01</div>
             <nav class="bell-cover-actions" aria-label="Menu inicial">
                 <button class="primary" data-act="new">Novo jogo ♡</button>
                 <button class="soft" data-act="continue" ${saved?'':'disabled'}>Continuar</button>
@@ -38,7 +38,7 @@ cover = function () {
                 <button class="soft" data-act="about">Sobre o jogo</button>
                 <button class="soft" data-act="import14">Importar progresso</button>
             </nav>
-            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18 · LAB 07</small>
+            <small class="bell-version">TEMPORADA 01 · BLOOM 2.0 · VISUAL EDITION</small>
         </div>
     </section>`;
 };
