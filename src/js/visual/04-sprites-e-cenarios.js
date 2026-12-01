@@ -1,5 +1,17 @@
 // sprites-e-cenarios | v0.14
 function sprite(id,mood='neutral',custom=null){
+ // Bloom Lab: use approved full-body art only when the requested expression exists.
+ if (!custom && chars[id]) {
+   const pose = moodAlias[mood] || mood;
+   const art = globalThis.bloomSpriteArt?.[id]?.[pose];
+   if (Array.isArray(art) && art.length === 3) {
+     const [data,w,h] = art;
+     if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
+       return sheetSprite({[pose]:[data,w,h]},pose,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
+     }
+   }
+ }
+
  if(!custom&&expressionArt[id]){return sheetSprite(expressionArt[id],mood,chars[id].name,'anime-sprite mood-sprite');}
  if(!custom&&animeArt[id]){const [data,w,h]=animeArt[id];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="anime-sprite" role="img" aria-label="${chars[id].name}"><image href="${mediaURL14(data,'image/webp')}" width="${w}" height="${h}"/></svg>`;}
  const c=custom||chars[id];if(!c)return '';const u='art'+(++spriteSerial),g=n=>`url(#${u}${n})`,girl=c.style==='girl';
