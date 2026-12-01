@@ -12,7 +12,7 @@ export default defineConfig({
             name: 'bellmont-classic-scripts',
             apply: 'build',
             generateBundle() {
-                for (const fileName of ['assets.js', 'game.js']) {
+                for (const fileName of ['assets.js', 'bloom-sprites.js', 'game.js']) {
                     this.emitFile({
                         type: 'asset',
                         fileName,

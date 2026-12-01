@@ -3,11 +3,12 @@ function sprite(id,mood='neutral',custom=null){
  // Bloom Lab: use approved full-body art only when the requested expression exists.
  if (!custom && chars[id]) {
    const pose = moodAlias[mood] || mood;
-   const art = globalThis.bloomSpriteArt?.[id]?.[pose];
+   const pack = globalThis.bloomSpriteArt?.[id];
+   const art = pack?.[pose] || pack?.neutral;
    if (Array.isArray(art) && art.length === 3) {
      const [data,w,h] = art;
      if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
-       return sheetSprite({[pose]:[data,w,h]},pose,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
+       return sheetSprite({[pose]:[data,w,h],neutral:[data,w,h]},pose,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
      }
    }
  }
