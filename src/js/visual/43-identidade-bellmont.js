@@ -9,10 +9,11 @@ function bellmontTitle43() {
 
 // A capa não precisa de um SVG intermediário para retratos rasterizados.
 function coverPortrait43(id, mood) {
-    const entry = expressionArt[id]?.[mood] || expressionArt[id]?.neutral || animeArt[id];
+    const pack = globalThis.bloomSpriteArt?.[id];
+    const entry = pack?.[mood] || pack?.neutral || expressionArt[id]?.[mood] || expressionArt[id]?.neutral || animeArt[id];
     if (!entry) return sprite(id,mood);
     const [data,w,h] = entry;
-    return `<img class="bell-portrait" src="${mediaURL14(data,'image/webp')}"
+    return `<img class="bell-portrait${pack?' bloom-cover-sprite':''}" src="${mediaURL14(data,'image/webp')}"
         width="${w}" height="${h}" style="--portrait-w:${w}px;--portrait-h:${h}px"
         alt="" decoding="async">`;
 }
@@ -37,7 +38,7 @@ cover = function () {
                 <button class="soft" data-act="about">Sobre o jogo</button>
                 <button class="soft" data-act="import14">Importar progresso</button>
             </nav>
-            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18</small>
+            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18 · LAB 05</small>
         </div>
     </section>`;
 };

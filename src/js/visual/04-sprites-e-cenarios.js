@@ -8,7 +8,8 @@ function sprite(id,mood='neutral',custom=null){
    if (Array.isArray(art) && art.length === 3) {
      const [data,w,h] = art;
      if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
-       return sheetSprite({[pose]:[data,w,h],neutral:[data,w,h]},pose,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
+       const actual = pack?.[pose] ? pose : 'neutral';
+       return sheetSprite({[actual]:[data,w,h],neutral:[data,w,h]},actual,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
      }
    }
  }
