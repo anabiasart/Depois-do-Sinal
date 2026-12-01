@@ -204,3 +204,25 @@ body:has(.bloom-shell) #modal .panelhead { background:#fcf8f9; }
  #modal .signature83 .acc8 { grid-template-columns:60px minmax(0,1fr); }
  #modal .signature83 .acc8 button { grid-column:2; justify-self:start; }
 }
+
+/* Unified full-body cast: stable scale, portrait crops and responsive ensemble. */
+.bloom-cover .bell-cast { inset:5% 1% 0 3%; display:flex; align-items:flex-end; justify-content:center; gap:0; }
+.bloom-cover .bell-hero { flex:1 1 0; min-width:0; height:94%; margin:0 -1%; }
+.bloom-cover .bell-hero:nth-child(even) { height:88%; }
+.bloom-cover .bell-portrait.bloom-cover-sprite { width:100%; height:100%; max-height:100%; max-width:100%; object-fit:contain; object-position:center bottom; }
+.bloom-shell .scene .sprite:has(.bloom-full-body) { height:100%; max-width:100%; }
+.actorart10:has(.bloom-full-body) { height:100%; }
+.portrait:has(.bloom-full-body) { overflow:hidden; }
+.portrait .bloom-full-body { transform:scale(2.6); transform-origin:50% 7%; }
+#modal .profilehero .profileart:has(.bloom-full-body) { height:clamp(280px,55dvh,520px); }
+#modal .panel .primary { min-height:44px; }
+.bloom-shell .bell-nav-group button:focus-visible,.bloom-mobile-nav button:focus-visible { outline:2px solid #8e4b69; outline-offset:-2px; }
+.bloom-shell .main > .map .places { gap:12px; }
+.bloom-shell .main > .map .place { border-radius:12px; overflow:hidden; }
+@media(max-width:767px){
+ .bloom-cover .bell-cast { inset:0 0 0; }
+ .bloom-cover .bell-hero { height:100%; }
+ .bloom-cover .bell-hero:nth-child(even) { height:93%; }
+ #modal .profilehero .profileart:has(.bloom-full-body) { height:clamp(240px,42dvh,420px); }
+ .bloom-mobile-nav button { min-height:52px; }
+}
