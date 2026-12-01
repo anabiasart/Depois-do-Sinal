@@ -38,7 +38,7 @@ cover = function () {
                 <button class="soft" data-act="about">Sobre o jogo</button>
                 <button class="soft" data-act="import14">Importar progresso</button>
             </nav>
-            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18 · LAB 05</small>
+            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18 · LAB 07</small>
         </div>
     </section>`;
 };

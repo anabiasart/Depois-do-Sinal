@@ -4,11 +4,13 @@ function sprite(id,mood='neutral',custom=null){
  if (!custom && chars[id]) {
    const pose = moodAlias[mood] || mood;
    const pack = globalThis.bloomSpriteArt?.[id];
-   const art = pack?.[pose] || pack?.neutral;
+   const aliases = {shy:'smile',tender:'smile',vulnerable:'neutral',surprise:'neutral'};
+   const actual = pack?.[pose] ? pose : pack?.[aliases[pose]] ? aliases[pose] : 'neutral';
+   const art = pack?.[actual];
    if (Array.isArray(art) && art.length === 3) {
      const [data,w,h] = art;
      if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
-       const actual = pack?.[pose] ? pose : 'neutral';
+       
        return sheetSprite({[actual]:[data,w,h],neutral:[data,w,h]},actual,chars[id].name,'anime-sprite mood-sprite bloom-full-body').replace('role="img"', 'data-character="'+id+'" role="img"');
      }
    }
