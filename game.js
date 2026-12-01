@@ -251,6 +251,18 @@ const animeArt={
 
 // sprites-e-cenarios | v0.14
 function sprite(id,mood='neutral',custom=null){
+ // Bloom Lab: use approved full-body art only when the requested expression exists.
+ if (!custom && chars[id]) {
+   const pose = moodAlias[mood] || mood;
+   const art = globalThis.bloomSpriteArt?.[id]?.[pose];
+   if (Array.isArray(art) && art.length === 3) {
+     const [data,w,h] = art;
+     if (typeof data === 'string' && data.startsWith('data:image/webp;base64,') && w > 0 && h > 0) {
+       return sheetSprite({[pose]:[data,w,h]},pose,chars[id].name,'anime-sprite mood-sprite bloom-full-body');
+     }
+   }
+ }
+
  if(!custom&&expressionArt[id]){return sheetSprite(expressionArt[id],mood,chars[id].name,'anime-sprite mood-sprite');}
  if(!custom&&animeArt[id]){const [data,w,h]=animeArt[id];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="anime-sprite" role="img" aria-label="${chars[id].name}"><image href="${mediaURL14(data,'image/webp')}" width="${w}" height="${h}"/></svg>`;}
  const c=custom||chars[id];if(!c)return '';const u='art'+(++spriteSerial),g=n=>`url(#${u}${n})`,girl=c.style==='girl';
@@ -820,6 +832,7 @@ function showPanel(title, content) {
 }
 
 function backModal(title) {
+    if (modalType === 'entrelinhas') return calendar12();
     if (modalType === 'profile') return modal('cast');
     if (modalType === 'phone') {
         if (app90 === 'feed' && storyOpen13) {
@@ -2223,9 +2236,9 @@ function swatches8(k,title){return `<div class="color8"><h3>${title}</h3><div cl
 function studio8(){const a=wallet8(context8()),l=draft.look,day=context8().episode||1;let content='';const tabs={clothes:'Roupas',beauty:'Beleza',accessory:'Acessórios',favorites:'Favoritos',shop:'BellShop'};
 if(tab8==='clothes')content=`<h3>Coleção Bellmont</h3><p class="hint">Cinco roupas ilustradas, disponíveis desde o início.</p><div class="grid8">${Object.entries(outfitNames7).map(([id,n])=>`<button class="outfit7 card8" data-act="outfit8" data-id="${id}" aria-pressed="${l.outfit===id}"><div>${avatar({...l,outfit:id,accessories:[]})}</div><b>${n}</b><small>${l.outfit===id?'Em uso':'Na coleção'}</small></button>`).join('')}</div>`;
 if(tab8==='beauty')content=swatches8('hair','Cor do cabelo')+swatches8('eyes','Cor dos olhos')+swatches8('skin','Tom de pele')+'<p class="hint">As cores são aplicadas em máscaras localizadas. Novos cortes de cabelo serão adicionados em uma atualização futura.</p>';
-if(tab8==='accessory'||tab8==='shop')content=`<h3>${tab8==='shop'?'BellShop • acessórios':'Sua coleção de acessórios'}</h3><p class="hint">${tab8==='shop'?'Ganhe 8 BellCoins por encontro principal e 35 por episódio concluído. Sem dinheiro real.':'Combine os detalhes de forma independente. Eles aparecem também nas cenas e memórias que usam o visual salvo.'}</p><div class="accgrid8">${Object.entries(accessories8).map(([id,v])=>{const owned=a.owned.includes(id),on=l.accessories.includes(id),locked=day<v.day;return `<div class="acc8"><div class="accicon8">${v.icon}</div><div><b>${v.name}</b><small>${v.desc}</small><small>${owned?'Na coleção':locked?'Disponível no episódio '+v.day:v.price+' BellCoins'}</small></div>${owned?`<button class="soft" data-act="acc8" data-id="${id}" aria-pressed="${on}">${on?'Retirar':'Usar'}</button>`:`<button class="soft" data-act="buy8" data-id="${id}" ${locked||a.coins<v.price?'disabled':''}>${locked?'Bloqueado':'Comprar'}</button>`}</div>`}).join('')}</div>`;
+if(tab8==='accessory'||tab8==='shop')content=`<h3>${tab8==='shop'?'BellShop • acessórios':'Sua coleção de acessórios'}</h3><p class="hint">${tab8==='shop'?'Modo livre: BellCoins ilimitados.':'Combine os detalhes de forma independente. Eles aparecem também nas cenas e memórias que usam o visual salvo.'}</p><div class="accgrid8">${Object.entries(accessories8).map(([id,v])=>{const owned=a.owned.includes(id),on=l.accessories.includes(id),locked=day<v.day;return `<div class="acc8"><div class="accicon8">${v.icon}</div><div><b>${v.name}</b><small>${v.desc}</small><small>${owned?'Na coleção':locked?'Disponível no episódio '+v.day:v.price+' BellCoins'}</small></div>${owned?`<button class="soft" data-act="acc8" data-id="${id}" aria-pressed="${on}">${on?'Retirar':'Usar'}</button>`:`<button class="soft" data-act="buy8" data-id="${id}" ${false?'disabled':''}>Comprar</button>`}</div>`}).join('')}</div>`;
 if(tab8==='favorites')content=`<h3>Meu catálogo de looks</h3><p class="hint">Salve até oito combinações completas, incluindo cores e acessórios.</p><div class="favform8"><input id="favname8" maxlength="30" placeholder="Nome do look"><button class="primary" data-act="savefav8" ${a.favorites.length>=8?'disabled':''}>Salvar favorito</button></div><div class="accgrid8">${a.favorites.map((f,i)=>`<div class="acc8"><div class="favportrait8">${avatar(f.look)}</div><div><b>${esc(f.name)}</b><small>${outfitNames7[f.look.outfit]||'Look'}</small></div><button class="soft" data-act="usefav8" data-i="${i}">Usar</button><button class="soft" data-act="delfav8" data-i="${i}" aria-label="Excluir ${esc(f.name)}">×</button></div>`).join('')||'<p class="hint">Nenhum favorito ainda.</p>'}</div>`;
-return `<div class="studiohead8"><span class="tag">Ateliê Bellmont • Coleção 01</span><span class="wallet8">✦ ${a.coins} BellCoins</span></div><div class="ward7 studio8"><div class="mirror7"><div class="avatar" id="avatar">${avatar(l,preview7)}</div><div class="looklabel8"><b>${outfitNames7[l.outfit]}</b><span>${poses7[preview7]}</span></div><div class="pose7">${Object.entries(poses7).map(([id,n])=>`<button class="soft" data-act="pose8" data-id="${id}" aria-pressed="${id===preview7}">${n}</button>`).join('')}</div><p class="hint">A expressão da prévia não altera a narrativa.</p></div><div class="fields">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="tabs7 tabs8">${Object.entries(tabs).map(([id,n])=>`<button class="soft" data-act="tab8" data-id="${id}" aria-pressed="${tab8===id}">${n}</button>`).join('')}</div>${content}</div></div>`;}
+return `<div class="studiohead8"><span class="tag">Ateliê Bellmont • Coleção 01</span><span class="wallet8">✦ ∞ BellCoins</span></div><div class="ward7 studio8"><div class="mirror7"><div class="avatar" id="avatar">${avatar(l,preview7)}</div><div class="looklabel8"><b>${outfitNames7[l.outfit]}</b><span>${poses7[preview7]}</span></div><div class="pose7">${Object.entries(poses7).map(([id,n])=>`<button class="soft" data-act="pose8" data-id="${id}" aria-pressed="${id===preview7}">${n}</button>`).join('')}</div><p class="hint">A expressão da prévia não altera a narrativa.</p></div><div class="fields">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="tabs7 tabs8">${Object.entries(tabs).map(([id,n])=>`<button class="soft" data-act="tab8" data-id="${id}" aria-pressed="${tab8===id}">${n}</button>`).join('')}</div>${content}</div></div>`;}
 drawWard7=function(){draft.look=cleanLook8(draft.look);const a=wallet8(context8());draft.look.accessories=draft.look.accessories.filter(id=>a.owned.includes(id));showPanel(modalType==='new'?'Crie sua protagonista':'Ateliê Bellmont',studio8()+`<div class="studiofoot8"><span class="hint">${modalType==='new'&&saved?'Novo jogo substitui o save atual.':'Seu visual é cosmético. Compras e favoritos são salvos ao usar o ateliê.'}</span><button class="primary" data-act="${modalType==='new'?'start':'wear'}">${modalType==='new'?'Começar a história':'Salvar visual'} ♡</button></div>`);document.querySelector('#modal .panel')?.classList.add('wide7','studioPanel8')};
 const modal8base=modal;
 modal=function(t){
@@ -2240,15 +2253,15 @@ modal=function(t){
 function renderWardrobeBalance() {
     if(state&&screen==='game'){
     const b=document.querySelector('.nav [data-act="wardrobe"]');
-    if(b)b.textContent='♙ Ateliê • '+wallet8(state).coins+' ✦'
+    if(b)b.textContent='♙ Ateliê • '+'∞ ✦'
   }
 }
 
 const cover8base=cover;cover=function(){return cover8base().replace(/Edição 0\.7[^<]*/,'Edição 0.8.1 • Estilo & Conexões')};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled||!draft||!['new','wardrobe'].includes(modalType))return;const k=b.dataset.act,id=b.dataset.id,i=Number(b.dataset.i),s=context8(),a=wallet8(s);if(!['tab8','outfit8','pose8','color8','acc8','buy8','savefav8','usefav8','delfav8'].includes(k))return;keepName8();if(k==='tab8')tab8=id;if(k==='outfit8'&&lookArt7[id])draft.look.outfit=id;if(k==='pose8'&&poses7[id])preview7=id;if(k==='color8'&&colors8[b.dataset.key]?.some(c=>c[0]===id))draft.look[b.dataset.key]=id;if(k==='acc8'&&a.owned.includes(id))draft.look.accessories=draft.look.accessories.includes(id)?draft.look.accessories.filter(x=>x!==id):[...draft.look.accessories,id];if(k==='buy8'){
-    const v=accessories8[id];if(v&&!a.owned.includes(id)&&a.coins>=v.price&&(s.episode||1)>=v.day){
-      a.coins-=v.price;a.owned.push(id);draft.look.accessories.push(id);toast('Acessório adquirido ♡')
+    const v=accessories8[id];if(v&&!a.owned.includes(id)){
+      a.owned.push(id);draft.look.accessories.push(id);toast('Acessório adquirido ♡')
     }
     
   }
@@ -2499,17 +2512,17 @@ function rating9(ch,l){
 function photos9(){return closet9(current9()).photos}
 function thumb9(k,id){let l=look9(draft.look);l.fashion={...l.fashion,[k]:id};if(k==='accessory')l.accessories=[id];if(id==='none'||k==='makeup')return `<span class="miniicon9" style="background:${row9(k,id)[5]}">${id==='none'?'∅':'✧'}</span>`;return art9(l,true,k)}
 function studio9(){const s=current9(),v=closet9(s),w=wallet8(s),l=draft.look,day=s.episode||1;let body='';const tabs={...catnames9,beauty:'Beleza',presets:'Coleções',shop:'BellShop',favorites:'Favoritos',challenge:'Desafios',photo:'Fotos & Feed'};
-if(catalog9[tab9]||tab9==='shop'){const groups=tab9==='shop'?Object.keys(catalog9):[tab9];body=`<div class="filter9"><button class="soft" data-act="filter9" data-id="all" aria-pressed="${filter9==='all'}">Todos</button><button class="soft" data-act="filter9" data-id="owned" aria-pressed="${filter9==='owned'}">Minha coleção</button><button class="soft" data-act="filter9" data-id="shop" aria-pressed="${filter9==='shop'}">À venda</button></div>`+groups.map(k=>{let rows=catalog9[k].filter(r=>filter9==='all'||(filter9==='owned')===owned9(s,k,r[0]));return rows.length?`<h3>${catnames9[k]}</h3><div class="pieces9">${rows.map(r=>{const [id,n,price,unlock,tag]=r,own=owned9(s,k,id),on=k==='accessory'?l.accessories.includes(id):l.fashion[k]===id;return `<button class="piece9" data-act="${own?'equip9':'buy9'}" data-key="${k}" data-id="${id}" aria-pressed="${on}" ${!own&&(day<unlock||w.coins<price)?'disabled':''}><div class="pieceart9">${thumb9(k,id)}</div><b>${n}</b><small>${on?'✓ Em uso':own?'Na coleção':day<unlock?'Ep. '+unlock:price+' BC'}</small></button>`}).join('')}</div>`:''}).join('')||'<p>Nenhuma peça nesta seleção.</p>'}
+if(catalog9[tab9]||tab9==='shop'){const groups=tab9==='shop'?Object.keys(catalog9):[tab9];body=`<div class="filter9"><button class="soft" data-act="filter9" data-id="all" aria-pressed="${filter9==='all'}">Todos</button><button class="soft" data-act="filter9" data-id="owned" aria-pressed="${filter9==='owned'}">Minha coleção</button><button class="soft" data-act="filter9" data-id="shop" aria-pressed="${filter9==='shop'}">À venda</button></div>`+groups.map(k=>{let rows=catalog9[k].filter(r=>filter9==='all'||(filter9==='owned')===owned9(s,k,r[0]));return rows.length?`<h3>${catnames9[k]}</h3><div class="pieces9">${rows.map(r=>{const [id,n,price,unlock,tag]=r,own=owned9(s,k,id),on=k==='accessory'?l.accessories.includes(id):l.fashion[k]===id;return `<button class="piece9" data-act="${own?'equip9':'buy9'}" data-key="${k}" data-id="${id}" aria-pressed="${on}" ${false?'disabled':''}><div class="pieceart9">${thumb9(k,id)}</div><b>${n}</b><small>${on?'✓ Em uso':own?'Na coleção':'Grátis'}</small></button>`}).join('')}</div>`:''}).join('')||'<p>Nenhuma peça nesta seleção.</p>'}
 if(tab9==='beauty')body=Object.entries(palettes9).map(([k,rows])=>`<h3>${({hair:'Cor do cabelo',eyes:'Cor dos olhos',skin:'Tom de pele'})[k]}</h3><div class="swatches8">${rows.map(([id,n,c])=>`<button class="swatch8" data-act="color9" data-key="${k}" data-id="${id}" aria-pressed="${l[k]===id}"><span style="background:${c}"></span>${n}</button>`).join('')}</div>`).join('')+'<p class="hint">As íris usam a textura original recolorida; as pupilas e o brilho são preservados.</p>';
 if(tab9==='presets')body=`<h3>Coleções prontas</h3><div class="pieces9">${Object.keys(presets9).map(k=>`<button class="piece9" data-act="preset9" data-id="${k}"><div class="pieceart9 full9">${art9({...l,outfit:k,fashion:{...presets9[k],hairstyle:l.fashion.hairstyle,makeup:l.fashion.makeup}},true)}</div><b>${outfitNames7[k]}</b><small>Vestir combinação</small></button>`).join('')}</div>`;
 if(tab9==='favorites')body=`<h3>Looks favoritos</h3><div class="favform8"><input id="fav9" maxlength="30" placeholder="Nome do look"><button class="primary" data-act="favorite9" ${w.favorites.length>=12?'disabled':''}>Salvar</button></div><div class="pieces9">${w.favorites.map((r,i)=>`<div class="piece9"><div class="pieceart9 full9">${art9(r.look,true)}</div><b>${esc(r.name)}</b><button class="soft" data-act="use9" data-i="${i}">Vestir</button><button class="soft" data-act="delete9" data-i="${i}">Excluir</button></div>`).join('')||'<p>Nenhum favorito ainda.</p>'}</div>`;
 if(tab9==='challenge')body=`<h3>Desafios de moda</h3><p class="hint">Combine peças com as etiquetas pedidas. Três pontos ou mais ganham o prêmio uma única vez.</p>${challenge9.map(ch=>`<article class="event9"><b>${ch.title}</b><small>${ch.tags.join(' / ')} • prêmio ${ch.prize} BC</small><p>${'★'.repeat(rating9(ch,l))}${'☆'.repeat(5-rating9(ch,l))}</p><button class="soft" data-act="judge9" data-id="${ch.id}" ${day<ch.day||v.challenges.includes(ch.id)?'disabled':''}>${v.challenges.includes(ch.id)?'Concluído':day<ch.day?'Episódio '+ch.day:'Avaliar look'}</button></article>`).join('')}`;
 if(tab9==='photo')body=`<h3>Sessão de fotos</h3><p>Escolha o fundo e registre seu look. A foto preserva as peças e as cores escolhidas.</p><div class="filter9">${Object.entries({rose:'Rosa',night:'Noite',garden:'Jardim'}).map(([id,n])=>`<button class="soft" data-act="bg9" data-id="${id}" aria-pressed="${photoBg9===id}">${n}</button>`).join('')}</div><button class="primary" data-act="photo9" ${v.photos.length>=20?'disabled':''}>♡ Registrar look</button><h3>Álbum</h3><div class="pieces9">${v.photos.map((p,i)=>`<div class="piece9"><div class="pieceart9 full9 bg9-${p.bg}">${art9(p.look,true)}</div><b>Look ${i+1}</b><button class="soft" data-act="download9" data-i="${i}">Salvar imagem</button><button class="soft" data-act="post9" data-i="${i}" ${v.posts.some(x=>x.photo===i)?'disabled':''}>${v.posts.some(x=>x.photo===i)?'Publicado':'Publicar no BellFeed'}</button></div>`).join('')||'<p>Seu álbum está vazio.</p>'}</div><h3>BellFeed • mural de moda</h3>${v.posts.map(p=>`<article class="event9"><b>Look ${p.photo+1} • ${p.likes} curtidas</b>${p.comments.map(t=>`<p>${esc(t)}</p>`).join('')}</article>`).join('')||'<p class="hint">Nenhuma publicação ainda.</p>'}`;
-return `<div class="studiohead8"><span class="tag">ATELIÊ BELLMONT 3.0 • FASHION STUDIO</span><span class="wallet8">✦ ${w.coins} BellCoins</span></div><div class="fashionlayout9"><div class="fashionmirror9"><div class="mirrorart9 bg9-${photoBg9} ${pose9==='face'?'face9':''}">${art9(l,pose9==='full'?true:'face')}</div><div class="filter9"><button class="soft" data-act="zoom9" data-id="full" aria-pressed="${pose9==='full'}">Corpo inteiro</button><button class="soft" data-act="zoom9" data-id="face" aria-pressed="${pose9==='face'}">Rosto</button><button class="soft" data-act="reset9">Restaurar</button></div><small>Peças em camadas • pose fixa</small></div><div class="fashionoptions9">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="fashiontabs9">${Object.entries(tabs).map(([k,n])=>`<button class="soft" data-act="tab9" data-id="${k}" aria-pressed="${tab9===k}">${n}</button>`).join('')}</div><div class="fashioncatalog9">${body}</div></div></div>`}
+return `<div class="studiohead8"><span class="tag">ATELIÊ BELLMONT 3.0 • FASHION STUDIO</span><span class="wallet8">✦ ∞ BellCoins</span></div><div class="fashionlayout9"><div class="fashionmirror9"><div class="mirrorart9 bg9-${photoBg9} ${pose9==='face'?'face9':''}">${art9(l,pose9==='full'?true:'face')}</div><div class="filter9"><button class="soft" data-act="zoom9" data-id="full" aria-pressed="${pose9==='full'}">Corpo inteiro</button><button class="soft" data-act="zoom9" data-id="face" aria-pressed="${pose9==='face'}">Rosto</button><button class="soft" data-act="reset9">Restaurar</button></div><small>Peças em camadas • pose fixa</small></div><div class="fashionoptions9">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="fashiontabs9">${Object.entries(tabs).map(([k,n])=>`<button class="soft" data-act="tab9" data-id="${k}" aria-pressed="${tab9===k}">${n}</button>`).join('')}</div><div class="fashioncatalog9">${body}</div></div></div>`}
 drawWard7=function(){draft.look=look9(draft.look);const s=current9();closet9(s);showPanel(modalType==='new'?'Crie sua protagonista':'Ateliê Bellmont • Fashion Studio',studio9()+`<div class="studiofoot8"><span class="hint">${modalType==='new'&&saved?'Novo jogo substitui o save atual.':'O visual equipado aparece nas cenas. Compras e favoritos são salvos.'}</span><button class="primary" data-act="${modalType==='new'?'start':'wear'}">${modalType==='new'?'Começar a história':'Salvar visual'} ♡</button></div>`);document.querySelector('#modal .panel')?.classList.add('wide7','fashionpanel9')};
 const oldModal9=modal;modal=function(t){if(t==='new'||t==='wardrobe'){tab9='top';filter9='all';pose9='full';return oldModal9(t)}if(t==='about'){modalType=t;return showPanel('Depois do Sinal • v0.8.2','<p>Fashion Studio • Cinco episódios, ateliê de peças independentes, BellCoins, desafios de moda, álbum e mural. Funciona offline.</p><p>Arte-base anime com roupas vetoriais em camadas e pose fixa.</p>')}return oldModal9(t)};
 const cover9base=cover;cover=function(){return cover9base().replace(/Edição 0\.8\.1[^<]*/,'Edição 0.8.2 • Fashion Studio')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!draft||!['new','wardrobe'].includes(modalType))return;const a=b.dataset.act;if(!['tab9','filter9','equip9','buy9','color9','preset9','favorite9','use9','delete9','judge9','bg9','photo9','post9','download9','zoom9','reset9'].includes(a))return;keepName8();const k=b.dataset.key,id=b.dataset.id,i=Number(b.dataset.i),s=current9(),w=wallet8(s),v=closet9(s);if(a==='tab9'){tab9=id;filter9='all'}if(a==='filter9')filter9=id;if(a==='zoom9')pose9=id;if(a==='bg9')photoBg9=id;if(a==='color9'&&palettes9[k]?.some(x=>x[0]===id))draft.look[k]=id;if(a==='equip9'&&owned9(s,k,id))equip9(k,id);if(a==='buy9'){let r=row9(k,id);if(r&&!owned9(s,k,id)&&w.coins>=r[2]&&(s.episode||1)>=r[3]){w.coins-=r[2];v.owned.push(id9(k,id));if(k==='accessory'&&accessories8[id]&&!w.owned.includes(id))w.owned.push(id);equip9(k,id);toast('Peça adquirida ♡')}}if(a==='preset9'&&presets9[id]){draft.look.outfit=id;draft.look.fashion={...draft.look.fashion,...presets9[id]}}if(a==='reset9')draft.look=look9({outfit:'uniforme',hair:'castanho',eyes:'mel',skin:'clara',accessories:[]});if(a==='favorite9'&&w.favorites.length<12){let n=(document.querySelector('#fav9')?.value||'').trim();if(!n){toast('Dê um nome ao look.');return}w.favorites.push({name:n,look:JSON.parse(JSON.stringify(draft.look))});toast('Look favorito salvo')}if(a==='use9'&&w.favorites[i])draft.look=look9(JSON.parse(JSON.stringify(w.favorites[i].look)));if(a==='delete9'&&w.favorites[i])w.favorites.splice(i,1);if(a==='judge9'){const ch=challenge9.find(x=>x.id===id);if(ch&&!v.challenges.includes(id)&&(s.episode||1)>=ch.day){if(rating9(ch,draft.look)>=3){v.challenges.push(id);w.coins+=ch.prize;toast('Desafio vencido! +'+ch.prize+' BC')}else toast('Combine mais peças do tema.')}}if(a==='photo9'&&v.photos.length<20){v.photos.push({look:JSON.parse(JSON.stringify(draft.look)),bg:photoBg9});toast('Foto registrada ♡')}if(a==='post9'&&v.photos[i]&&!v.posts.some(p=>p.photo===i)){let top=[...routes].sort((a,b)=>(s.aff?.[b]||0)-(s.aff?.[a]||0))[0];let known=(s.aff?.[top]||0)>0;const comments=['Mabel: Esse look merece um ensaio inteiro!'];if(known)comments.push(chars[top].name+': '+({dante:'Tá legal. Não vou repetir.',soren:'Uma combinação bem escolhida.',theo:'Amei o visual!',ezra:'As cores ficaram bonitas.',valentim:'Elegância natural.',raven:'Esse look daria uma ótima capa. ♡'}[top]));v.posts.push({photo:i,likes:known?3:1,comments});toast('Look publicado no mural')}if(a==='download9'&&v.photos[i]){let p=v.photos[i];let svg=withEmbedded14(()=>art9(p.look,true)).replace('</defs>','</defs><rect x="205" width="614" height="1536" fill="'+({rose:'#f3e0e8',night:'#39374f',garden:'#e0e8d5'}[p.bg]||'#f3e0e8')+'"/>');const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const el=document.createElement('a');el.href=url;el.download='bellmont-look-'+(i+1)+'.svg';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}if(modalType==='wardrobe')persist();drawWard7()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!draft||!['new','wardrobe'].includes(modalType))return;const a=b.dataset.act;if(!['tab9','filter9','equip9','buy9','color9','preset9','favorite9','use9','delete9','judge9','bg9','photo9','post9','download9','zoom9','reset9'].includes(a))return;keepName8();const k=b.dataset.key,id=b.dataset.id,i=Number(b.dataset.i),s=current9(),w=wallet8(s),v=closet9(s);if(a==='tab9'){tab9=id;filter9='all'}if(a==='filter9')filter9=id;if(a==='zoom9')pose9=id;if(a==='bg9')photoBg9=id;if(a==='color9'&&palettes9[k]?.some(x=>x[0]===id))draft.look[k]=id;if(a==='equip9'&&owned9(s,k,id))equip9(k,id);if(a==='buy9'){let r=row9(k,id);if(r&&!owned9(s,k,id)){v.owned.push(id9(k,id));if(k==='accessory'&&accessories8[id]&&!w.owned.includes(id))w.owned.push(id);equip9(k,id);toast('Peça adquirida ♡')}}if(a==='preset9'&&presets9[id]){draft.look.outfit=id;draft.look.fashion={...draft.look.fashion,...presets9[id]}}if(a==='reset9')draft.look=look9({outfit:'uniforme',hair:'castanho',eyes:'mel',skin:'clara',accessories:[]});if(a==='favorite9'&&w.favorites.length<12){let n=(document.querySelector('#fav9')?.value||'').trim();if(!n){toast('Dê um nome ao look.');return}w.favorites.push({name:n,look:JSON.parse(JSON.stringify(draft.look))});toast('Look favorito salvo')}if(a==='use9'&&w.favorites[i])draft.look=look9(JSON.parse(JSON.stringify(w.favorites[i].look)));if(a==='delete9'&&w.favorites[i])w.favorites.splice(i,1);if(a==='judge9'){const ch=challenge9.find(x=>x.id===id);if(ch&&!v.challenges.includes(id)&&(s.episode||1)>=ch.day){if(rating9(ch,draft.look)>=3){v.challenges.push(id);w.coins+=ch.prize;toast('Desafio vencido! +'+ch.prize+' BC')}else toast('Combine mais peças do tema.')}}if(a==='photo9'&&v.photos.length<20){v.photos.push({look:JSON.parse(JSON.stringify(draft.look)),bg:photoBg9});toast('Foto registrada ♡')}if(a==='post9'&&v.photos[i]&&!v.posts.some(p=>p.photo===i)){let top=[...routes].sort((a,b)=>(s.aff?.[b]||0)-(s.aff?.[a]||0))[0];let known=(s.aff?.[top]||0)>0;const comments=['Mabel: Esse look merece um ensaio inteiro!'];if(known)comments.push(chars[top].name+': '+({dante:'Tá legal. Não vou repetir.',soren:'Uma combinação bem escolhida.',theo:'Amei o visual!',ezra:'As cores ficaram bonitas.',valentim:'Elegância natural.',raven:'Esse look daria uma ótima capa. ♡'}[top]));v.posts.push({photo:i,likes:known?3:1,comments});toast('Look publicado no mural')}if(a==='download9'&&v.photos[i]){let p=v.photos[i];let svg=withEmbedded14(()=>art9(p.look,true)).replace('</defs>','</defs><rect x="205" width="614" height="1536" fill="'+({rose:'#f3e0e8',night:'#39374f',garden:'#e0e8d5'}[p.bg]||'#f3e0e8')+'"/>');const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const el=document.createElement('a');el.href=url;el.download='bellmont-look-'+(i+1)+'.svg';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}if(modalType==='wardrobe')persist();drawWard7()});
 
 
 const animeAvatar83=function(l={},m='neutral'){const h=avatar8base(l,m);if(!l.accessories?.length)return h;const set=lookArt7[l.outfit]||lookArt7.uniforme;const [,w,height]=set[m]||set.neutral;const scale=w/434;let x='';const classic=!['casual','festival'].includes(l.outfit);const pinX=(classic?.31:.29)*w,pinY=.16*height;const starX=(classic?.68:.68)*w,starY=.20*height;const broochX=(classic?.78:.73)*w,broochY=(classic?.66:.69)*height;
@@ -2570,11 +2583,11 @@ function modeBar83(l){return `<div class="edition83"><div><b>${style83(l)==='sig
 studio9=function(){const l=draft.look,s=current9(),w=wallet8(s),v=closet9(s),day=s.episode||1;if(style83(l)==='layered')return modeBar83(l)+layeredStudio83();let t=tab9;if(!['presets','beauty','accessory','favorites','challenge','photo'].includes(t))t='presets';let body='';const tabs={presets:'Coleção',beauty:'Beleza',accessory:'Acessórios',favorites:'Favoritos',challenge:'Desafios',photo:'Álbum & Feed'};
 if(t==='presets')body=`<div class="heading83"><span>01 / COLEÇÃO PRINCIPAL</span><h3>O estilo é seu.</h3><p>Cinco looks ilustrados, cada um com cinco expressões.</p></div><div class="collection83">${Object.entries(signatureNames83).map(([id,n])=>`<button class="look83" data-act="preset9" data-id="${id}" aria-pressed="${l.outfit===id}"><div class="lookimg83">${catalogThumb92(id)}<span>${l.outfit===id?'EM USO':'COLEÇÃO 01'}</span></div><b>${n}</b><small>${signatureDesc83[id]}</small></button>`).join('')}</div>`;
 if(t==='beauty')body=`<div class="heading83"><span>02 / BELEZA</span><h3>Detalhes que contam.</h3><p>As cores são localizadas na arte original. Os olhos fechados não recebem pigmento.</p></div>`+Object.entries(palettes9).map(([k,rows])=>`<h3>${({hair:'Cabelo',eyes:'Íris',skin:'Pele'})[k]}</h3><div class="swatches8">${rows.map(([id,n,c])=>`<button class="swatch8" data-act="color9" data-key="${k}" data-id="${id}" aria-pressed="${l[k]===id}"><span style="background:${c}"></span>${n}</button>`).join('')}</div>`).join('');
-if(t==='accessory')body=`<div class="heading83"><span>03 / BELLSHOP</span><h3>Pequenos encantos.</h3><p>Três acessórios compatíveis com os retratos anime. As demais peças continuam no modo livre.</p></div><div class="accgrid8">${Object.entries(accessories8).map(([id,a])=>{let own=owned9(s,'accessory',id),on=l.accessories.includes(id);return `<div class="acc8"><div class="accicon8">${a.icon}</div><div><b>${a.name}</b><small>${a.desc}</small><small>${own?'Na coleção':day<a.day?'Ep. '+a.day:a.price+' BC'}</small></div><button class="soft" data-act="${own?'equip9':'buy9'}" data-key="accessory" data-id="${id}" ${!own&&(day<a.day||w.coins<a.price)?'disabled':''}>${own?(on?'Retirar':'Equipar'):'Comprar'}</button></div>`}).join('')}</div>`;
+if(t==='accessory')body=`<div class="heading83"><span>03 / BELLSHOP</span><h3>Pequenos encantos.</h3><p>Três acessórios compatíveis com os retratos anime. As demais peças continuam no modo livre.</p></div><div class="accgrid8">${Object.entries(accessories8).map(([id,a])=>{let own=owned9(s,'accessory',id),on=l.accessories.includes(id);return `<div class="acc8"><div class="accicon8">${a.icon}</div><div><b>${a.name}</b><small>${a.desc}</small><small>${own?'Na coleção':'Grátis'}</small></div><button class="soft" data-act="${own?'equip9':'buy9'}" data-key="accessory" data-id="${id}" ${false?'disabled':''}>${own?(on?'Retirar':'Equipar'):'Comprar'}</button></div>`}).join('')}</div>`;
 if(t==='favorites')body=`<div class="heading83"><span>04 / FAVORITOS</span><h3>Seu catálogo pessoal.</h3><p>Até 12 combinações, guardadas com suas cores e acessórios.</p></div><div class="favform8"><input id="fav9" maxlength="30" placeholder="Nome do look"><button class="primary" data-act="favorite9" ${w.favorites.length>=12?'disabled':''}>Salvar</button></div><div class="collection83">${w.favorites.map((f,i)=>`<div class="look83"><div class="lookimg83">${art9(f.look,true)}</div><b>${esc(f.name)}</b><div class="filter9"><button class="soft" data-act="use9" data-i="${i}">Vestir</button><button class="soft" data-act="delete9" data-i="${i}">Excluir</button></div></div>`).join('')||'<p>Nenhum favorito ainda.</p>'}</div>`;
 if(t==='challenge')body=`<div class="heading83"><span>05 / DESAFIOS</span><h3>Vista-se para a ocasião.</h3><p>Escolha um look com o tema solicitado. A recompensa é única.</p></div>${challenge9.map(ch=>`<article class="event9"><b>${ch.title}</b><small>${ch.tags.join(' / ')} · ${ch.prize} BC</small><p>${'★'.repeat(rating9(ch,l))}${'☆'.repeat(5-rating9(ch,l))}</p><button class="soft" data-act="judge9" data-id="${ch.id}" ${day<ch.day||v.challenges.includes(ch.id)?'disabled':''}>${v.challenges.includes(ch.id)?'Concluído':day<ch.day?'Episódio '+ch.day:'Avaliar look'}</button></article>`).join('')}`;
 if(t==='photo')body=`<div class="heading83"><span>06 / MEMÓRIAS</span><h3>Editorial de Bellmont.</h3><p>Registre seu look e publique no mural.</p></div><div class="filter9">${Object.entries({rose:'Rosa',night:'Noite',garden:'Jardim'}).map(([id,n])=>`<button class="soft" data-act="bg9" data-id="${id}" aria-pressed="${photoBg9===id}">${n}</button>`).join('')}</div><button class="primary" data-act="photo9" ${v.photos.length>=20?'disabled':''}>Registrar look ♡</button><div class="collection83">${v.photos.map((p,i)=>`<div class="look83"><div class="lookimg83 bg9-${p.bg}">${art9(p.look,true)}</div><b>Look ${i+1}</b><button class="soft" data-act="download9" data-i="${i}">Salvar imagem</button><button class="soft" data-act="post9" data-i="${i}" ${v.posts.some(x=>x.photo===i)?'disabled':''}>${v.posts.some(x=>x.photo===i)?'Publicado':'Publicar'}</button></div>`).join('')||'<p>Seu álbum está vazio.</p>'}</div><h3>BellFeed</h3>${v.posts.map(p=>`<article class="event9"><b>Look ${p.photo+1} · ${p.likes} curtidas</b>${p.comments.map(x=>`<p>${esc(x)}</p>`).join('')}</article>`).join('')||'<p class="hint">Nenhuma publicação ainda.</p>'}`;
-return `<div class="studiohead8"><span class="tag">B / ATELIÊ BELLMONT · SIGNATURE</span><span class="wallet8">✦ ${w.coins} BellCoins</span></div>${modeBar83(l)}<div class="fashionlayout9 signature83"><div class="fashionmirror9"><div class="mirrorart9 bg9-${photoBg9}">${signatureArt83(l,preview7,pose9==='face')}</div><div class="caption83"><span>COLLECTION 01 · BELLMONT</span><b>${signatureNames83[l.outfit]||signatureNames83.uniforme}</b></div><div class="filter9"><button class="soft" data-act="zoom9" data-id="full" aria-pressed="${pose9==='full'}">Retrato</button><button class="soft" data-act="zoom9" data-id="face" aria-pressed="${pose9==='face'}">Rosto</button></div><div class="pose7">${Object.entries(poses7).map(([id,n])=>`<button class="soft" data-act="pose83" data-id="${id}" aria-pressed="${id===preview7}">${n}</button>`).join('')}</div><p class="hint">A narrativa escolhe a expressão durante os diálogos.</p></div><div class="fashionoptions9">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="fashiontabs9">${Object.entries(tabs).map(([id,n])=>`<button class="soft" data-act="tab9" data-id="${id}" aria-pressed="${t===id}">${n}</button>`).join('')}</div><div class="fashioncatalog9">${body}</div></div></div>`};
+return `<div class="studiohead8"><span class="tag">B / ATELIÊ BELLMONT · SIGNATURE</span><span class="wallet8">✦ ∞ BellCoins</span></div>${modeBar83(l)}<div class="fashionlayout9 signature83"><div class="fashionmirror9"><div class="mirrorart9 bg9-${photoBg9}">${signatureArt83(l,preview7,pose9==='face')}</div><div class="caption83"><span>COLLECTION 01 · BELLMONT</span><b>${signatureNames83[l.outfit]||signatureNames83.uniforme}</b></div><div class="filter9"><button class="soft" data-act="zoom9" data-id="full" aria-pressed="${pose9==='full'}">Retrato</button><button class="soft" data-act="zoom9" data-id="face" aria-pressed="${pose9==='face'}">Rosto</button></div><div class="pose7">${Object.entries(poses7).map(([id,n])=>`<button class="soft" data-act="pose83" data-id="${id}" aria-pressed="${id===preview7}">${n}</button>`).join('')}</div><p class="hint">A narrativa escolhe a expressão durante os diálogos.</p></div><div class="fashionoptions9">${modalType==='new'?`<label for="name">Seu nome</label><input id="name" maxlength="24" value="${esc(draft.name)}">`:''}<div class="fashiontabs9">${Object.entries(tabs).map(([id,n])=>`<button class="soft" data-act="tab9" data-id="${id}" aria-pressed="${t===id}">${n}</button>`).join('')}</div><div class="fashioncatalog9">${body}</div></div></div>`};
 const modal83base=modal;modal=function(t){if(t==='new'||t==='wardrobe')preview7='neutral';if(t==='about'){modalType=t;return showPanel('Depois do Sinal · v0.8.3','<p>Ateliê Signature: retratos anime originais, cinco looks ilustrados, expressões e personalização localizada. O modo livre mantém as peças vetoriais da versão anterior.</p><p>Cinco episódios jogáveis. Funciona offline.</p>')}return modal83base(t)};
 const cover83base=cover;cover=function(){return cover83base().replace(/Edição 0\.8\.2[^<]*/,'Edição 0.8.3 • Ateliê Signature')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!draft||!['new','wardrobe'].includes(modalType))return;if(b.dataset.act==='mode83'){e.stopImmediatePropagation();switch83(b.dataset.id)}else if(b.dataset.act==='pose83'){e.stopImmediatePropagation();keepName8();preview7=b.dataset.id;drawWard7()}else if(b.dataset.act==='download9'){const p=closet9(current9()).photos[Number(b.dataset.i)];if(!p||style83(p.look)==='layered')return;e.stopImmediatePropagation();let svg=withEmbedded14(()=>signatureArt83(p.look)),vb=svg.match(/viewBox="([^"]+)"/)[1];const [x,y,w,h]=vb.split(' ').map(Number);svg=svg.replace(/(<svg[^>]*>)/,`$1<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${({rose:'#f3e0e8',night:'#39374f',garden:'#e0e8d5'})[p.bg]||'#f3e0e8'}"/>`);let u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download='bellmont-signature.svg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}},true);
@@ -3738,7 +3751,7 @@ const oldThread12=thread90;thread90=function(id){let html=oldThread12(id);if(peo
 
 // agenda-e-encontros-cotidianos | v0.14
 let monthOffset12=0,selectedDay12=null;
-function calendar12(){modalType='world12';let day=roomData11().day,d=date12(),month=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+monthOffset12,1)),n=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate(),first=month.getUTCDay(),pick=selectedDay12??day;const grid=weekdays12.map(x=>`<span>${x}</span>`).join('')+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:n},(_,i)=>{let j=Math.round((Date.UTC(month.getUTCFullYear(),month.getUTCMonth(),i+1)-epoch12)/dayMs12)+1;return `<button class="soft day12 ${j===day?'today12':''}" data-act="calpick12" data-i="${j}" ${j<1?'disabled':''} aria-pressed="${j===pick}">${i+1}</button>`}).join('');showPanel('Agenda de Bellmont',`<div class="world12"><div class="worldhero12"><small>CALENDÁRIO / VIDA LIVRE</small><h3>${esc(status12(day))}</h3><p>Dia ${day} · ${world12().phase}. O tempo livre não pula episódios nem altera escolhas.</p>${phaseButtons12()}<button class="primary" data-act="advance12">Avançar horário ›</button></div><div class="calLayout12"><section><div class="calTitle12"><button class="soft" data-act="month12" data-i="-1">‹</button><b>${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(month)}</b><button class="soft" data-act="month12" data-i="1">›</button></div><div class="calGrid12">${grid}</div><p class="hint">Selecione uma data para consultar a programação, sem viajar no tempo.</p></section><section><h3>${esc(status12(pick))}</h3>${routineRows12(pick)}</section></div><button class="primary" data-act="living16">Vida em Bellmont</button> <button class="soft" data-act="city10">Explorar cidade</button> <button class="soft" data-act="room11">Meu quarto</button></div>`);document.querySelector('#modal .panel')?.classList.add('worldPanel12')}
+function calendar12(){modalType='world12';let day=roomData11().day,d=date12(),month=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+monthOffset12,1)),n=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate(),first=month.getUTCDay(),pick=selectedDay12??day;const grid=weekdays12.map(x=>`<span>${x}</span>`).join('')+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:n},(_,i)=>{let j=Math.round((Date.UTC(month.getUTCFullYear(),month.getUTCMonth(),i+1)-epoch12)/dayMs12)+1;return `<button class="soft day12 ${j===day?'today12':''}" data-act="calpick12" data-i="${j}" ${j<1?'disabled':''} aria-pressed="${j===pick}">${i+1}</button>`}).join('');showPanel('Agenda de Bellmont',`<div class="world12"><div class="worldhero12"><small>CALENDÁRIO / VIDA LIVRE</small><h3>${esc(status12(day))}</h3><p>Dia ${day} · ${world12().phase}. O tempo livre não pula episódios nem altera escolhas.</p>${phaseButtons12()}<button class="primary" data-act="advance12">Avançar horário ›</button></div><div class="calLayout12"><section><div class="calTitle12"><button class="soft" data-act="month12" data-i="-1">‹</button><b>${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(month)}</b><button class="soft" data-act="month12" data-i="1">›</button></div><div class="calGrid12">${grid}</div><p class="hint">Selecione uma data para consultar a programação, sem viajar no tempo.</p></section><section><h3>${esc(status12(pick))}</h3>${routineRows12(pick)}</section></div><button class="primary" data-act="living16">Vida em Bellmont</button> <button class="soft" data-act="entreArchive">Entrelinhas · Arquivo</button> <button class="soft" data-act="city10">Explorar cidade</button> <button class="soft" data-act="room11">Meu quarto</button></div>`);document.querySelector('#modal .panel')?.classList.add('worldPanel12')}
 function phaseButtons12(){return `<div class="phase12">${phases12.map(p=>`<button class="soft" data-act="phase12" data-id="${p}" aria-pressed="${world12().phase===p}">${p}</button>`).join('')}</div>`}
 function routineRows12(day=roomData11().day){return `<div class="routine12">${people12.map(id=>`<article><div class="routineFace12">${sprite(id)}</div><div><b>${name90(id)}</b><small>${phases12.map(p=>`${p}: ${place12(when12(id,day,p))}`).join(' · ')}</small>${day===roomData11().day&&profileKnown(id)?`<small>${emotional12(id)}</small>`:''}</div></article>`).join('')}</div>`}
 const cityBase12=cityPanel10;cityPanel10=function(){cityBase12();let p=document.querySelector('#modal .city10'),time=p?.querySelector('.citytime10');if(!p||!time)return;time.innerHTML=`<span>Dia ${roomData11().day} · ${esc(status12())}</span>${phaseButtons12()}<button class="soft" data-act="advance12">Avançar horário ›</button><button class="soft" data-act="calendar12">Agenda</button>`;p.querySelectorAll('.citycard10').forEach(b=>{let id=b.dataset.id,c=city10[id];if(!c?.who||state.episode<c.day)return;let span=b.querySelector('div>span');if(span)span.textContent=cityData10().done.includes('date:'+id)?'♡ Encontro concluído':when12(c.who)===id?name90(c.who)+' · '+(profileKnown(c.who)?'Por aqui':'Ainda não conhece'):'Agora: '+place12(when12(c.who));});p.insertAdjacentHTML('beforeend',`<details class="routineDetails12"><summary>Rotina dos personagens hoje</summary>${routineRows12()}</details>`)};
@@ -4168,7 +4181,7 @@ function renderWorldLayout() {
                 </small>
             </button>
             <span class="coins12">
-                ✦ ${wallet8(state).coins} BC
+                ✦ ∞ BC
             </span>
             <button
                 class="soft"
@@ -5522,7 +5535,7 @@ function coverPortrait43(id, mood) {
 cover = function () {
     const cast = ['dante','soren','theo','ezra','valentim'];
     const moods = ['neutral','neutral','smile','shy','smile'];
-    return `<section class="bell-cover">
+    return `<section class="bell-cover bloom-cover">
         <div class="bell-cover-visual" aria-hidden="true">
             <div class="bell-cover-bg">${bg('gate')}</div>
             <div class="bell-cast">${cast.map((id,i)=>`<div class="bell-hero bell-hero-${id}">${coverPortrait43(id,moods[i])}</div>`).join('')}</div>
@@ -5531,7 +5544,7 @@ cover = function () {
             <div class="bell-cover-brand">${bellmontCrest43()}<span>COLÉGIO BELLMONT</span></div>
             <h1 class="bell-title">${bellmontTitle43()}</h1>
             <div class="bell-ornament" aria-hidden="true">✦</div>
-            <p class="bell-cover-line">Algumas histórias começam<br>quando a aula termina.</p>
+            <p class="bell-cover-line">Há coisas que só descobrimos<br>quando o colégio fica em silêncio.</p><div class="entre-cover-edition">BLOOM <span> / </span> TEMPORADA 01</div>
             <nav class="bell-cover-actions" aria-label="Menu inicial">
                 <button class="primary" data-act="new">Novo jogo ♡</button>
                 <button class="soft" data-act="continue" ${saved?'':'disabled'}>Continuar</button>
@@ -5539,7 +5552,7 @@ cover = function () {
                 <button class="soft" data-act="about">Sobre o jogo</button>
                 <button class="soft" data-act="import14">Importar progresso</button>
             </nav>
-            <small class="bell-version">TEMPORADA 01 · EDIÇÃO 0.14</small>
+            <small class="bell-version">TEMPORADA 01 · BLOOM 0.18</small>
         </div>
     </section>`;
 };
@@ -5576,7 +5589,7 @@ function arrangeBellNav43(app) {
     const buttons = [...nav.querySelectorAll('button[data-act]')];
     const byId = new Map(buttons.map(b=>[b.dataset.act,b]));
     rail.querySelector('.railLabel12')?.remove();
-    rail.insertAdjacentHTML('afterbegin',`<div class="bell-rail-brand">${bellmontCrest43()}<small>COLÉGIO BELLMONT</small><div class="bell-title">${bellmontTitle43()}</div><div class="bell-ornament" aria-hidden="true">✦</div></div>`);
+    rail.insertAdjacentHTML('afterbegin',`<div class="bell-rail-brand">${bellmontCrest43()}<small>COLÉGIO BELLMONT</small><div class="bell-title">${bellmontTitle43()}</div><small class="bloom-edition">BLOOM</small></div>`);
     nav.setAttribute('aria-label','Navegação do jogo');
     nav.replaceChildren();
     for (const [name,ids] of bellGroups43) {
@@ -5608,9 +5621,211 @@ function renderBellmontIdentity() {
     if (!app || screen !== 'game') return;
     app.classList.add('bell-editorial');
     arrangeBellNav43(app);
+    renderEntrelinhasIdentity(app);
     const heading = app.querySelector('.main > .map h2');
     if (heading?.textContent === 'Onde você vai?') heading.textContent = 'Onde você quer ir?';
 }
+
+// Entrelinhas: a side story that uses the existing calendar, cast and save system.
+const entrelinhasScenes = [
+    {
+        id: 'photograph', who: 'ezra', loc: 'library', mood: 'neutral',
+        title: 'A fotografia sem legenda',
+        text: 'Encontrei isto dentro de um anuário. A turma está reunida no festival, mas alguém arrancou a legenda. Não sei se foi por acaso.',
+        choices: [
+            ['Vamos procurar a legenda antes de tirar conclusões.', 'investigate', 1, 'Então começamos pelo arquivo. Prefiro perguntas a certezas inventadas.'],
+            ['Talvez alguém tenha motivos para não aparecer.', 'privacy', 1, 'É verdade. Uma fotografia não dá a ninguém o direito de invadir uma vida.'],
+            ['Mostre a foto ao conselho. Eles podem reconhecer alguém.', 'share', 0, 'Vou perguntar sem entregar o original. Ainda não sei em quem confiar.']
+        ],
+        clue: 'Fotografia do antigo festival sem identificação.'
+    },
+    {
+        id: 'schedule', who: 'soren', loc: 'hall', mood: 'neutral',
+        title: 'Uma data riscada',
+        text: 'O registro oficial diz que o festival terminou normalmente. Mas esta cópia do cronograma tem uma apresentação cancelada e nenhuma justificativa.',
+        choices: [
+            ['Compare as duas versões comigo.', 'investigate', 1, 'Podemos conferir o que mudou sem acusar ninguém.'],
+            ['Não quero transformar isso em exposição pública.', 'privacy', 1, 'Concordo. As pessoas envolvidas merecem ser ouvidas primeiro.'],
+            ['O jornal deveria saber que existe uma divergência.', 'share', 0, 'Desde que fique claro que uma divergência não é prova de culpa.']
+        ],
+        clue: 'Cronograma com uma apresentação cancelada.'
+    },
+    {
+        id: 'rehearsal', who: 'dante', loc: 'music', mood: 'neutral',
+        title: 'A música que ficou',
+        text: 'Achei uma partitura antiga. Tem uma frase escrita na margem: depois do sinal. O estranho é que conheço essa melodia. Alguém ainda toca isso.',
+        choices: [
+            ['Vamos descobrir de onde veio a música.', 'investigate', 1, 'Posso tocar um trecho. Talvez alguém reconheça.'],
+            ['Guarde a partitura até sabermos de quem é.', 'privacy', 1, 'Tudo bem. Não quero que vire atração de festival.'],
+            ['Convide os outros para ouvir.', 'share', 0, 'Posso fazer isso. Mas sem transformar uma suspeita em boato.']
+        ],
+        clue: 'Partitura com a mesma frase do bilhete.'
+    },
+    {
+        id: 'archive', who: 'raven', loc: 'library', mood: 'neutral',
+        title: 'Aquilo que não dizemos',
+        text: 'As três pistas apontam para a mesma apresentação. O arquivo não explica por que ela foi cancelada. Quero investigar, mas não quero repetir os erros de quem apagou essa história.',
+        choices: [
+            ['Vamos procurar os antigos estudantes e ouvir o que têm a dizer.', 'investigate', 1, 'Uma história contada por quem viveu nela. Faz sentido.'],
+            ['Prometo preservar a identidade de quem não quiser falar.', 'privacy', 2, 'Obrigada. Era isso que eu precisava ouvir antes de continuar.'],
+            ['Vamos reunir o grupo e decidir juntos.', 'share', 1, 'Certo. Mas precisamos combinar o que não será divulgado.']
+        ],
+        clue: 'O cancelamento permanece sem explicação. Uma nova investigação começa.'
+    }
+];
+
+function getEntrelinhas(save) {
+    if (!save.entrelinhas || typeof save.entrelinhas !== 'object' || Array.isArray(save.entrelinhas)) {
+        save.entrelinhas = {};
+    }
+    const journal = save.entrelinhas;
+    if (!journal.answers || typeof journal.answers !== 'object' || Array.isArray(journal.answers)) journal.answers = {};
+    for (const scene of entrelinhasScenes) {
+        const answer = journal.answers[scene.id];
+        if (!answer || !Number.isInteger(answer.choice) || !scene.choices[answer.choice] || !Number.isInteger(answer.day) || answer.day < 1) {
+            delete journal.answers[scene.id];
+        }
+    }
+    return journal;
+}
+
+function nextEntrelinhasScene(save, day, phase, knows) {
+    if ((save.episode || 1) < 5 || phase !== 'Tarde' || !Number.isInteger(day)) return null;
+    const journal = getEntrelinhas(save);
+    const index = entrelinhasScenes.findIndex(scene => !journal.answers[scene.id]);
+    if (index < 0) return null;
+    const scene = entrelinhasScenes[index];
+    if (!knows(scene.who)) return null;
+    if (index > 0 && day <= journal.answers[entrelinhasScenes[index - 1].id].day) return null;
+    return scene;
+}
+
+function recordEntrelinhasChoice(save, day, phase, sceneId, choice, knows) {
+    const scene = nextEntrelinhasScene(save, day, phase, knows);
+    if (!scene || scene.id !== sceneId || !Number.isInteger(choice) || !scene.choices[choice]) return false;
+    const [text, approach, trust] = scene.choices[choice];
+    getEntrelinhas(save).answers[scene.id] = { choice, day };
+    save.trust[scene.who] = (save.trust[scene.who] || 0) + trust;
+    save.log.push({ who: scene.who, choice: text, aff: 0, trust, chapter42: save.episode });
+    const facts = story42(save).facts;
+    (facts[scene.who] ||= {}).entrelinhas = approach;
+    return true;
+}
+
+function entrelinhasRecall(save, scene) {
+    const answers = getEntrelinhas(save).answers;
+    const previous = entrelinhasScenes[entrelinhasScenes.indexOf(scene) - 1];
+    if (!previous || !answers[previous.id]) return '';
+    const approach = previous.choices[answers[previous.id].choice][1];
+    return {
+        investigate: 'Soube que você preferiu conferir as pistas antes de concluir qualquer coisa.',
+        privacy: 'Me disseram que você está tentando preservar as pessoas envolvidas. Isso importa.',
+        share: 'Ouvi que você quer envolver outras pessoas. Espero que possamos fazer isso com cuidado.'
+    }[approach] || '';
+}
+
+function showEntrelinhas(sceneId = null) {
+    if (!state) return;
+    const journal = getEntrelinhas(state);
+    const day = roomData11().day;
+    const phase = world12().phase;
+    const available = nextEntrelinhasScene(state, day, phase, profileKnown);
+    modalType = 'entrelinhas';
+    const cards = entrelinhasScenes.map((scene, index) => {
+        const answer = journal.answers[scene.id];
+        if (!answer) return '<article class="entre-clue"><small>FRAGMENTO ' + (index + 1) + '</small><p>Não descoberto.</p></article>';
+        return '<article class="entre-clue"><small>FRAGMENTO ' + (index + 1) + '</small><h3>' + esc(scene.title) + '</h3><p>' + esc(scene.clue) + '</p><small>Dia ' + answer.day + '</small></article>';
+    }).join('');
+    const completed = entrelinhasScenes.every(scene => journal.answers[scene.id]);
+    let content = '<p class="entre-note">Disponível a partir do episódio 05, durante a tarde. Conheça os personagens e avance os dias pela agenda.</p>';
+    if (completed) content = '<p class="entre-note">Quatro fragmentos reunidos. A verdade ainda depende das pessoas que viveram aquela história.</p>';
+    if (available) {
+        const recall = entrelinhasRecall(state, available);
+        content = '<div class="stage10 entre-stage"><div class="entre-bg">' + bg(available.loc) + '</div><div class="actor10 speaking10" style="--slot:50%"><div class="actorart10">' + sprite(available.who, available.mood) + '</div><span>' + esc(name90(available.who)) + '</span></div></div>' +
+            '<div class="entre-talk"><small>ENTRELINHAS / ' + esc(available.title) + '</small>' +
+            (recall ? '<p class="entre-recall">' + esc(recall) + '</p>' : '') +
+            '<p>' + esc(available.text) + '</p>' +
+            available.choices.map((choice, index) => '<button class="choice" data-act="entreChoice" data-id="' + available.id + '" data-i="' + index + '">' + esc(choice[0]) + '</button>').join('') + '</div>';
+    } else if (sceneId && journal.answers[sceneId]) {
+        const scene = entrelinhasScenes.find(item => item.id === sceneId);
+        if (scene) content = '<div class="entre-talk"><small>' + esc(name90(scene.who)) + '</small><p>' + esc(scene.choices[journal.answers[sceneId].choice][3]) + '</p><p class="entre-recall">Fragmento registrado. Volte em outra tarde para continuar.</p></div>';
+    }
+    showPanel('Entrelinhas · Arquivo', '<div class="entre-panel"><header class="entre-header"><small>BELLMONT / ECOS DO PASSADO</small><h3>Nem toda lembrança foi preservada.</h3><p>Dia ' + day + ' · ' + esc(phase) + '</p></header>' + content + '<h3>Fragmentos da investigação</h3><div class="entre-grid">' + cards + '</div><button class="soft" data-act="calendar12">Voltar à agenda</button></div>');
+    document.querySelector('#modal .panel')?.classList.add('entre-modal');
+}
+
+function renderEntrelinhasIdentity(app) {
+    if (!app || !state) return;
+    app.classList.add('bloom-shell', 'entrelinhas-edition');
+    app.dataset.entrePhase = world12().phase;
+    const rail = app.querySelector('.rail12');
+    const nav = rail?.querySelector('.nav');
+    const main = app.querySelector('.main');
+    if (!nav || !main) return;
+
+    const group = nav.querySelector('.bell-nav-group');
+    if (group) group.insertAdjacentHTML('beforeend', '<button data-act="entreArchive"><svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v4H4z M5 10h14v11H5z M9 14h6"/></svg><span>Arquivo</span></button>');
+    nav.querySelector('[data-act="sound"]')?.remove();
+    const more = nav.querySelector('.bell-nav-more');
+    if (more) more.open = true;
+
+    const quick = document.createElement('nav');
+    quick.className = 'bloom-mobile-nav';
+    quick.setAttribute('aria-label', 'Navegação rápida');
+    for (const act of ['calendar12', 'phone', 'wardrobe', 'journal']) {
+        const original = nav.querySelector('[data-act="' + act + '"]');
+        if (!original) continue;
+        const button = original.cloneNode(true);
+        button.title = bellNav43[act][0];
+        quick.append(button);
+    }
+    const menu = document.createElement('button');
+    menu.type = 'button';
+    menu.dataset.act = 'bloomMenu';
+    menu.setAttribute('aria-expanded', 'false');
+    menu.innerHTML = '<svg class="bell-nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>';
+    quick.append(menu);
+    app.append(quick);
+
+    const scene = main.querySelector(':scope > .scene');
+    const dialog = main.querySelector(':scope > .dialog');
+    if (!scene || !dialog) return;
+    const frame = document.createElement('section');
+    frame.className = 'bloom-stage';
+    scene.before(frame);
+    frame.append(scene, dialog);
+    const controls = document.createElement('div');
+    controls.className = 'bloom-controls';
+    const next = dialog.querySelector('.nextrow');
+    if (next) controls.append(next);
+    controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="saves">Salvar</button><button class="soft" data-act="history12">Histórico</button>');
+    dialog.append(controls);
+}
+
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-act]');
+    if (!button || button.disabled || !state) return;
+    if (button.dataset.act === 'bloomMenu') {
+        const app = document.querySelector('.bloom-shell');
+        const open = app?.classList.toggle('bloom-menu-open');
+        button.setAttribute('aria-expanded', String(Boolean(open)));
+        return;
+    }
+    const app = document.querySelector('.bloom-shell.bloom-menu-open');
+    if (app && button.closest('.rail12')) {
+        app.classList.remove('bloom-menu-open');
+        app.querySelector('[data-act="bloomMenu"]')?.setAttribute('aria-expanded', 'false');
+    }
+    if (button.dataset.act === 'entreArchive') showEntrelinhas();
+    if (button.dataset.act === 'entreChoice') {
+        const day = roomData11().day;
+        const sceneId = button.dataset.id;
+        if (!recordEntrelinhasChoice(state, day, world12().phase, sceneId, Number(button.dataset.i), profileKnown)) return;
+        persist();
+        render();
+        showEntrelinhas(sceneId);
+    }
+});
 
 // executar | v0.14
 render();

@@ -1,0 +1,147 @@
+/* Bloom: a viewport-bound shell. Only the central content scrolls. */
+:root {
+    --bloom-bg:#e9e0f1;
+    --bloom-paper:#faf7fc;
+    --bloom-ink:#40364d;
+    --bloom-muted:#776486;
+    --bloom-accent:#82629f;
+    --bloom-line:#d7c8e4;
+}
+body,#root { margin:0; min-height:100dvh; background:var(--bloom-bg); }
+.bloom-cover.bell-cover { background:var(--bloom-bg); color:var(--bloom-ink); }
+.bloom-cover .bell-cover-copy { background:linear-gradient(90deg,#e9e0f1 75%,transparent); }
+.bloom-cover .bell-cover-visual::after { background:linear-gradient(90deg,#e9e0f1,transparent 45%); }
+.bloom-cover .bell-cover-actions button { font:500 15px system-ui,sans-serif; background:#faf7fccc; color:var(--bloom-ink); border:1px solid var(--bloom-line); }
+.bloom-cover .bell-cover-actions .primary { background:#82629f; color:white; border-color:#82629f; }
+.bloom-cover .bell-ornament { display:none; }
+.bloom-cover .entre-cover-edition { font:12px system-ui; letter-spacing:.16em; margin:12px 0; }
+.shell12.bell-editorial.bloom-shell {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    width:100%; max-width:none; height:100dvh; min-height:0;
+    margin:0; overflow:hidden; background:var(--bloom-bg); color:var(--bloom-ink);
+    font-family:system-ui,sans-serif;
+}
+.shell12.bell-editorial.bloom-shell > .top {
+    display:flex !important; align-items:center; justify-content:space-between;
+    gap:8px; flex-wrap:wrap; min-height:0; padding:10px 20px;
+    background:#e9e0f1; color:var(--bloom-ink); border:0; box-shadow:none;
+}
+.bloom-shell .top .brand { color:var(--bloom-ink); font:italic 25px Georgia,serif; }
+.bloom-shell .top .sub { color:var(--bloom-muted); font-size:10px; }
+.bloom-shell .topStatus12 { margin:0; gap:6px; min-width:0; flex-wrap:wrap; }
+.bloom-shell .top .dateBadge12,.bloom-shell .top .coins12 {
+    background:#faf7fc; color:var(--bloom-ink); border:1px solid var(--bloom-line);
+    border-radius:20px; padding:6px 12px; font-size:13px;
+}
+.bloom-shell .top .dateBadge12 small { color:var(--bloom-muted); }
+.shell12.bell-editorial.bloom-shell .layout,.shell12.bell-editorial.bloom-shell.story-focus .layout {
+    display:grid !important; grid-template-columns:210px minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr); gap:0; min-height:0; width:100%; height:100%; overflow:hidden;
+}
+.shell12.bell-editorial.bloom-shell .rail12 {
+    grid-area:1 / 1; display:flex; flex-direction:column; min-height:0; min-width:0;
+    padding:14px 10px; background:#e9e0f1; color:var(--bloom-ink);
+    border-right:1px solid var(--bloom-line); overflow:auto; overscroll-behavior:contain;
+}
+.bloom-shell .bell-rail-brand { margin:4px 0 16px; color:var(--bloom-ink); }
+.bloom-shell .bell-rail-brand .bell-title { font-size:28px; }
+.bloom-shell .bell-rail-brand .bell-crest { display:none; }
+.bloom-shell .bell-rail-brand .bloom-edition { letter-spacing:.2em; color:var(--bloom-muted); }
+.shell12.bell-editorial.bloom-shell .rail12 .nav { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.bloom-shell .bell-nav-group,.bloom-shell .bell-nav-more { display:grid; width:100%; min-width:0; gap:3px; border-color:var(--bloom-line); }
+.shell12.bell-editorial.bloom-shell .rail12 .nav button {
+    display:flex; align-items:center; width:100%; min-width:0; min-height:42px;
+    padding:9px 12px; gap:9px; font:500 14px system-ui; color:var(--bloom-ink);
+    background:transparent; border:0; border-radius:10px; text-align:left;
+}
+.bloom-shell .bell-nav-icon { color:var(--bloom-muted); }
+.bloom-shell .bell-nav-more summary { color:var(--bloom-muted); font:13px system-ui; }
+.shell12.bell-editorial.bloom-shell .rail12 .nav button:hover,
+.shell12.bell-editorial.bloom-shell .rail12 .nav button:focus-visible { background:#d5c3e5; color:var(--bloom-ink); }
+.shell12.bell-editorial.bloom-shell .main {
+    grid-area:1 / 2; display:flex; flex-direction:column; min-width:0; min-height:0;
+    width:100%; height:100%; max-width:none; margin:0; padding:12px;
+    box-sizing:border-box; overflow:auto; overscroll-behavior:contain; background:#e9e0f1;
+}
+.bloom-shell .episode { flex:0 0 auto; margin:0 0 8px; color:var(--bloom-muted); }
+.bloom-shell .episode span { color:var(--bloom-muted); }
+.bloom-shell .episode .story-toggle { display:none; }
+.bloom-shell .side,.bloom-shell .foot { display:none !important; }
+.bloom-stage {
+    display:flex; flex-direction:column; flex:1 0 auto;
+    position:relative; min-width:0; isolation:isolate;
+    background:#d5c6e4; border-radius:16px; overflow:hidden;
+}
+.shell12.bell-editorial.bloom-shell .bloom-stage > .scene {
+    flex:1 0 auto; position:relative; height:clamp(270px,48dvh,680px);
+    width:100%; border:0; border-radius:0; box-shadow:none;
+}
+.bloom-shell .bloom-stage .scene .sprite,
+.bloom-shell .bloom-stage .scene .sprite:has(.anime-sprite),
+.bloom-shell .bloom-stage .scene .sprite.protagonist:has(.anime-sprite) { height:94%; bottom:0; max-width:96%; }
+.bloom-shell .bloom-stage .scene .loc,.bloom-shell .bloom-stage .scene .timechip,
+.bloom-shell .bloom-stage .scene .moodchip { display:none; }
+.shell12.bell-editorial.bloom-shell .bloom-stage > .dialog {
+    position:relative; z-index:4; flex:0 0 auto; width:auto; min-width:0; height:auto;
+    max-height:none; margin:-22px 12px 12px; padding:14px clamp(14px,2vw,26px);
+    color:var(--bloom-ink); background:#f8f3fbea; border:1px solid #fff;
+    border-radius:16px; box-shadow:0 4px 16px #49385615; overflow:visible;
+}
+.bloom-shell .bloom-stage .dialog::before { content:none; }
+.bloom-shell .bloom-stage .speaker { display:inline-block; color:white; background:#82629f; border:0; border-radius:20px; padding:5px 17px; font:500 14px system-ui; }
+.bloom-shell .bloom-stage .dialog p { color:var(--bloom-ink); font:400 clamp(16px,1.25vw,20px)/1.5 system-ui; margin:8px 0; min-height:0; overflow-wrap:anywhere; }
+.bloom-shell .bloom-stage .choices { display:grid; gap:6px; margin:8px 0; }
+.bloom-shell .bloom-stage .choice { min-height:44px; padding:9px 14px; background:#eee5f6; color:var(--bloom-ink); border:1px solid var(--bloom-line); border-radius:12px; font:14px/1.4 system-ui; box-shadow:none; text-align:left; }
+.bloom-shell .bloom-stage .choice:hover,.bloom-shell .bloom-stage .choice:focus-visible { background:#d5c3e5; color:var(--bloom-ink); }
+.bloom-controls { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px; margin-top:8px; }
+.bloom-controls .nextrow { margin:0; padding:0; }
+.bloom-shell .bloom-controls button,.bloom-shell .typeSkip11 { min-height:34px; padding:6px 13px; border-radius:18px; font:13px system-ui; background:#e6daef; color:var(--bloom-ink); border:0; box-shadow:none; }
+.bloom-shell .bloom-controls .primary { background:var(--bloom-accent); color:white; min-height:40px; padding:8px 22px; }
+.bloom-mobile-nav { display:none; }
+.bloom-shell .main > .map { background:var(--bloom-paper); color:var(--bloom-ink); border-color:var(--bloom-line); }
+.bloom-shell .main > .map h2 { color:var(--bloom-ink); }
+body:has(.bloom-shell) #modal .panel { background:#f7f2fa; color:#40364d; border-color:#d7c8e4; }
+body:has(.bloom-shell) #modal .panelhead { background:#e9e0f1; color:#40364d; }
+body:has(.bloom-shell) #modal .panelhead h2,body:has(.bloom-shell) #modal .panelhead button { color:#40364d; }
+body:has(.bloom-shell) #modal .bppanel { background:#e9e0f1; color:#40364d; }
+@media(max-width:767px) {
+    .shell12.bell-editorial.bloom-shell { grid-template-rows:auto minmax(0,1fr) auto; }
+    .shell12.bell-editorial.bloom-shell > .top { padding:7px 10px; }
+    .bloom-shell .top .brand { font-size:20px; }
+    .bloom-shell .top .sub,.bloom-shell .top .dateBadge12 b { display:none; }
+    .bloom-shell .topStatus12 { gap:4px; }
+    .bloom-shell .top .dateBadge12,.bloom-shell .top .coins12 { padding:4px 8px; font-size:12px; }
+    .shell12.bell-editorial.bloom-shell .layout,.shell12.bell-editorial.bloom-shell.story-focus .layout { display:block !important; }
+    .shell12.bell-editorial.bloom-shell .rail12 { display:none; }
+    .shell12.bell-editorial.bloom-shell.bloom-menu-open .rail12 {
+        display:flex; position:absolute; z-index:30; left:8px; right:8px;
+        bottom:calc(68px + env(safe-area-inset-bottom)); max-height:65dvh;
+        border:1px solid var(--bloom-line); border-radius:16px; box-shadow:0 6px 28px #40364d40;
+    }
+    .bloom-menu-open .bell-rail-brand { display:none; }
+    .shell12.bell-editorial.bloom-shell .main { display:flex; padding:0; }
+    .bloom-shell .episode { font-size:10px; padding:5px 10px; margin:0; }
+    .bloom-stage { border-radius:0; }
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .scene { height:clamp(220px,40dvh,480px); }
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { margin:-16px 8px 8px; padding:12px 14px; }
+    .bloom-shell .bloom-stage .dialog p { font-size:16px; }
+    .bloom-mobile-nav {
+        display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center;
+        background:#e9e0f1; border-top:1px solid var(--bloom-line);
+        padding:4px 4px calc(4px + env(safe-area-inset-bottom)); min-width:0;
+    }
+    .bloom-mobile-nav button {
+        position:relative; min-width:0; min-height:52px; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:3px; padding:4px 1px;
+        color:var(--bloom-ink); background:transparent; border:0; font:11px system-ui;
+    }
+    .bloom-mobile-nav .bell-nav-icon { width:22px; height:22px; }
+    .bloom-mobile-nav em { position:absolute; right:14%; top:1px; background:#9b5991; color:white; font:10px system-ui; border-radius:10px; padding:2px 4px; }
+    .bloom-cover .bell-cover-copy { background:transparent; padding:16px 20px 24px; box-sizing:border-box; }
+    .bloom-cover .bell-cover-visual::after { background:linear-gradient(0deg,#e9e0f1,transparent 35%); }
+}
+@media(min-width:768px) and (max-width:1100px) {
+    .shell12.bell-editorial.bloom-shell .layout,.shell12.bell-editorial.bloom-shell.story-focus .layout { grid-template-columns:170px minmax(0,1fr) !important; }
+}
+@media(prefers-reduced-motion:reduce) { .bloom-shell * { scroll-behavior:auto !important; } }

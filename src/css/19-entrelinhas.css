@@ -1,0 +1,13 @@
+/* Investigation panels use the same light palette as Bloom. */
+.entre-modal { background:#f3edf8; color:#40364d; }
+.entre-modal .panelhead { background:#e8dff2; color:#40364d; }
+.entre-modal .panelhead h2,.entre-modal .panelhead button { color:#40364d; }
+.entre-panel { display:grid; gap:14px; }
+.entre-header,.entre-talk,.entre-clue { padding:16px; background:#faf7fc; color:#40364d; border:1px solid #dbcee8; border-radius:14px; }
+.entre-header h3 { font-size:24px; font-weight:500; margin:8px 0; }
+.entre-header small,.entre-talk small,.entre-clue small { color:#735c91; font-size:12px; }
+.entre-stage { position:relative; min-height:230px; overflow:hidden; border-radius:14px; }
+.entre-bg,.entre-bg > svg { position:absolute; inset:0; width:100%; height:100%; }
+.entre-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.entre-panel .choice { background:#ede4f5; color:#40364d; border:1px solid #d2bfe5; }
+@media(max-width:560px) { .entre-grid { grid-template-columns:1fr; } }
