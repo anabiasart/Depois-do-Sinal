@@ -111,3 +111,43 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     .shell12.bell-editorial.bloom-shell .main > .bloom-stage { grid-template-columns:minmax(0,1fr) minmax(260px,44%); grid-template-rows:minmax(0,1fr); }
     .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { max-height:none; border-radius:0; }
 }
+
+/* Bloom 2.2: background and actor are separate cinematic layers. */
+.shell12.bell-editorial.bloom-shell .bloom-stage > .scene {
+    background:#847680; isolation:isolate;
+}
+.bloom-shell .bloom-stage .scene > .bg {
+    position:absolute; inset:0; width:100%; height:100%;
+    z-index:0; object-fit:cover; pointer-events:none;
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-medium > .bg {
+    filter:brightness(.92) saturate(.88);
+}
+.bloom-shell .bloom-stage .scene::before {
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(90deg,#30263020,transparent 30%,transparent 70%,#30263020);
+    box-shadow:inset 0 0 75px #30263022;
+}
+.bloom-shell .bloom-stage .scene::after {
+    pointer-events:none; z-index:1;
+    background:linear-gradient(0deg,#30263035,transparent 28%);
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-medium .sprite:has(.bloom-dialogue-crop) {
+    position:absolute; left:50%; right:auto; transform:translateX(-50%);
+    height:96%; bottom:0; max-width:92%; width:auto; z-index:2;
+}
+.bloom-shell .scene.bloom-camera-medium .bloom-dialogue-crop {
+    aspect-ratio:var(--bloom-camera-ratio, .75); display:block;
+    filter:saturate(.91) contrast(.97) drop-shadow(0 2px 4px #30263026);
+}
+.bloom-shell .scene[data-bloom-light="night"] > .bg { filter:brightness(.75) saturate(.8); }
+.bloom-shell .scene[data-bloom-light="night"] .bloom-dialogue-crop { filter:brightness(.83) saturate(.82); }
+.bloom-shell .scene[data-bloom-location="garden"] .bloom-dialogue-crop { filter:saturate(.9) contrast(.97) sepia(.035); }
+.bloom-shell .scene .petals { z-index:3; }
+@media(min-width:1200px) {
+    .shell12.bell-editorial.bloom-shell .main > .bloom-stage { width:100%; max-width:1500px; margin-inline:auto; }
+}
+@media(max-width:767px) {
+    .bloom-shell .bloom-stage .scene.bloom-camera-medium .sprite:has(.bloom-dialogue-crop) { height:100%; max-width:100%; }
+    .bloom-shell .bloom-stage .scene::before { box-shadow:inset 0 0 25px #30263020; }
+}
