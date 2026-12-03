@@ -2,6 +2,12 @@
 
 Registro das principais mudanças de **Depois do Sinal**. As versões anteriores à publicação da v0.14 são reconstruídas a partir do histórico de desenvolvimento e das seções do código atual, não de tags ou releases independentes do GitHub. Datas não confirmadas foram omitidas. A numeração segue as versões do projeto.
 
+## [0.18 — em desenvolvimento]
+
+- Corrige a cópia opcional de sprites experimentais no build Vite.
+- Inclui build web e verificação TypeScript na regressão automatizada.
+- Alinha a versão do manifesto ao lockfile; nenhuma mudança de save ou arte.
+
 ## [Não publicado]
 
 ### Documentação

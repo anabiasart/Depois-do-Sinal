@@ -2,7 +2,7 @@
 
 > Depois que o sinal toca, a verdadeira história começa.
 
-![Versão](https://img.shields.io/badge/versão-0.14-9b5278)
+![Versão](https://img.shields.io/badge/versão-0.18--dev-9b5278)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-e8c66a?logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-76536f)
 
@@ -12,7 +12,7 @@
 
 > A publicação via GitHub Pages depende da configuração de hospedagem do repositório. A execução local não depende dela.
 
-## O que já existe na v0.14
+## Funcionalidades existentes
 
 - Cinco episódios narrativos, com escolhas, afinidade e confiança.
 - Seis interesses românticos, incluindo Raven em uma história paralela.
@@ -39,7 +39,7 @@ A história principal tem cinco episódios: *A garota nova*, *Péssimas primeira
 
 ## Executar localmente
 
-Requisitos: navegador moderno e os arquivos do projeto na mesma pasta. A distribuição versionada abre diretamente, sem dependências. Para editar os fontes, use Node.js 18+ e execute o build.
+Requisitos: navegador moderno e os arquivos do projeto na mesma pasta. A distribuição versionada abre diretamente, sem dependências. Para editar os fontes, use Node.js 22, execute `npm ci` e `npm run dev:rebuild`. Para gerar a distribuição web, use `npm run build:web`.
 
 ```bash
 git clone https://github.com/anabiasart/Depois-do-Sinal.git

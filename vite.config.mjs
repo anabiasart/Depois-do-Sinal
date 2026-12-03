@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // The classic game remains available until its systems have been migrated.
@@ -16,7 +16,7 @@ export default defineConfig({
                     this.emitFile({
                         type: 'asset',
                         fileName,
-                        source: readFileSync(fileURLToPath(new URL(fileName, import.meta.url)))
+                        source: readFileSync(sourcePath)
                     });
                 }
             }
