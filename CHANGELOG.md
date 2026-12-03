@@ -4,6 +4,7 @@ Registro das principais mudanças de **Depois do Sinal**. As versões anteriores
 
 ## [0.18 — em desenvolvimento]
 
+- Adiciona extrator de mídias sem perda, manifesto SHA-256 e testes de preservação de índices. O carregamento legado permanece ativo.
 - Corrige a cópia opcional de sprites experimentais no build Vite.
 - Inclui build web e verificação TypeScript na regressão automatizada.
 - Alinha a versão do manifesto ao lockfile; nenhuma mudança de save ou arte.

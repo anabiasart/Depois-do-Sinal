@@ -7,6 +7,7 @@
         "build": "node scripts/build.cjs",
         "check": "node --check game.js",
         "artes": "node scripts/artes.cjs",
+        "media:extract": "node scripts/extract-media.cjs",
         "test": "node --test tests/unit/*.test.cjs",
         "test:e2e": "python tests/e2e/test_game.py",
         "format": "npx --yes prettier@3.6.2 --write \"src/**/*.{js,mjs,css,json}\" \"scripts/**/*.cjs\" \"tests/**/*.cjs\" index.html package.json vite.config.mjs && npm run build",
