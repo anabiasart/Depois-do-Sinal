@@ -166,6 +166,9 @@ function renderEntrelinhasIdentity(app) {
     frame.className = 'bloom-stage';
     scene.before(frame);
     frame.append(scene, dialog);
+    // Keep background composition independent from the dialogue camera.
+    scene.dataset.bloomLocation = state.loc || '';
+    scene.dataset.bloomLight = world12().phase || 'day';
     // A camera crop changes only the displayed SVG, never the original art.
     const actor = scene.querySelector('.sprite > svg.bloom-full-body');
     if (actor) {
@@ -177,6 +180,7 @@ function renderEntrelinhasIdentity(app) {
             actor.setAttribute('viewBox', [x,y,w,h*fraction].join(' '));
             actor.setAttribute('preserveAspectRatio','xMidYMin meet');
             actor.classList.add('bloom-dialogue-crop');
+            actor.style.setProperty('--bloom-camera-ratio', String(w/(h*fraction)));
             scene.classList.add('bloom-camera-medium');
         }
     }
