@@ -13,8 +13,9 @@ function affText94(id){
   })[id]||'Gostei da nossa conversa.'
 }
 
-const canReply94=(m,i)=>!m.topic7&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
-let chosen94=null,search94='',scroll94=null;
+const canReply94=(m,i)=>!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
+let search94='';
+const threadPageSize94=20;
 function events94(id){
   let events=[];
   state.messages.forEach((m,i)=>{
@@ -35,8 +36,27 @@ function events94(id){
 function last94(id){return events94(id).at(-1)}
 function pendingList94(id){return state.messages.map((m,i)=>({m,i})).filter(({m,i})=>m.who===id&&canReply94(m,i))}
 function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';if(m?.invite90)controls=inviteControls90(m.invite90);else if(m?.invite5){const st=state.e4.invites[m.who];controls=state.node==='e4pick'&&st==='pending'?`<div class="bpactions">${button90('invite5','Aceitar dupla','data-id="'+m.who+'" data-i="1"')}${button90('invite5','Recusar','data-id="'+m.who+'" data-i="0"')}</div>`:pill90(({accepted:'Dupla aceita',declined:'Recusado',closed:'Encerrado'})[st]||'Encerrado')}
-return `<div class="message94 ${mine?'own94':''}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}${esc(e.text||'')}${m&&d.stars.includes(e.i)?'<span class="starflag94"> ★</span>':''}</div>${m?`<div class="msgtools94">${button90('bp90star',d.stars.includes(e.i)?'★':'☆',`data-i="${e.i}" aria-label="Favoritar mensagem"`)}${canReply94(m,e.i)?button90('select94','Responder',`data-i="${e.i}"`):''}</div>`:''}${controls}</div>`}
-thread90=function(id){const list=events94(id),pending=pendingList94(id),selected=pending.find(x=>x.i===chosen94)||pending[0];let prev=Symbol(),hist='';for(const e of list){if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}hist+=bubble94(e)}const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div><span class="pending94">${pending.length?pending.length+' para responder':'Em dia'}</span></div><div class="history94" tabindex="0" aria-label="Histórico da conversa">${hist||'<p class="bpmuted">Ainda não há mensagens.</p>'}</div><div class="composer94">${selected?`<div class="composerhead94"><b>Responder a ${name90(id)}</b><span>${pending.findIndex(x=>x.i===selected.i)+1} de ${pending.length}</span></div><div class="quote94">${esc(selected.m.text)}</div><div class="bpchoices">${replies90(id,selected.m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${selected.i}" data-j="${j}"`)).join('')}</div><div class="bpactions">${pending.length>1?button90('next94','Outra mensagem',`data-i="${selected.i}"`):''}${button90('skip94','Deixar sem resposta',`data-i="${selected.i}"`)}</div>`:'<p class="bpmuted">Nenhuma mensagem aguardando resposta.</p>'}${topics?`<details class="topics94"><summary>Puxar assunto</summary><div class="bpactions">${topics}</div></details>`:''}</div></div>`}
+ const pending=m&&canReply94(m,e.i),starred=m&&d.stars.includes(e.i);
+ const busy=m&&isTyping95(m.who);
+ const reply=pending?`<details class="inline-reply94"><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
+ const star=m?`<details class="message-menu94"><summary aria-label="Opções da mensagem">⋯</summary>${button90('bp90star',starred?'Tirar dos favoritos':'Favoritar',`data-i="${e.i}"`)}</details>`:'';
+ return `<div class="message94 ${mine?'own94':''}" data-event94="${e.i}-${e.kind}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}<span class="message-text94">${esc(e.text||'')}</span>${starred?'<span class="starflag94"> ★</span>':''}</div>${controls}${reply}${star}</div>`;
+}
+
+thread90=function(id){
+ const all=events94(id),limit=threadWindow94?.owner===state&&threadWindow94.id===id?threadWindow94.limit:threadPageSize94;
+ const list=all.slice(-limit),pending=pendingList94(id).length;
+ let prev=Symbol(),hist='';
+ for(const e of list){
+  if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}
+  hist+=bubble94(e);
+ }
+ const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');
+ return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div>${pending?`<small class="pending94">${pending} para responder</small>`:''}</div>
+ <div class="history94" tabindex="0" aria-label="Histórico da conversa">${all.length>list.length?button90('older94','Ver anteriores'):''}${hist||'<p class="bpmuted">Ainda não há mensagens.</p>'}${isTyping95(id)?dots95(name90(id)):''}</div>
+ ${topics?`<details class="topics94 thread-topics94"><summary>Puxar assunto</summary><div class="bpactions">${topics}</div></details>`:''}</div>`;
+};
+
 chats90=function(){const d=data94(),all=phoneContacts7().slice().sort((a,b)=>{const A=last94(a),B=last94(b);return (B?.pos??-1)-(A?.pos??-1)||(B?.sub??0)-(A?.sub??0)});const ids=all.filter(id=>filter90!=='unread'||unread90(id));const search=search94.toLocaleLowerCase('pt-BR');const list=ids.map(id=>{const x=last94(id),n=unread90(id),q=pendingList94(id).length;return `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}" data-search="${esc(name90(id).toLocaleLowerCase('pt-BR'))}" aria-pressed="${chat90===id}" ${search&&!name90(id).toLocaleLowerCase('pt-BR').includes(search)?'hidden':''}>${face90(id)}<span><b>${name90(id)}</b><small>${esc((x?.kind==='out'?'Você: ':'')+(x?.text||''))}</small>${q?`<small class="waiting94">${q} para responder</small>`:''}</span>${n?pill90(String(n)):''}</button>`}).join('');return `<div class="bpinbox inbox94"><div class="bpinboxleft"><h3>Conversas</h3><input id="search94" placeholder="Buscar contato" aria-label="Buscar contato" value="${esc(search94)}"><div class="bpactions filters94">${[['all','Todas'],['unread','Não lidas'],['stars','Favoritas']].map(([k,n])=>button90('bp90filter',n,`data-id="${k}" aria-pressed="${filter90===k}"`)).join('')}</div><div class="contacts94">${filter90==='stars'?d.stars.filter(i=>state.messages[i]).map(i=>{let m=state.messages[i];return `<button class="bpcontact" data-act="bp90chat" data-id="${m.who}"><span><b>${name90(m.who)} ★</b><small>${esc(m.text)}</small></span></button>`}).join('')||'<p class="bpmuted">Nenhuma favorita.</p>':list||'<p class="bpmuted">Nenhuma conversa nesta lista.</p>'}${state.episode>=4?button90('bp90chat','♡ Grupo de Bellmont','data-id="group"'):''}</div></div><div class="bpthread">${chat90==='group'?`<div class="thread94 group94"><div class="history94">${group90()}</div></div>`:chat90&&all.includes(chat90)?thread90(chat90):'<div class="bpempty"><span>✉</span><h3>Suas conversas, em ordem.</h3><p>Escolha um contato. As mensagens e as respostas ficam no mesmo histórico.</p></div>'}</div></div>`}
 const replies94base=replies90;
 replies90=function(id,m){
@@ -58,34 +78,37 @@ replies90=function(id,m){
   return pick(['Gostei de receber sua mensagem.','Também gostei de conversar com você.'],['Me conta mais quando nos encontrarmos.','Combinado.'],['A gente se fala depois.','Até mais.'])
 };
 
+let threadWindow94=null;
 const phone94base=phone7;
 phone7=function(){
-  phone94base();
-  if(app90==='messages'){
-    const h=document.querySelector('.history94');
-    if(h){
-      h.scrollTop=h.scrollHeight;
-      requestAnimationFrame(()=>{
-        if(h.isConnected)h.scrollTop=h.scrollHeight
-      })
-    }
-    
-  }
-  
+ const previous=app90==='messages'&&chat90&&document.querySelector('.history94');
+ const same=threadWindow94?.owner===state&&threadWindow94.id===chat90;
+ const followBottom=!previous||!same||previous.scrollHeight-previous.scrollTop-previous.clientHeight<32;
+ const previousTop=previous?.scrollTop||0;
+ if(!same)threadWindow94=chat90?{owner:state,id:chat90,limit:threadPageSize94}:null;
+ phone94base();
+ const h=app90==='messages'&&document.querySelector('.history94');
+ if(h)h.scrollTop=followBottom?h.scrollHeight:previousTop;
 };
-
 document.addEventListener('input',e=>{
   if(e.target.id!=='search94')return;search94=e.target.value;let q=search94.toLocaleLowerCase('pt-BR');document.querySelectorAll('.contact94').forEach(b=>b.hidden=!b.dataset.search.includes(q))
 });
 
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||!state||b.disabled)return;const a=b.dataset.act;if(!['select94','next94','skip94'].includes(a))return;e.stopImmediatePropagation();let i=Number(b.dataset.i),m=state.messages[i];if(!m||m.who!==chat90||!canReply94(m,i))return;if(a==='select94')chosen94=i;if(a==='next94'){
-    const p=pendingList94(chat90);chosen94=p[(p.findIndex(x=>x.i===i)+1)%p.length]?.i
-  }
-  if(a==='skip94'){
-    data94().archived94.push(i);chosen94=null;persist()
-  }
-  phone7()
+ const b=e.target.closest('[data-act]');if(!b||!state||b.disabled)return;
+ const a=b.dataset.act;if(!['skip94','older94'].includes(a))return;
+ e.stopImmediatePropagation();
+ if(a==='older94'){
+  const old=document.querySelector('.history94 [data-event94]');if(!old||!threadWindow94)return;
+  const key=old.dataset.event94,top=old.getBoundingClientRect().top;
+  threadWindow94.limit+=threadPageSize94;phone7();
+  const h=document.querySelector('.history94'),anchor=h?.querySelector(`[data-event94="${key}"]`);
+  if(anchor){anchor.focus({preventScroll:true});h.scrollTop+=anchor.getBoundingClientRect().top-top;}
+  (h?.querySelector('[data-act="older94"]')||h)?.focus({preventScroll:true});
+  return;
+ }
+ const i=Number(b.dataset.i),m=state.messages[i];if(!m||m.who!==chat90||!canReply94(m,i))return;
+ data94().archived94.push(i);persist();phone7();
 },true);
 
 const cover94base=cover;cover=function(){return cover94base().replace(/Edição 0\.[0-9.]+[^<]*/,'Edição 0.9.4 • Conversas de Bellmont')};

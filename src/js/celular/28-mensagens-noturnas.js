@@ -129,8 +129,24 @@ replies90=function(id,m){
 };
 
 const oldEvents95=events94;events94=function(id){return oldEvents95(id).filter(e=>e.kind!=='answer'||!isTyping95(id,e.i))};
-const oldBubble95=bubble94;bubble94=function(e){let h=oldBubble95(e),m=e.m;if(!m)return h;let a=media95[m.who];if(!a)return h;let extra='';if(m.night95)extra+='<div class="night95">☾ '+esc(m.clock95||'23:18')+' · Conversa noturna</div>';if(m.media95==='voice')extra+=`<div class="media95"><b>♫ Áudio de ${name90(m.who)}</b><audio controls preload="none" src="${mediaURL14(a.audio,'audio/mpeg')}"></audio><details><summary>Transcrição</summary><p>${esc(a.voice)}</p></details><small>Voz sintetizada</small></div>`;if(m.media95==='photo')extra+=`<div class="media95"><button class="photo95" data-act="photo95" data-id="${m.who}" aria-label="Ampliar fotografia"><img loading="lazy" src="${mediaURL14(a.photo,'image/webp')}" alt="${esc(a.caption)}"></button><small>Toque para ampliar</small></div>`;if(m.media95==='voice')h=h.replace(esc(e.text||''),'Mensagem de voz');return extra?h.replace('</div>',extra+'</div>'):h};
-const oldThread95=thread90;thread90=function(id){let h=oldThread95(id),n=intimacy95(id);if(media95[id])h=h.replace('<span class="pending94">',`<span class="intimacy95">${['Conhecendo','À vontade','Cumplicidade','Carinho especial'][n]}</span><span class="pending94">`);if(isTyping95(id))h=h.replace('<div class="composer94">',dots95(name90(id))+'<div class="composer94 busy95" inert>');return h};
+const oldBubble95=bubble94;
+bubble94=function(e){
+ const h=oldBubble95(e),m=e.m,a=media95[m?.who];
+ if(!a)return h;
+ let extra=m.night95?`<small class="night95">${esc(m.clock95||'23:18')} · Conversa noturna</small>`:'';
+ if(m.media95==='voice')extra+=`<div class="media95">${button90('playvoice94','Ouvir áudio',`data-id="${m.who}"`)}<details><summary>Transcrição</summary><p>${esc(a.voice)}</p></details></div>`;
+ if(m.media95==='photo')extra+=`<div class="media95">${button90('photo95','Ver foto',`data-id="${m.who}"`)}</div>`;
+ if(!extra)return h;
+ return h.replace(`<span class="message-text94">${esc(e.text||'')}</span>`,
+  `<span class="message-text94">${m.media95==='voice'?'Mensagem de voz':esc(e.text||'')}</span>${extra}`);
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act="playvoice94"]');if(!b)return;
+ const clip=media95[b.dataset.id];if(!clip?.audio)return;
+ const audio=document.createElement('audio');
+ audio.controls=true;audio.setAttribute('aria-label','Mensagem de voz sintetizada');audio.src=mediaURL14(clip.audio,'audio/mpeg');
+ b.replaceWith(audio);audio.play().catch(()=>{});
+});
 const groupExtra95=[
 {
   who:'theo',

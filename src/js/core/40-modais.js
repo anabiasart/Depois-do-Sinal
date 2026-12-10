@@ -45,16 +45,21 @@ function backModal(title) {
     if (modalType === 'entrelinhas') return calendar12();
     if (modalType === 'profile') return modal('cast');
     if (modalType === 'phone') {
+        if (title === 'Foto recebida') return phone7();
         if (app90 === 'feed' && storyOpen13) {
             storyOpen13 = null;
+            return phone7();
+        }
+        if (app90 === 'messages' && filter90 === 'archive') {
+            filter90 = 'all'; chat90 = null;
             return phone7();
         }
         if (app90 === 'messages' && chat90 !== null) {
             chat90 = null;
             return phone7();
         }
-        if (app90 !== 'home') {
-            app90 = 'home';
+        if (app90 !== 'messages') {
+            app90 = ['contacts','invites','photos','agenda','settings'].includes(app90) ? 'home' : 'messages';
             return phone7();
         }
     }

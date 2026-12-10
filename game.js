@@ -839,16 +839,21 @@ function backModal(title) {
     if (modalType === 'entrelinhas') return calendar12();
     if (modalType === 'profile') return modal('cast');
     if (modalType === 'phone') {
+        if (title === 'Foto recebida') return phone7();
         if (app90 === 'feed' && storyOpen13) {
             storyOpen13 = null;
+            return phone7();
+        }
+        if (app90 === 'messages' && filter90 === 'archive') {
+            filter90 = 'all'; chat90 = null;
             return phone7();
         }
         if (app90 === 'messages' && chat90 !== null) {
             chat90 = null;
             return phone7();
         }
-        if (app90 !== 'home') {
-            app90 = 'home';
+        if (app90 !== 'messages') {
+            app90 = ['contacts','invites','photos','agenda','settings'].includes(app90) ? 'home' : 'messages';
             return phone7();
         }
     }
@@ -2621,7 +2626,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 // bellphone | v0.14
 /* v0.9 — BellPhone 2.0 */
 const phoneApps90={
-  home:['⌂','Início'],
+  home:['⋯','Mais'],
   messages:['✉','Mensagens'],
   feed:['✿','BellFeed'],
   contacts:['♙','Contatos'],
@@ -2631,7 +2636,7 @@ const phoneApps90={
   settings:['⚙','Ajustes']
 };
 
-let app90='home',chat90=null,filter90='all';
+let app90='messages',chat90=null,filter90='all';
 const phoneData90={
  dante:{
   invite:'Tenho uma música nova. Quer ouvir antes de todo mundo?',
@@ -2767,8 +2772,9 @@ function thread90(id){const d=data90();let h=`<div class="bpthreadhead">${face90
 const feed90=[['mabel',1,'Primeiro dia e já temos assunto para uma temporada inteira. 🌸'],['dante',2,'Ensaio encerrado. O amplificador sobreviveu.'],['soren',2,'O cronograma do festival está atualizado no mural.'],['theo',2,'Treino de hoje: 3 cestas, 1 tropeço. Progresso!'],['ezra',3,'A luz na biblioteca às quatro da tarde merece uma exposição.'],['scarlett',3,'Rumores não são informações. Obrigada.'],['iris',4,'A decoração do festival está quase pronta. Estrelas em todo lugar.'],['valentim',4,'Um ensaio sem plateia às vezes é a melhor apresentação.'],['cecilia',5,'A comissão agradece a colaboração de todos.']];
 
 function feedPanel90(){const d=data90(),v=closet9(state);let posts=feed90.map((p,i)=>({id:'npc'+i,who:p[0],day:p[1],text:p[2],likes:2+i%4})).filter(p=>p.day<=state.episode&&known90(p.who));posts.push(...v.posts.map((p,i)=>({id:'look'+i,who:'me',day:state.episode,text:p.caption||'Meu look de Bellmont ♡',photo:v.photos[p.photo],likes:p.likes||0,comments:p.comments||[]})));return `<div class="bpsection"><h3>BellFeed</h3><p class="bpmuted">O mural dos estudantes. Tudo acontece dentro do jogo.</p><div class="bpactions">${button90('bp90publish','Publicar meu visual')}${button90('bp90app','Meu álbum','data-id="photos"')}</div>${posts.reverse().map(p=>`<article class="bppost"><div class="bpthreadhead">${face90(p.who)}<div><b>${p.who==='me'?esc(state.name):name90(p.who)}</b><small>Dia ${p.day}</small></div></div><p>${esc(p.text)}</p>${p.photo?`<div class="bpfeedart bg9-${['rose','night','garden'].includes(p.photo.bg)?p.photo.bg:'rose'}">${art9(p.photo.look,true)}</div>`:''}<div class="bpactions">${button90('bp90like',(d.likes.includes(p.id)?'♥ ':'♡ ')+(p.likes+(d.likes.includes(p.id)?1:0)),`data-id="${p.id}"`)}${p.who!=='me'?button90('bp90comment','Comentar',`data-id="${p.id}"`):''}</div>${(p.comments||[]).map(c=>`<p class="bpcomment">${esc(c)}</p>`).join('')}${d.comments[p.id]?`<p class="bpcomment">Você: ${esc(d.comments[p.id])}</p>`:''}</article>`).join('')}</div>`}
-phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const nav=Object.entries(phoneApps90).map(([k,[icon,title]])=>`<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${app90===k}"><span>${icon}</span>${title}${k==='messages'&&count?`<em>${count}</em>`:k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`).join('');
-if(app90==='home')h=`<div class="bphome"><div class="bphero"><span>COLÉGIO BELLMONT · DIA ${state.episode}</span><h3>Seu mundo,<br>depois do sinal.</h3><p>${esc(d.status)}</p><div class="bpactions">${pill90(count+' não lidas')}${pill90(pending+' convites')}</div></div><div class="bpappgrid">${Object.entries(phoneApps90).filter(([k])=>k!=='home').map(([k,[i,t]])=>`<button data-act="bp90app" data-id="${k}"><span>${i}</span><b>${t}</b>${k==='messages'&&count?`<em>${count}</em>`:''}</button>`).join('')}<button data-act="bp90shop"><span>✦</span><b>BellShop</b></button><button data-act="sound"><span>♫</span><b>Música</b></button></div><div class="bphomefoot">${esc(state.name)} · ${wallet8(state).coins} BellCoins</div></div>`;
+phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
+ const nav=mainApps.map(k=>{const [icon,title]=phoneApps90[k];return `<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${active===k}"><span aria-hidden="true">${icon}</span>${k==='messages'?'Conversas':title}${k==='messages'&&count?`<em>${count}</em>`:''}</button>`}).join('');
+ if(app90==='home')h=`<div class="bphome"><h3>Mais</h3><div class="bpappgrid">${['contacts','invites','photos','agenda','settings'].map(k=>{const [i,t]=phoneApps90[k];return `<button data-act="bp90app" data-id="${k}"><span aria-hidden="true">${i}</span><b>${t}</b>${k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`}).join('')}<button data-act="bp90shop"><span aria-hidden="true">✦</span><b>BellShop</b></button></div></div>`;
 if(app90==='messages')h=chats90();
 if(app90==='contacts')h=`<div class="bpsection"><h3>Contatos</h3>${[...romance93(),'mabel','scarlett','iris','cecilia'].map(id=>`<article class="bpcontactcard">${face90(id)}<div><b>${name90(id)}</b><small>${known90(id)?romance93().includes(id)?stage(id):'Amizade':'Ainda não conhecido'}</small></div>${known90(id)?button90('bp90chat','Conversar',`data-id="${id}"`):''}${romance93().includes(id)?button90('profile','Ficha',`data-id="${id}"`):''}</article>`).join('')}</div>`;
 if(app90==='invites')h=`<div class="bpsection"><h3>Convites pessoais</h3><p class="bpmuted">Encontros opcionais, sem interromper o episódio.</p>${Object.entries(d.invites).map(([id,x])=>`<article class="bppost"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${phoneData90[id].place} · ${inviteStatus90(id)}</small></div></div><p>${esc(phoneData90[id].invite)}</p>${inviteControls90(id)}</article>`).join('')||'<p>Os convites aparecem a partir do dia 2, com 8 pontos de confiança.</p>'}<h3>Duplas do festival</h3>${Object.entries(state.e4.invites||{}).map(([id,x])=>`<p>${name90(id)} · ${esc(({pending:'Pendente',accepted:'Aceito',declined:'Recusado',closed:'Encerrado'})[x]||x)}</p>`).join('')||'<p class="bpmuted">Nenhuma dupla registrada.</p>'}</div>`;
@@ -2801,7 +2807,7 @@ function publish90(i){
 }
 
 function meet90(id){const p=phoneData90[id];if(!p||data90().invites[id]?.status!=='accepted')return;modalType='phone';showPanel('Encontro · '+name90(id),`<div class="bpmeet"><div class="bpmeetart">${bg(p.loc==='garden'?'gate':p.loc)}<div>${sprite(id,'smile')}</div></div><p class="bpmuted">${p.place} · encontro opcional</p><p>${esc(p.scene)}</p><h3>${esc(p.question)}</h3><div class="bpchoices">${p.answers.map((a,i)=>button90('bp90dateanswer',esc(a[0]),`data-id="${id}" data-i="${i}"`)).join('')}</div>${button90('bp90app','Voltar sem concluir','data-id="invites"')}</div>`)}
-const modal90base=modal;modal=function(t){if(t==='phone'){if(modalType!=='phone'){app90='home';chat90=null;filter90='all'}return phone7()}if(t==='about'){modalType=t;return showPanel('Depois do Sinal · v0.9','<p>BellPhone 2.0 · Cinco episódios, ateliê Signature, conversas, convites jogáveis, BellFeed, agenda, álbum e perfil. Tudo funciona offline.</p><p>Os diálogos são roteirizados; o mural é uma simulação local.</p>')}return modal90base(t)};
+const modal90base=modal;modal=function(t){if(t==='phone'){if(modalType!=='phone'){app90='messages';chat90=null;filter90='all';search94=''}return phone7()}if(t==='about'){modalType=t;return showPanel('Depois do Sinal · v0.9','<p>BellPhone 2.0 · Cinco episódios, ateliê Signature, conversas, convites jogáveis, BellFeed, agenda, álbum e perfil. Tudo funciona offline.</p><p>Os diálogos são roteirizados; o mural é uma simulação local.</p>')}return modal90base(t)};
 function renderPhoneStatus(changed) {
     if(state&&screen==='game'){
     const b=document.querySelector('.nav [data-act="phone"]'),
@@ -2816,7 +2822,7 @@ function renderPhoneStatus(changed) {
 }
 
 const cover90base=cover;cover=function(){return cover90base().replace(/Edição 0\.8\.3[^<]*/,'Edição 0.9 • BellPhone 2.0')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!state||!b.dataset.act.startsWith('bp90'))return;e.stopImmediatePropagation();const a=b.dataset.act,id=b.dataset.id,i=Number(b.dataset.i),j=Number(b.dataset.j),d=data90();if(a==='bp90app'&&phoneApps90[id]){app90=id;phone7();return}if(a==='bp90shop'){modal('wardrobe');return}if(a==='bp90chat'){openChat90(id);return}if(a==='bp90filter'){filter90=id;phone7();return}if(a==='bp90star'&&state.messages[i])d.stars=d.stars.includes(i)?d.stars.filter(x=>x!==i):[...d.stars,i];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!state||!b.dataset.act.startsWith('bp90'))return;e.stopImmediatePropagation();const a=b.dataset.act,id=b.dataset.id,i=Number(b.dataset.i),j=Number(b.dataset.j),d=data90();if(a==='bp90app'&&phoneApps90[id]){app90=id;chat90=null;filter90='all';search94='';phone7();return}if(a==='bp90shop'){modal('wardrobe');return}if(a==='bp90chat'){openChat90(id);return}if(a==='bp90filter'){filter90=id;phone7();return}if(a==='bp90star'&&state.messages[i])d.stars=d.stars.includes(i)?d.stars.filter(x=>x!==i):[...d.stars,i];
 if(a==='bp90reply'){
   const m=state.messages[i],
   o=m&&replies90(m.who,m)[j];
@@ -3032,8 +3038,9 @@ function affText94(id){
   })[id]||'Gostei da nossa conversa.'
 }
 
-const canReply94=(m,i)=>!m.topic7&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
-let chosen94=null,search94='',scroll94=null;
+const canReply94=(m,i)=>!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
+let search94='';
+const threadPageSize94=20;
 function events94(id){
   let events=[];
   state.messages.forEach((m,i)=>{
@@ -3054,8 +3061,27 @@ function events94(id){
 function last94(id){return events94(id).at(-1)}
 function pendingList94(id){return state.messages.map((m,i)=>({m,i})).filter(({m,i})=>m.who===id&&canReply94(m,i))}
 function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';if(m?.invite90)controls=inviteControls90(m.invite90);else if(m?.invite5){const st=state.e4.invites[m.who];controls=state.node==='e4pick'&&st==='pending'?`<div class="bpactions">${button90('invite5','Aceitar dupla','data-id="'+m.who+'" data-i="1"')}${button90('invite5','Recusar','data-id="'+m.who+'" data-i="0"')}</div>`:pill90(({accepted:'Dupla aceita',declined:'Recusado',closed:'Encerrado'})[st]||'Encerrado')}
-return `<div class="message94 ${mine?'own94':''}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}${esc(e.text||'')}${m&&d.stars.includes(e.i)?'<span class="starflag94"> ★</span>':''}</div>${m?`<div class="msgtools94">${button90('bp90star',d.stars.includes(e.i)?'★':'☆',`data-i="${e.i}" aria-label="Favoritar mensagem"`)}${canReply94(m,e.i)?button90('select94','Responder',`data-i="${e.i}"`):''}</div>`:''}${controls}</div>`}
-thread90=function(id){const list=events94(id),pending=pendingList94(id),selected=pending.find(x=>x.i===chosen94)||pending[0];let prev=Symbol(),hist='';for(const e of list){if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}hist+=bubble94(e)}const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div><span class="pending94">${pending.length?pending.length+' para responder':'Em dia'}</span></div><div class="history94" tabindex="0" aria-label="Histórico da conversa">${hist||'<p class="bpmuted">Ainda não há mensagens.</p>'}</div><div class="composer94">${selected?`<div class="composerhead94"><b>Responder a ${name90(id)}</b><span>${pending.findIndex(x=>x.i===selected.i)+1} de ${pending.length}</span></div><div class="quote94">${esc(selected.m.text)}</div><div class="bpchoices">${replies90(id,selected.m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${selected.i}" data-j="${j}"`)).join('')}</div><div class="bpactions">${pending.length>1?button90('next94','Outra mensagem',`data-i="${selected.i}"`):''}${button90('skip94','Deixar sem resposta',`data-i="${selected.i}"`)}</div>`:'<p class="bpmuted">Nenhuma mensagem aguardando resposta.</p>'}${topics?`<details class="topics94"><summary>Puxar assunto</summary><div class="bpactions">${topics}</div></details>`:''}</div></div>`}
+ const pending=m&&canReply94(m,e.i),starred=m&&d.stars.includes(e.i);
+ const busy=m&&isTyping95(m.who);
+ const reply=pending?`<details class="inline-reply94"><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
+ const star=m?`<details class="message-menu94"><summary aria-label="Opções da mensagem">⋯</summary>${button90('bp90star',starred?'Tirar dos favoritos':'Favoritar',`data-i="${e.i}"`)}</details>`:'';
+ return `<div class="message94 ${mine?'own94':''}" data-event94="${e.i}-${e.kind}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}<span class="message-text94">${esc(e.text||'')}</span>${starred?'<span class="starflag94"> ★</span>':''}</div>${controls}${reply}${star}</div>`;
+}
+
+thread90=function(id){
+ const all=events94(id),limit=threadWindow94?.owner===state&&threadWindow94.id===id?threadWindow94.limit:threadPageSize94;
+ const list=all.slice(-limit),pending=pendingList94(id).length;
+ let prev=Symbol(),hist='';
+ for(const e of list){
+  if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}
+  hist+=bubble94(e);
+ }
+ const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');
+ return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div>${pending?`<small class="pending94">${pending} para responder</small>`:''}</div>
+ <div class="history94" tabindex="0" aria-label="Histórico da conversa">${all.length>list.length?button90('older94','Ver anteriores'):''}${hist||'<p class="bpmuted">Ainda não há mensagens.</p>'}${isTyping95(id)?dots95(name90(id)):''}</div>
+ ${topics?`<details class="topics94 thread-topics94"><summary>Puxar assunto</summary><div class="bpactions">${topics}</div></details>`:''}</div>`;
+};
+
 chats90=function(){const d=data94(),all=phoneContacts7().slice().sort((a,b)=>{const A=last94(a),B=last94(b);return (B?.pos??-1)-(A?.pos??-1)||(B?.sub??0)-(A?.sub??0)});const ids=all.filter(id=>filter90!=='unread'||unread90(id));const search=search94.toLocaleLowerCase('pt-BR');const list=ids.map(id=>{const x=last94(id),n=unread90(id),q=pendingList94(id).length;return `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}" data-search="${esc(name90(id).toLocaleLowerCase('pt-BR'))}" aria-pressed="${chat90===id}" ${search&&!name90(id).toLocaleLowerCase('pt-BR').includes(search)?'hidden':''}>${face90(id)}<span><b>${name90(id)}</b><small>${esc((x?.kind==='out'?'Você: ':'')+(x?.text||''))}</small>${q?`<small class="waiting94">${q} para responder</small>`:''}</span>${n?pill90(String(n)):''}</button>`}).join('');return `<div class="bpinbox inbox94"><div class="bpinboxleft"><h3>Conversas</h3><input id="search94" placeholder="Buscar contato" aria-label="Buscar contato" value="${esc(search94)}"><div class="bpactions filters94">${[['all','Todas'],['unread','Não lidas'],['stars','Favoritas']].map(([k,n])=>button90('bp90filter',n,`data-id="${k}" aria-pressed="${filter90===k}"`)).join('')}</div><div class="contacts94">${filter90==='stars'?d.stars.filter(i=>state.messages[i]).map(i=>{let m=state.messages[i];return `<button class="bpcontact" data-act="bp90chat" data-id="${m.who}"><span><b>${name90(m.who)} ★</b><small>${esc(m.text)}</small></span></button>`}).join('')||'<p class="bpmuted">Nenhuma favorita.</p>':list||'<p class="bpmuted">Nenhuma conversa nesta lista.</p>'}${state.episode>=4?button90('bp90chat','♡ Grupo de Bellmont','data-id="group"'):''}</div></div><div class="bpthread">${chat90==='group'?`<div class="thread94 group94"><div class="history94">${group90()}</div></div>`:chat90&&all.includes(chat90)?thread90(chat90):'<div class="bpempty"><span>✉</span><h3>Suas conversas, em ordem.</h3><p>Escolha um contato. As mensagens e as respostas ficam no mesmo histórico.</p></div>'}</div></div>`}
 const replies94base=replies90;
 replies90=function(id,m){
@@ -3077,34 +3103,37 @@ replies90=function(id,m){
   return pick(['Gostei de receber sua mensagem.','Também gostei de conversar com você.'],['Me conta mais quando nos encontrarmos.','Combinado.'],['A gente se fala depois.','Até mais.'])
 };
 
+let threadWindow94=null;
 const phone94base=phone7;
 phone7=function(){
-  phone94base();
-  if(app90==='messages'){
-    const h=document.querySelector('.history94');
-    if(h){
-      h.scrollTop=h.scrollHeight;
-      requestAnimationFrame(()=>{
-        if(h.isConnected)h.scrollTop=h.scrollHeight
-      })
-    }
-    
-  }
-  
+ const previous=app90==='messages'&&chat90&&document.querySelector('.history94');
+ const same=threadWindow94?.owner===state&&threadWindow94.id===chat90;
+ const followBottom=!previous||!same||previous.scrollHeight-previous.scrollTop-previous.clientHeight<32;
+ const previousTop=previous?.scrollTop||0;
+ if(!same)threadWindow94=chat90?{owner:state,id:chat90,limit:threadPageSize94}:null;
+ phone94base();
+ const h=app90==='messages'&&document.querySelector('.history94');
+ if(h)h.scrollTop=followBottom?h.scrollHeight:previousTop;
 };
-
 document.addEventListener('input',e=>{
   if(e.target.id!=='search94')return;search94=e.target.value;let q=search94.toLocaleLowerCase('pt-BR');document.querySelectorAll('.contact94').forEach(b=>b.hidden=!b.dataset.search.includes(q))
 });
 
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||!state||b.disabled)return;const a=b.dataset.act;if(!['select94','next94','skip94'].includes(a))return;e.stopImmediatePropagation();let i=Number(b.dataset.i),m=state.messages[i];if(!m||m.who!==chat90||!canReply94(m,i))return;if(a==='select94')chosen94=i;if(a==='next94'){
-    const p=pendingList94(chat90);chosen94=p[(p.findIndex(x=>x.i===i)+1)%p.length]?.i
-  }
-  if(a==='skip94'){
-    data94().archived94.push(i);chosen94=null;persist()
-  }
-  phone7()
+ const b=e.target.closest('[data-act]');if(!b||!state||b.disabled)return;
+ const a=b.dataset.act;if(!['skip94','older94'].includes(a))return;
+ e.stopImmediatePropagation();
+ if(a==='older94'){
+  const old=document.querySelector('.history94 [data-event94]');if(!old||!threadWindow94)return;
+  const key=old.dataset.event94,top=old.getBoundingClientRect().top;
+  threadWindow94.limit+=threadPageSize94;phone7();
+  const h=document.querySelector('.history94'),anchor=h?.querySelector(`[data-event94="${key}"]`);
+  if(anchor){anchor.focus({preventScroll:true});h.scrollTop+=anchor.getBoundingClientRect().top-top;}
+  (h?.querySelector('[data-act="older94"]')||h)?.focus({preventScroll:true});
+  return;
+ }
+ const i=Number(b.dataset.i),m=state.messages[i];if(!m||m.who!==chat90||!canReply94(m,i))return;
+ data94().archived94.push(i);persist();phone7();
 },true);
 
 const cover94base=cover;cover=function(){return cover94base().replace(/Edição 0\.[0-9.]+[^<]*/,'Edição 0.9.4 • Conversas de Bellmont')};
@@ -3240,8 +3269,24 @@ replies90=function(id,m){
 };
 
 const oldEvents95=events94;events94=function(id){return oldEvents95(id).filter(e=>e.kind!=='answer'||!isTyping95(id,e.i))};
-const oldBubble95=bubble94;bubble94=function(e){let h=oldBubble95(e),m=e.m;if(!m)return h;let a=media95[m.who];if(!a)return h;let extra='';if(m.night95)extra+='<div class="night95">☾ '+esc(m.clock95||'23:18')+' · Conversa noturna</div>';if(m.media95==='voice')extra+=`<div class="media95"><b>♫ Áudio de ${name90(m.who)}</b><audio controls preload="none" src="${mediaURL14(a.audio,'audio/mpeg')}"></audio><details><summary>Transcrição</summary><p>${esc(a.voice)}</p></details><small>Voz sintetizada</small></div>`;if(m.media95==='photo')extra+=`<div class="media95"><button class="photo95" data-act="photo95" data-id="${m.who}" aria-label="Ampliar fotografia"><img loading="lazy" src="${mediaURL14(a.photo,'image/webp')}" alt="${esc(a.caption)}"></button><small>Toque para ampliar</small></div>`;if(m.media95==='voice')h=h.replace(esc(e.text||''),'Mensagem de voz');return extra?h.replace('</div>',extra+'</div>'):h};
-const oldThread95=thread90;thread90=function(id){let h=oldThread95(id),n=intimacy95(id);if(media95[id])h=h.replace('<span class="pending94">',`<span class="intimacy95">${['Conhecendo','À vontade','Cumplicidade','Carinho especial'][n]}</span><span class="pending94">`);if(isTyping95(id))h=h.replace('<div class="composer94">',dots95(name90(id))+'<div class="composer94 busy95" inert>');return h};
+const oldBubble95=bubble94;
+bubble94=function(e){
+ const h=oldBubble95(e),m=e.m,a=media95[m?.who];
+ if(!a)return h;
+ let extra=m.night95?`<small class="night95">${esc(m.clock95||'23:18')} · Conversa noturna</small>`:'';
+ if(m.media95==='voice')extra+=`<div class="media95">${button90('playvoice94','Ouvir áudio',`data-id="${m.who}"`)}<details><summary>Transcrição</summary><p>${esc(a.voice)}</p></details></div>`;
+ if(m.media95==='photo')extra+=`<div class="media95">${button90('photo95','Ver foto',`data-id="${m.who}"`)}</div>`;
+ if(!extra)return h;
+ return h.replace(`<span class="message-text94">${esc(e.text||'')}</span>`,
+  `<span class="message-text94">${m.media95==='voice'?'Mensagem de voz':esc(e.text||'')}</span>${extra}`);
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act="playvoice94"]');if(!b)return;
+ const clip=media95[b.dataset.id];if(!clip?.audio)return;
+ const audio=document.createElement('audio');
+ audio.controls=true;audio.setAttribute('aria-label','Mensagem de voz sintetizada');audio.src=mediaURL14(clip.audio,'audio/mpeg');
+ b.replaceWith(audio);audio.play().catch(()=>{});
+});
 const groupExtra95=[
 {
   who:'theo',
@@ -5504,14 +5549,14 @@ chats90 = function () {
     const list = active.filter(id => filter90 !== 'unread' || unread90(id))
         .sort((a,b)=>(last94(b)?.pos ?? -1)-(last94(a)?.pos ?? -1));
     const q = search94.toLocaleLowerCase('pt-BR');
-    const contact = (id,text,unread=0) => `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}"
+    const contact = (id,text,unread=0,pending=false) => `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}"
         data-search="${esc(name90(id).toLocaleLowerCase('pt-BR'))}" aria-pressed="${chat90===id}"
         ${q&&!name90(id).toLocaleLowerCase('pt-BR').includes(q)?'hidden':''}>
-        ${face90(id)}<span><b>${esc(name90(id))}</b><small>${esc(text)}</small></span>
+        ${face90(id)}<span><b>${esc(name90(id))}</b><small>${esc(text)}</small>${pending ? '<small class="waiting94">Pede resposta</small>' : ''}</span>
         ${unread?pill90(String(unread)):''}</button>`;
     const cards = filter90==='stars'
         ? d.stars.filter(i=>liveMessage42(state.messages[i])).map(i=>contact(state.messages[i].who,state.messages[i].text)).join('')
-        : list.map(id=>{const e=last94(id);return contact(id,(e?.kind==='out'?'Você: ':'')+(e?.text||''),unread90(id));}).join('');
+        : list.map(id=>{const e=last94(id);return contact(id,e?.m?.media95==='voice'?'Mensagem de voz':(e?.kind==='out'?'Você: ':'')+(e?.text||''),unread90(id),pendingList94(id).length>0||d.invites[id]?.status==='pending');}).join('');
     const body = chat90==='group' && state.episode>=4
         ? '<div class="thread94 group94"><div class="history94">'+group90()+'</div></div>'
         : chat90 && (active.includes(chat90)||known90(chat90)) ? thread90(chat90)

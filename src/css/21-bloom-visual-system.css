@@ -151,3 +151,38 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     .bloom-shell .bloom-stage .scene.bloom-camera-medium .sprite:has(.bloom-dialogue-crop) { height:100%; max-width:100%; }
     .bloom-shell .bloom-stage .scene::before { box-shadow:inset 0 0 25px #30263020; }
 }
+
+/* BellPhone: three destinations; decisions live with the message. */
+.bppanel .bpnavbtn { text-align:left; }
+.bppanel .bpappgrid { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); }
+.thread94 .message94 { margin-block:8px; }
+.thread94 .message94 .bpbubble { font-size:clamp(.875rem,2vw,1rem); }
+.thread94 .inline-reply94,
+.thread94 .message-menu94,
+.thread94 .thread-topics94 { color:var(--bp-accent); }
+.thread94 .inline-reply94 summary,
+.thread94 .message-menu94 summary,
+.thread94 .thread-topics94 summary {
+    cursor:pointer; padding:8px; min-height:32px; display:flex; align-items:center;
+}
+.thread94 .message-menu94 { align-self:flex-end; margin-top:-28px; }
+.thread94 .message-menu94[open] { margin-top:0; }
+.thread94 .message94:not(:has(.inline-reply94)) .message-menu94 { margin-top:0; }
+.thread94 .inline-reply94 { max-width:100%; }
+.thread94 .inline-reply94[open] { width:100%; }
+.thread94 .inline-reply94 .bpchoices { display:grid; gap:6px; margin:0 0 4px; }
+.thread94 .inline-reply94 .bpchoices button { text-align:left; min-height:44px; }
+.thread94 .thread-topics94 { margin:0; padding-inline:10px; border-top:1px solid var(--bp-line); }
+.thread94 .thread-topics94[open] { max-height:30%; overflow:auto; padding-bottom:8px; }
+.history94 > [data-act="older94"] { display:block; margin:4px auto; }
+.thread94 audio { width:min(240px,100%); }
+.contacts94 .bpcontact > span { min-width:0; }
+.contacts94 .bpcontact small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-width:800px){
+    .bppanel .bpnav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; overflow:hidden; }
+    .bppanel .bpnavbtn { display:flex; justify-content:center; padding-inline:4px; }
+    .bppanel:has(.thread94) .bpnav,
+    .bppanel:has(.thread94) .bpstatus { display:none; }
+    .bppanel:has(.thread94) > .bp90 { grid-template-rows:minmax(0,1fr); }
+    .bppanel:has(.thread94) .bpshell { grid-template-rows:minmax(0,1fr); }
+}

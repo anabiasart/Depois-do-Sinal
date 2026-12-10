@@ -1,7 +1,7 @@
 // bellphone | v0.14
 /* v0.9 — BellPhone 2.0 */
 const phoneApps90={
-  home:['⌂','Início'],
+  home:['⋯','Mais'],
   messages:['✉','Mensagens'],
   feed:['✿','BellFeed'],
   contacts:['♙','Contatos'],
@@ -11,7 +11,7 @@ const phoneApps90={
   settings:['⚙','Ajustes']
 };
 
-let app90='home',chat90=null,filter90='all';
+let app90='messages',chat90=null,filter90='all';
 const phoneData90={
  dante:{
   invite:'Tenho uma música nova. Quer ouvir antes de todo mundo?',
@@ -147,8 +147,9 @@ function thread90(id){const d=data90();let h=`<div class="bpthreadhead">${face90
 const feed90=[['mabel',1,'Primeiro dia e já temos assunto para uma temporada inteira. 🌸'],['dante',2,'Ensaio encerrado. O amplificador sobreviveu.'],['soren',2,'O cronograma do festival está atualizado no mural.'],['theo',2,'Treino de hoje: 3 cestas, 1 tropeço. Progresso!'],['ezra',3,'A luz na biblioteca às quatro da tarde merece uma exposição.'],['scarlett',3,'Rumores não são informações. Obrigada.'],['iris',4,'A decoração do festival está quase pronta. Estrelas em todo lugar.'],['valentim',4,'Um ensaio sem plateia às vezes é a melhor apresentação.'],['cecilia',5,'A comissão agradece a colaboração de todos.']];
 
 function feedPanel90(){const d=data90(),v=closet9(state);let posts=feed90.map((p,i)=>({id:'npc'+i,who:p[0],day:p[1],text:p[2],likes:2+i%4})).filter(p=>p.day<=state.episode&&known90(p.who));posts.push(...v.posts.map((p,i)=>({id:'look'+i,who:'me',day:state.episode,text:p.caption||'Meu look de Bellmont ♡',photo:v.photos[p.photo],likes:p.likes||0,comments:p.comments||[]})));return `<div class="bpsection"><h3>BellFeed</h3><p class="bpmuted">O mural dos estudantes. Tudo acontece dentro do jogo.</p><div class="bpactions">${button90('bp90publish','Publicar meu visual')}${button90('bp90app','Meu álbum','data-id="photos"')}</div>${posts.reverse().map(p=>`<article class="bppost"><div class="bpthreadhead">${face90(p.who)}<div><b>${p.who==='me'?esc(state.name):name90(p.who)}</b><small>Dia ${p.day}</small></div></div><p>${esc(p.text)}</p>${p.photo?`<div class="bpfeedart bg9-${['rose','night','garden'].includes(p.photo.bg)?p.photo.bg:'rose'}">${art9(p.photo.look,true)}</div>`:''}<div class="bpactions">${button90('bp90like',(d.likes.includes(p.id)?'♥ ':'♡ ')+(p.likes+(d.likes.includes(p.id)?1:0)),`data-id="${p.id}"`)}${p.who!=='me'?button90('bp90comment','Comentar',`data-id="${p.id}"`):''}</div>${(p.comments||[]).map(c=>`<p class="bpcomment">${esc(c)}</p>`).join('')}${d.comments[p.id]?`<p class="bpcomment">Você: ${esc(d.comments[p.id])}</p>`:''}</article>`).join('')}</div>`}
-phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const nav=Object.entries(phoneApps90).map(([k,[icon,title]])=>`<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${app90===k}"><span>${icon}</span>${title}${k==='messages'&&count?`<em>${count}</em>`:k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`).join('');
-if(app90==='home')h=`<div class="bphome"><div class="bphero"><span>COLÉGIO BELLMONT · DIA ${state.episode}</span><h3>Seu mundo,<br>depois do sinal.</h3><p>${esc(d.status)}</p><div class="bpactions">${pill90(count+' não lidas')}${pill90(pending+' convites')}</div></div><div class="bpappgrid">${Object.entries(phoneApps90).filter(([k])=>k!=='home').map(([k,[i,t]])=>`<button data-act="bp90app" data-id="${k}"><span>${i}</span><b>${t}</b>${k==='messages'&&count?`<em>${count}</em>`:''}</button>`).join('')}<button data-act="bp90shop"><span>✦</span><b>BellShop</b></button><button data-act="sound"><span>♫</span><b>Música</b></button></div><div class="bphomefoot">${esc(state.name)} · ${wallet8(state).coins} BellCoins</div></div>`;
+phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
+ const nav=mainApps.map(k=>{const [icon,title]=phoneApps90[k];return `<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${active===k}"><span aria-hidden="true">${icon}</span>${k==='messages'?'Conversas':title}${k==='messages'&&count?`<em>${count}</em>`:''}</button>`}).join('');
+ if(app90==='home')h=`<div class="bphome"><h3>Mais</h3><div class="bpappgrid">${['contacts','invites','photos','agenda','settings'].map(k=>{const [i,t]=phoneApps90[k];return `<button data-act="bp90app" data-id="${k}"><span aria-hidden="true">${i}</span><b>${t}</b>${k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`}).join('')}<button data-act="bp90shop"><span aria-hidden="true">✦</span><b>BellShop</b></button></div></div>`;
 if(app90==='messages')h=chats90();
 if(app90==='contacts')h=`<div class="bpsection"><h3>Contatos</h3>${[...romance93(),'mabel','scarlett','iris','cecilia'].map(id=>`<article class="bpcontactcard">${face90(id)}<div><b>${name90(id)}</b><small>${known90(id)?romance93().includes(id)?stage(id):'Amizade':'Ainda não conhecido'}</small></div>${known90(id)?button90('bp90chat','Conversar',`data-id="${id}"`):''}${romance93().includes(id)?button90('profile','Ficha',`data-id="${id}"`):''}</article>`).join('')}</div>`;
 if(app90==='invites')h=`<div class="bpsection"><h3>Convites pessoais</h3><p class="bpmuted">Encontros opcionais, sem interromper o episódio.</p>${Object.entries(d.invites).map(([id,x])=>`<article class="bppost"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${phoneData90[id].place} · ${inviteStatus90(id)}</small></div></div><p>${esc(phoneData90[id].invite)}</p>${inviteControls90(id)}</article>`).join('')||'<p>Os convites aparecem a partir do dia 2, com 8 pontos de confiança.</p>'}<h3>Duplas do festival</h3>${Object.entries(state.e4.invites||{}).map(([id,x])=>`<p>${name90(id)} · ${esc(({pending:'Pendente',accepted:'Aceito',declined:'Recusado',closed:'Encerrado'})[x]||x)}</p>`).join('')||'<p class="bpmuted">Nenhuma dupla registrada.</p>'}</div>`;
@@ -181,7 +182,7 @@ function publish90(i){
 }
 
 function meet90(id){const p=phoneData90[id];if(!p||data90().invites[id]?.status!=='accepted')return;modalType='phone';showPanel('Encontro · '+name90(id),`<div class="bpmeet"><div class="bpmeetart">${bg(p.loc==='garden'?'gate':p.loc)}<div>${sprite(id,'smile')}</div></div><p class="bpmuted">${p.place} · encontro opcional</p><p>${esc(p.scene)}</p><h3>${esc(p.question)}</h3><div class="bpchoices">${p.answers.map((a,i)=>button90('bp90dateanswer',esc(a[0]),`data-id="${id}" data-i="${i}"`)).join('')}</div>${button90('bp90app','Voltar sem concluir','data-id="invites"')}</div>`)}
-const modal90base=modal;modal=function(t){if(t==='phone'){if(modalType!=='phone'){app90='home';chat90=null;filter90='all'}return phone7()}if(t==='about'){modalType=t;return showPanel('Depois do Sinal · v0.9','<p>BellPhone 2.0 · Cinco episódios, ateliê Signature, conversas, convites jogáveis, BellFeed, agenda, álbum e perfil. Tudo funciona offline.</p><p>Os diálogos são roteirizados; o mural é uma simulação local.</p>')}return modal90base(t)};
+const modal90base=modal;modal=function(t){if(t==='phone'){if(modalType!=='phone'){app90='messages';chat90=null;filter90='all';search94=''}return phone7()}if(t==='about'){modalType=t;return showPanel('Depois do Sinal · v0.9','<p>BellPhone 2.0 · Cinco episódios, ateliê Signature, conversas, convites jogáveis, BellFeed, agenda, álbum e perfil. Tudo funciona offline.</p><p>Os diálogos são roteirizados; o mural é uma simulação local.</p>')}return modal90base(t)};
 function renderPhoneStatus(changed) {
     if(state&&screen==='game'){
     const b=document.querySelector('.nav [data-act="phone"]'),
@@ -196,7 +197,7 @@ function renderPhoneStatus(changed) {
 }
 
 const cover90base=cover;cover=function(){return cover90base().replace(/Edição 0\.8\.3[^<]*/,'Edição 0.9 • BellPhone 2.0')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!state||!b.dataset.act.startsWith('bp90'))return;e.stopImmediatePropagation();const a=b.dataset.act,id=b.dataset.id,i=Number(b.dataset.i),j=Number(b.dataset.j),d=data90();if(a==='bp90app'&&phoneApps90[id]){app90=id;phone7();return}if(a==='bp90shop'){modal('wardrobe');return}if(a==='bp90chat'){openChat90(id);return}if(a==='bp90filter'){filter90=id;phone7();return}if(a==='bp90star'&&state.messages[i])d.stars=d.stars.includes(i)?d.stars.filter(x=>x!==i):[...d.stars,i];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!state||!b.dataset.act.startsWith('bp90'))return;e.stopImmediatePropagation();const a=b.dataset.act,id=b.dataset.id,i=Number(b.dataset.i),j=Number(b.dataset.j),d=data90();if(a==='bp90app'&&phoneApps90[id]){app90=id;chat90=null;filter90='all';search94='';phone7();return}if(a==='bp90shop'){modal('wardrobe');return}if(a==='bp90chat'){openChat90(id);return}if(a==='bp90filter'){filter90=id;phone7();return}if(a==='bp90star'&&state.messages[i])d.stars=d.stars.includes(i)?d.stars.filter(x=>x!==i):[...d.stars,i];
 if(a==='bp90reply'){
   const m=state.messages[i],
   o=m&&replies90(m.who,m)[j];

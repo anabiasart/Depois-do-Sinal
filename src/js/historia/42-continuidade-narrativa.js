@@ -501,14 +501,14 @@ chats90 = function () {
     const list = active.filter(id => filter90 !== 'unread' || unread90(id))
         .sort((a,b)=>(last94(b)?.pos ?? -1)-(last94(a)?.pos ?? -1));
     const q = search94.toLocaleLowerCase('pt-BR');
-    const contact = (id,text,unread=0) => `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}"
+    const contact = (id,text,unread=0,pending=false) => `<button class="bpcontact contact94" data-act="bp90chat" data-id="${id}"
         data-search="${esc(name90(id).toLocaleLowerCase('pt-BR'))}" aria-pressed="${chat90===id}"
         ${q&&!name90(id).toLocaleLowerCase('pt-BR').includes(q)?'hidden':''}>
-        ${face90(id)}<span><b>${esc(name90(id))}</b><small>${esc(text)}</small></span>
+        ${face90(id)}<span><b>${esc(name90(id))}</b><small>${esc(text)}</small>${pending ? '<small class="waiting94">Pede resposta</small>' : ''}</span>
         ${unread?pill90(String(unread)):''}</button>`;
     const cards = filter90==='stars'
         ? d.stars.filter(i=>liveMessage42(state.messages[i])).map(i=>contact(state.messages[i].who,state.messages[i].text)).join('')
-        : list.map(id=>{const e=last94(id);return contact(id,(e?.kind==='out'?'Você: ':'')+(e?.text||''),unread90(id));}).join('');
+        : list.map(id=>{const e=last94(id);return contact(id,e?.m?.media95==='voice'?'Mensagem de voz':(e?.kind==='out'?'Você: ':'')+(e?.text||''),unread90(id),pendingList94(id).length>0||d.invites[id]?.status==='pending');}).join('');
     const body = chat90==='group' && state.episode>=4
         ? '<div class="thread94 group94"><div class="history94">'+group90()+'</div></div>'
         : chat90 && (active.includes(chat90)||known90(chat90)) ? thread90(chat90)

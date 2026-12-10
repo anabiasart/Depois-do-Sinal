@@ -58,6 +58,41 @@ class Bellmont(unittest.TestCase):
         expect(self.page.locator(".shell12")).to_be_visible()
         self.assertEqual(self.save()["name"], "Teste Bellmont")
 
+    def test_bellphone_inbox_pagination_and_inline_reply(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.new_game()
+        # A small, deterministic fixture: older chapter, long thread and optional media.
+        self.page.evaluate("""() => {
+            state.messages.push({who:'dante',text:'Recado de outro capítulo',chapter42:2});
+            for (let i=0;i<22;i++) state.messages.push({who:'dante',text:'Recado '+i,media95:'photo',chapter42:1});
+            state.messages.push({who:'dante',text:'Áudio de teste',media95:'voice',chapter42:1});
+            state.messages.push({who:'dante',text:'Convite de teste',invite90:'dante',chapter42:1});
+            data90().invites.dante = {status:'pending',day:1};
+            state.messages.push({who:'dante',text:'Vamos conversar?',chapter42:1});
+            render();
+        }""")
+        self.action("phone").click()
+        expect(self.page.locator(".bpnavbtn")).to_have_count(3)
+        expect(self.page.locator(".contacts94")).to_be_visible()
+        self.action("bp90chat", "dante").click()
+        expect(self.page.locator(".contacts94")).to_be_hidden()
+        expect(self.page.locator(".history94 .message94")).to_have_count(20)
+        expect(self.page.locator(".inline-reply94")).to_have_count(1)
+        expect(self.page.locator(".inline-reply94 .bpchoices")).to_be_hidden()
+        expect(self.page.locator(".history94 img")).to_have_count(0)
+        expect(self.page.locator(".history94 audio")).to_have_count(0)
+        expect(self.page.locator(".history94 [data-act=bp90invite]")).to_have_count(2)
+        self.page.locator(".history94").evaluate("(el) => el.scrollTop = 0")
+        self.action("older94").click()
+        expect(self.page.locator(".history94 .message94")).to_have_count(25)
+        expect(self.page.get_by_text("Recado de outro capítulo", exact=True)).to_have_count(0)
+        self.page.locator(".inline-reply94 summary").click()
+        expect(self.page.locator(".inline-reply94 .bpchoices")).to_be_visible()
+        self.page.locator(".inline-reply94 [data-act=bp90reply]").first.click()
+        expect(self.page.locator(".history94 .own94")).to_have_count(1)
+        self.page.locator(".modal-back").click()
+        expect(self.page.locator(".contacts94")).to_be_visible()
+
     def test_new_game_choice_phone_export_import(self):
         self.new_game()
         # Avança até a primeira escolha real, sem pressupor duração da digitação.
@@ -108,7 +143,7 @@ class Bellmont(unittest.TestCase):
     def test_mobile_menu_width(self):
         self.page.set_viewport_size({"width": 320, "height": 568})
         self.new_game()
-        self.page.locator("[data-act="bloomMenu"]").click()
+        self.page.locator('[data-act=bloomMenu]').click()
         nav = self.page.locator(".rail12 .nav")
         expect(nav).to_be_visible()
         bounds = nav.bounding_box()
