@@ -126,6 +126,27 @@ function showEntrelinhas(sceneId = null) {
     document.querySelector('#modal .panel')?.classList.add('entre-modal');
 }
 
+// Os retratos e as artes de corpo inteiro não têm a mesma distância de câmera.
+function frameDialogueActor43(scene) {
+    const sprites = scene.querySelectorAll(':scope > .sprite');
+    if (sprites.length !== 1) return; // Cenas de grupo mantêm a composição original.
+    const actor = sprites[0].querySelector(':scope > svg.anime-sprite');
+    const view = actor?.viewBox?.baseVal;
+    if (!view || view.width <= 0 || view.height <= 0) return;
+    const {x, y, width, height} = view;
+    const fullBody = actor.classList.contains('bloom-full-body');
+    const ratio = width / height;
+    const fraction = fullBody ? .42 : ratio > .87 ? .94 : ratio < .58 ? .54 : .72;
+    const crop = Math.round(height * fraction);
+    const cropWidth = fullBody ? Math.round(width * .86) : width;
+    actor.setAttribute('viewBox', [x + (width - cropWidth) / 2, y, cropWidth, crop].join(' '));
+    actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+    actor.style.setProperty('--scene-portrait-ratio', String(cropWidth / crop));
+    // Limite discreto em telas grandes: a arte raster original não vira um zoom embaçado.
+    actor.style.setProperty('--scene-portrait-limit', Math.round(cropWidth * 1.14) + 'px');
+    scene.classList.add('bloom-camera-close');
+}
+
 function renderEntrelinhasIdentity(app) {
     if (!app || !state) return;
     app.classList.add('bloom-shell', 'entrelinhas-edition');
@@ -175,22 +196,7 @@ function renderEntrelinhasIdentity(app) {
     // Keep background composition independent from the dialogue camera.
     scene.dataset.bloomLocation = state.loc || '';
     scene.dataset.bloomLight = world12().phase || 'day';
-    // A camera crop changes only the displayed SVG, never the original art.
-    const actor = scene.querySelector('.sprite > svg.bloom-full-body');
-    if (actor) {
-        const view = actor.getAttribute('viewBox')?.trim().split(/\s+/).map(Number);
-        if (view?.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
-            const [x,y,w,h] = view;
-            const mood = actor.dataset.mood;
-            const fraction = mood === 'annoyed' || mood === 'shy' ? .49 : .60;
-            actor.setAttribute('viewBox', [x,y,w,h*fraction].join(' '));
-            actor.setAttribute('preserveAspectRatio','xMidYMin meet');
-            actor.classList.add('bloom-dialogue-crop');
-            actor.style.setProperty('--bloom-camera-ratio', String(w/(h*fraction)));
-            scene.classList.add('bloom-camera-medium');
-        }
-    }
-    if (scene.querySelector('.sprite.protagonist')) scene.classList.add('bloom-camera-protagonist');
+    frameDialogueActor43(scene);
     const controls = document.createElement('div');
     controls.className = 'bloom-controls';
     const next = dialog.querySelector('.nextrow');

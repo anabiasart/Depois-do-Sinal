@@ -1,0 +1,34 @@
+/* Plano próximo só nas conversas de um personagem. A arte não passa por
+   sombra, escala transformada ou desfoque do fundo. */
+.bloom-shell .bloom-stage .scene.bloom-camera-close { container-type: size; }
+.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite:has(> .anime-sprite) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    display: grid;
+    place-items: end center;
+    transform: none;
+    filter: none;
+    animation: none;
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite > .anime-sprite {
+    display: block;
+    aspect-ratio: var(--scene-portrait-ratio);
+    width: min(96cqw, calc((100cqh - 8px) * var(--scene-portrait-ratio)), var(--scene-portrait-limit)) !important;
+    height: auto !important;
+    max-height: 100%;
+    max-width: 100%;
+    transform: none;
+    filter: none;
+    image-rendering: auto;
+    overflow: hidden;
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-close > .bg {
+    filter: brightness(.86) saturate(.86);
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
+    filter: brightness(.73) saturate(.8);
+}
+.bloom-shell .bloom-stage .scene.bloom-camera-close .petals { z-index: 1; }

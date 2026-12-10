@@ -235,6 +235,44 @@ class Bellmont(unittest.TestCase):
         expect(case).to_contain_text("CASO ENCERRADO")
         expect(case).to_contain_text("falei com ela no privado")
 
+    def test_dialogue_camera_keeps_original_character_art(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        for width, height in [(1440, 900), (390, 844), (320, 568), (667, 375)]:
+            self.page.set_viewport_size({"width": width, "height": height})
+            for who in ("me", "mabel", "dante", "raven"):
+                with self.subTest(width=width, who=who):
+                    changed = self.page.evaluate("""who => {
+                        const previous = current;
+                        let original;
+                        current = () => {
+                            const template = document.createElement('template');
+                            const html = dialogue(who, 'Diálogo de enquadramento.', null, 'smile', 'gate');
+                            template.innerHTML = html;
+                            original = template.content.querySelector('.sprite svg');
+                            return html;
+                        };
+                        try { render(); } finally { current = previous; }
+                        const portrait = document.querySelector('.bloom-camera-close .sprite svg');
+                        const scene = portrait.closest('.scene');
+                        const p = portrait.getBoundingClientRect(), s = scene.getBoundingClientRect();
+                        return {
+                            fraction: portrait.viewBox.baseVal.height / original.viewBox.baseVal.height,
+                            sameImage: portrait.querySelector('image').getAttribute('href')
+                                === original.querySelector('image').getAttribute('href'),
+                            centered: Math.abs(p.left + p.width/2 - s.left - s.width/2) < 2,
+                            inside: p.top >= s.top && Math.abs(p.bottom - s.bottom) <= 1,
+                            clean: getComputedStyle(portrait).filter === 'none'
+                                && getComputedStyle(portrait.parentElement).filter === 'none'
+                        };
+                    }""", who)
+                    self.assertTrue(changed["sameImage"])
+                    self.assertTrue(changed["centered"])
+                    self.assertTrue(changed["inside"])
+                    self.assertTrue(changed["clean"])
+                    self.assertGreater(changed["fraction"], .35)
+                    self.assertLess(changed["fraction"], .98)
+
     def test_atelier_preview_and_city_index(self):
         self.new_game()
         for width, height in [(1440, 900), (320, 568)]:
