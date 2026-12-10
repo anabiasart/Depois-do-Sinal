@@ -235,6 +235,59 @@ class Bellmont(unittest.TestCase):
         expect(case).to_contain_text("CASO ENCERRADO")
         expect(case).to_contain_text("falei com ela no privado")
 
+    def test_atelier_preview_and_city_index(self):
+        self.new_game()
+        for width, height in [(1440, 900), (320, 568)]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": height})
+                self.action("wardrobe").click()
+                panel = self.page.locator("#modal .panel")
+                expect(panel.locator(".signature83 .mirrorart9")).to_be_visible()
+                expect(panel.locator(".caption83")).to_contain_text("NO ESPELHO")
+                self.action("tab9", "presets").click()
+                looks = panel.locator('[data-act="preset9"][aria-pressed="false"]')
+                target = looks.first.get_attribute("data-id")
+                self.action("preset9", target).click()
+                expect(self.action("preset9", target)).to_have_attribute("aria-pressed", "true")
+                self.action("tab9", "beauty").click()
+                expect(panel.get_by_text("Cores da personagem", exact=True)).to_be_visible()
+                self.assertTrue(panel.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
+                panel.locator(".panelhead .close").click()
+
+                self.action("city10").click()
+                expect(panel.locator(".map13")).to_be_visible()
+                candidate = panel.locator('.mapindex13 button[aria-pressed="false"]').first
+                target = candidate.get_attribute("data-id")
+                title = candidate.locator("b").text_content()
+                candidate.click()
+                expect(panel.locator(".mapdetail13 h4")).to_have_text(title)
+                expect(panel.locator(f'.pin13[data-id="{target}"]')).to_have_attribute("aria-pressed", "true")
+                self.action("mapfilter13", "open").click()
+                expect(panel.locator(".mapindex13 button")).to_have_count(0)
+                expect(panel.locator(".mapdetail13 h4")).to_have_text("Nenhum local")
+                self.action("mapfilter13", "all").click()
+                expect(panel.locator(".mapindex13 button")).to_have_count(8)
+                self.assertTrue(panel.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
+                panel.locator(".panelhead .close").click()
+
+    def test_episode_one_opening_and_mabel_choices(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        expect(self.page.locator(".bloom-stage .dialog p")).to_contain_text("Deixei o uniforme")
+        for _ in range(24):
+            if self.page.locator('[data-act="choose"]').count():
+                break
+            self.action("next").click()
+        choices = self.page.locator('.bloom-stage [data-act="choose"]')
+        expect(choices).to_have_count(3)
+        expect(choices.nth(1)).to_contain_text("grupo da turma")
+        choices.nth(1).click()
+        expect(self.page.locator(".bloom-stage .dialog p")).to_contain_text("ventilador")
+        self.assertEqual(self.save()["flags"]["mabel"], 1)
+        self.page.reload()
+        self.action("continue").click()
+        expect(self.page.locator(".bloom-stage .dialog p")).to_contain_text("ventilador")
+
     def test_after_class_cover_and_story(self):
         for width, height in [(1440, 900), (800, 900), (390, 844), (320, 568)]:
             with self.subTest(width=width):

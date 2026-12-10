@@ -198,26 +198,26 @@ const messageRecall42 = {
 
 const chapterScenes42 = {
     intro0: [
-        ['me', 'O uniforme estava dobrado sobre a cadeira havia dois dias. Na noite anterior eu revisei o mapa do colégio tantas vezes que já sabia onde ficava a biblioteca, mas ainda não sabia onde eu me encaixava.'],
-        [null, 'Você abre a janela. Lá fora, o ônibus da manhã passa pela rua. Pela primeira vez, ninguém na sua antiga escola sabe onde você estará depois do sinal.'],
-        ['me', 'Não quero passar o ano inteiro tentando ser alguém que pareça interessante. Talvez hoje eu possa simplesmente conhecer as pessoas e ver o que acontece.']
+        ['me', 'Deixei o uniforme na cadeira há dois dias. Ontem decorei o caminho até a biblioteca. O mapa só não dizia onde sentar no intervalo quando você não conhece ninguém.'],
+        ['me', 'Abro a janela bem na hora em que o ônibus dobra a esquina. Por um segundo, ainda olho pra ver se tem alguém conhecido no último banco.'],
+        ['me', 'Tá. Hoje a meta é achar a sala e comer alguma coisa no intervalo. Se eu conseguir falar com alguém sem ensaiar antes, melhor ainda.']
     ],
     gate0: [
-        [null, 'Perto do portão, dois alunos carregam placas de madeira. Uma delas anuncia o Festival de Bellmont. Outra tem uma data riscada a caneta, como se o programa ainda estivesse sendo decidido.'],
-        ['me', 'Primeiro dia e já parece que entrei no meio de uma história. Espero descobrir o começo.']
+        [null, 'Dois alunos passam pelo portão carregando as placas do Festival de Bellmont. Numa delas, alguém riscou a data com tanta força que rasgou o papel.'],
+        ['me', 'Uma das placas quase bate no meu ombro. Seguro a ponta por reflexo. O garoto do outro lado solta um “valeu” sem parar de andar.']
     ],
     gate3: [
-        ['mabel', 'O festival divide o colégio inteiro. Tem gente que vive para o palco, gente que só quer a nota de participação e gente que tenta colocar tudo numa planilha.'],
-        ['me', 'Deixa eu adivinhar: você é a pessoa que sabe de tudo antes de todo mundo.'],
-        ['mabel', 'Eu prefiro chamar de serviço de utilidade pública. Mas, sério, se alguém te tratar mal, não precisa fingir que gostou para fazer amizade.']
+        ['mabel', 'Tá vendo aquele com a prancheta? O Soren. Se ele te pedir cinco minutinhos pro festival, pergunta quantos de verdade.'],
+        ['me', 'E você? Também tem uma função secreta no festival?'],
+        ['mabel', 'Eu sei onde tem tomada e quem tem fita adesiva. Basicamente comando a escola. Mas, sério: se quiser fugir dessa bagunça, me chama.']
     ],
     scarlett: [
-        [null, 'O último aviso do dia aparece no mural. Entre os papéis de inscrição dos clubes, você nota um espaço reservado para uma apresentação que ainda não tem título.'],
-        ['me', 'Passei o dia conhecendo pessoas que parecem pertencer a este lugar de formas completamente diferentes. Talvez não seja obrigatório escolher o meu lugar tão depressa.']
+        [null, 'No mural, entre as inscrições dos clubes, tem uma ficha com tudo preenchido: palco, horário, duração. Só o campo “nome da apresentação” está em branco.'],
+        ['me', 'Chego mais perto pra ver se o nome apagou. Não tem nem marca de lápis. Antes que eu consiga perguntar quem reservou o horário, alguém me chama.']
     ],
     ending: [
-        ['me', 'Em casa, tiro os sapatos e coloco sobre a mesa as pequenas lembranças de hoje. Não são troféus. São detalhes que talvez eu não entendesse se tivesse passado o dia tentando impressionar todo mundo.'],
-        [null, 'O celular vibra. Você decide que pode ler as mensagens depois. Amanhã haverá tempo para retomar as conversas.']
+        ['me', 'Em casa, esvazio os bolsos em cima da mesa. De manhã eu só tinha a chave. Agora tem um monte de coisa que eu nem lembro de ter decidido guardar.'],
+        ['me', 'O celular vibra. Deixo ele virado pra baixo enquanto tiro os sapatos. Amanhã ainda tem aula. E, pela primeira vez desde que cheguei, quero saber o que vem depois.']
     ],
     e2intro: [
         ['me', 'O caminho até Bellmont já parece um pouco mais familiar. Mesmo assim, há uma coisa diferente no portão: os cartazes do festival foram reorganizados durante a noite.'],
