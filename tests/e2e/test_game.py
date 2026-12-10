@@ -235,6 +235,27 @@ class Bellmont(unittest.TestCase):
         expect(case).to_contain_text("CASO ENCERRADO")
         expect(case).to_contain_text("falei com ela no privado")
 
+    def test_after_class_cover_and_story(self):
+        for width, height in [(1440, 900), (800, 900), (390, 844), (320, 568)]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": height})
+                art = self.page.locator(".bell-cover-visual")
+                copy = self.page.locator(".bell-cover-copy")
+                expect(self.page.get_by_role("heading", name="Depois do Sinal")).to_be_visible()
+                expect(art.locator("img")).to_have_count(5)
+                if width > 800:
+                    self.assertLessEqual(copy.bounding_box()["x"] + copy.bounding_box()["width"], art.bounding_box()["x"])
+                else:
+                    self.assertLessEqual(art.bounding_box()["y"] + art.bounding_box()["height"], copy.bounding_box()["y"])
+                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                expect(self.action("new")).to_be_in_viewport()
+        self.new_game()
+        expect(self.page.locator(".bloom-stage .scene")).to_be_in_viewport()
+        expect(self.page.locator(".bloom-stage .dialog")).to_be_in_viewport()
+        expect(self.action("next")).to_be_in_viewport()
+        self.action("next").click()
+        self.assertEqual(self.save()["name"], "Teste Bellmont")
+
     def test_top_menu_and_phone_text(self):
         self.new_game()
         for width, height in [(1440, 900), (768, 900), (390, 844), (320, 568)]:

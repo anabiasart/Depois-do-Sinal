@@ -1,0 +1,273 @@
+/* Após a Aula: azul de caderno, papel quente e amarelo de marca-texto.
+   O BellPhone conserva a paleta do aparelho, independente da interface do jogo. */
+.bloom-cover.bell-cover,
+.shell12.bell-editorial.bloom-shell,
+body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
+    --edition-night: #151e30;
+    --edition-blue: #263650;
+    --edition-light: #fff6df;
+    --edition-yellow: #f2cf78;
+    --edition-rule: #c8bc9f;
+    --edition-mono: ui-monospace, Consolas, monospace;
+    --bloom-ink: #202c41;
+    --bloom-muted: #5a6170;
+    --bloom-paper: #fff8e8;
+    --bloom-accent: #2f466b;
+    --bloom-line: #dcd0b5;
+    --bloom-soft: #f3e9d2;
+}
+
+/* Capa: a composição do elenco é a imagem de uma página, não o fundo do menu. */
+.bloom-cover.bell-cover {
+    box-sizing: border-box;
+    grid-template-columns: minmax(330px, .82fr) minmax(0, 1.18fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0 clamp(28px, 5vw, 80px);
+    padding: 0 clamp(24px, 5vw, 84px) clamp(24px, 4vw, 60px);
+    background: var(--edition-night);
+    color: var(--edition-light);
+}
+.bell-cover-masthead {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    margin-bottom: clamp(18px, 4vh, 52px);
+    border-bottom: 1px solid #f7e3bc44;
+    font: 600 11px/1.3 var(--edition-mono);
+    letter-spacing: .16em;
+}
+.bell-cover-masthead i { color: var(--edition-yellow); font-style: normal; text-align: right; }
+.bloom-cover .bell-cover-visual {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 2;
+    z-index: 0;
+    width: 100%;
+    height: auto;
+    min-height: 460px;
+    overflow: hidden;
+    background: var(--edition-blue);
+    border: 1px solid #f7e3bc77;
+    border-radius: 22px 22px 6px 6px;
+}
+.bloom-cover .bell-cover-visual::after {
+    z-index: 2;
+    background: linear-gradient(0deg, #111a2c 0%, #111a2c00 24%), linear-gradient(180deg, #21344d55, transparent 36%);
+}
+.bloom-cover .bell-cover-bg { opacity: .85; filter: saturate(.79) brightness(.86); }
+.bloom-cover .bell-cover-bg > .bg { object-fit: cover; }
+.bloom-cover .bell-cast { inset: 7% 2% 4%; }
+.bell-cover-plate {
+    position: absolute;
+    inset: auto 15px 13px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    gap: 7px;
+    font: 600 10px/1.4 var(--edition-mono);
+    letter-spacing: .13em;
+    color: var(--edition-light);
+}
+.bloom-cover .bell-cover-copy {
+    grid-area: 2 / 1;
+    padding: 8px 0 0;
+    box-sizing: border-box;
+    max-width: 590px;
+    align-self: center;
+    background: transparent;
+    color: var(--edition-light);
+    text-align: left;
+}
+.bloom-cover .bell-cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    color: var(--edition-yellow);
+}
+.bloom-cover .bell-cover-brand .bell-crest { display: block; width: 24px; height: 28px; }
+.bloom-cover .bell-cover-brand span { font: 600 11px/1.4 var(--edition-mono); letter-spacing: .15em; }
+.bloom-cover .bell-title {
+    display: block;
+    margin: 16px 0 0;
+    font: 400 clamp(54px, 7vw, 108px)/.93 var(--bell-display);
+    letter-spacing: -.07em;
+    color: var(--edition-light);
+}
+.bloom-cover .bell-title i { color: var(--edition-yellow); font-size: 1.22em; }
+.bloom-cover .bell-cover-line {
+    max-width: 36ch;
+    margin: 18px 0 22px;
+    font: 400 clamp(16px, 1.55vw, 22px)/1.45 var(--bell-script);
+    color: #e1d8c5;
+}
+.bloom-cover .bell-cover-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 430px;
+    margin: 0;
+    gap: 7px;
+}
+.bloom-cover .bell-cover-actions button {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #f7e3bc55;
+    border-radius: 6px;
+    background: #24314a;
+    color: var(--edition-light);
+    font: 550 14px/1.3 system-ui,sans-serif;
+    letter-spacing: normal;
+}
+.bloom-cover .bell-cover-actions .primary {
+    background: var(--edition-yellow);
+    border-color: var(--edition-yellow);
+    color: var(--edition-night);
+}
+.bloom-cover .bell-cover-actions button:hover:not(:disabled) { background: #ffebba; color: var(--edition-night); }
+.bloom-cover .bell-cover-actions [data-act="import14"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+    padding-inline: 0;
+    background: transparent;
+    border-color: transparent;
+    text-underline-offset: 4px;
+    text-decoration: underline;
+}
+.bloom-cover .bell-cover-actions [data-act="import14"]:hover { background: transparent; color: var(--edition-yellow); }
+
+/* Jogo: moldura fixa em torno da janela de cena, uma faixa de leitura abaixo. */
+.shell12.bell-editorial.bloom-shell,
+.shell12.bell-editorial.bloom-shell :is(.main, .rail12),
+.shell12.bell-editorial.bloom-shell > :is(.top, .bloom-mobile-nav) {
+    background: var(--edition-night);
+    color: var(--edition-light);
+    border-color: #eedbb147;
+}
+.shell12.bell-editorial.bloom-shell > .top { padding-inline: clamp(12px, 2.4vw, 34px); }
+.bloom-shell .top .brand,
+.bloom-shell .top .sub { color: var(--edition-light); }
+.bloom-shell .top :is(.dateBadge12, .coins12) {
+    background: var(--edition-blue); color: var(--edition-light);
+    border-color: #eedbb147;
+}
+.bloom-shell .top .dateBadge12 small { color: #e8d7b1; }
+.shell12.bell-editorial.bloom-shell .rail12 .nav button,
+.shell12.bell-editorial.bloom-shell > .bloom-mobile-nav button,
+.bloom-shell .bell-nav-more summary,
+.bloom-shell .bell-nav-icon { color: var(--edition-light); }
+.shell12.bell-editorial.bloom-shell .rail12 .nav button:is(:hover,:focus-visible) { background: var(--edition-blue); color: white; }
+.bloom-shell .bell-top-dropdown { background: var(--edition-night); border-color: #eedbb147; }
+.shell12.bell-editorial.bloom-shell .rail12 .nav .bell-phone-shortcut,
+.shell12.bell-editorial.bloom-shell .bloom-mobile-nav .bell-phone-shortcut {
+    background: var(--edition-yellow);
+    color: var(--edition-night);
+    border-radius: 6px;
+}
+.bloom-shell .bell-phone-shortcut .bell-nav-icon { color: inherit; }
+.shell12.bell-editorial.bloom-shell .main {
+    padding: 8px clamp(12px, 2.4vw, 34px) clamp(12px, 2vw, 24px);
+}
+.bloom-shell .main > .episode, .bloom-shell .main > .episode span { color: #ecdbb8; }
+.bloom-shell .main > .episode {
+    max-width: 1500px;
+    width: 100%;
+    align-self: center;
+    padding-inline: 2px;
+    font: 600 10px/1.4 var(--edition-mono);
+    letter-spacing: .12em;
+}
+.shell12.bell-editorial.bloom-shell .main > .bloom-stage {
+    background: var(--bloom-paper);
+    border: 1px solid #eedbb178;
+    border-radius: 14px 14px 5px 5px;
+}
+.bloom-shell .bloom-stage .scene::before {
+    background: linear-gradient(90deg, #17273a4a, transparent 24%, transparent 76%, #17273a4a);
+    box-shadow: inset 0 0 68px #15273d30;
+}
+.bloom-shell .bloom-stage .scene::after { background: linear-gradient(0deg,#16243c7a,transparent 26%); }
+.shell12.bell-editorial.bloom-shell .bloom-stage > .dialog {
+    background: var(--bloom-paper);
+    border: 0;
+    border-radius: 0;
+    padding: clamp(12px, 1.4vw, 20px) clamp(14px, 3vw, 40px);
+    box-shadow: none;
+}
+.bloom-shell .bloom-stage .speaker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    color: #2d466b;
+    font: 700 13px/1.25 var(--edition-mono);
+    letter-spacing: .06em;
+}
+.bloom-shell .bloom-stage .speaker::before {
+    content: "";
+    width: 15px; height: 3px;
+    background: #a17428;
+}
+.bloom-shell .bloom-stage .dialog p {
+    max-width: 78ch;
+    font-size: clamp(17px, 1.5vw, 22px);
+    line-height: 1.48;
+    margin: 8px 0;
+}
+.bloom-shell .bloom-stage .choice {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 44px;
+    background: #fffdf6;
+    border: 1px solid var(--edition-rule);
+    border-radius: 5px;
+    color: var(--bloom-ink);
+}
+.bloom-shell .bloom-stage .choice::before {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: #795819;
+}
+.bloom-shell .bloom-stage .choice:is(:hover,:focus-visible) { background: #f7e7bc; }
+.bloom-shell .bloom-controls .primary { min-height: 44px; border-radius: 6px; background: #263d61; }
+.bloom-shell .bloom-controls .soft { border-radius: 6px; background: var(--bloom-soft); }
+.bloom-shell :is(.rail12,.bloom-mobile-nav) button:focus-visible,
+.bloom-shell .bell-nav-more summary:focus-visible { outline: 2px solid var(--edition-yellow); outline-offset: -2px; }
+.bloom-shell .main > .map { border-radius: 8px; }
+body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) .panelhead :is(h2,button) { color: var(--bloom-ink); }
+
+@media (max-width: 800px) {
+    .bloom-cover.bell-cover { display: grid; grid-template: auto auto auto / minmax(0,1fr); align-content: start; gap: 0; padding: 0 16px 20px; }
+    .bell-cover-masthead { grid-area: 1 / 1; min-height: 38px; margin-bottom: 10px; font-size: 10px; letter-spacing: .07em; }
+    .bloom-cover .bell-cover-visual {
+        grid-area: 2 / 1;
+        height: clamp(145px, 47vw, 310px);
+        min-height: 0;
+        border-radius: 13px 13px 4px 4px;
+    }
+    .bloom-cover .bell-cast { inset: 0 0 4%; }
+    .bell-cover-plate { inset: auto 9px 7px; font-size: 9px; }
+    .bloom-cover .bell-cover-copy { grid-area: 3 / 1; margin: 13px auto 0; padding: 0; }
+    .bloom-cover .bell-cover-brand .bell-crest { width: 18px; height: 21px; }
+    .bloom-cover .bell-title { font-size: clamp(41px, 10vw, 72px); line-height: .99; margin-top: 8px; }
+    .bloom-cover .bell-title :is(span,i) { display: inline; }
+    .bloom-cover .bell-title i { margin-inline-start: 0; }
+    .bloom-cover .bell-cover-line { margin: 9px 0 13px; }
+    .bloom-cover .bell-cover-actions { max-width: none; }
+}
+@media (max-width: 767px) {
+    .shell12.bell-editorial.bloom-shell { grid-template-rows: auto auto minmax(0,1fr); }
+    .shell12.bell-editorial.bloom-shell .main { padding: 4px 6px 6px; }
+    .bloom-shell .main > .episode { padding: 3px 2px; }
+    .shell12.bell-editorial.bloom-shell .main > .bloom-stage { border-radius: 8px 8px 5px 5px; }
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { padding: 10px 12px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog { padding: 8px 12px; }
+    .bloom-cover .bell-cover-copy { align-self: start; }
+}

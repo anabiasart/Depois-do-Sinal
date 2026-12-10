@@ -4,7 +4,7 @@ function bellmontCrest43() {
 }
 
 function bellmontTitle43() {
-    return '<span>Depois do</span><i>Sinal</i>';
+    return '<span>Depois do</span> <i>Sinal</i>';
 }
 
 // A capa não precisa de um SVG intermediário para retratos rasterizados.
@@ -22,23 +22,23 @@ cover = function () {
     const cast = ['dante','soren','theo','ezra','valentim'];
     const moods = ['neutral','neutral','smile','shy','smile'];
     return `<section class="bell-cover bloom-cover">
+        <header class="bell-cover-masthead"><span>UMA HISTÓRIA DE BELLMONT</span><i>TEMPORADA 01</i></header>
         <div class="bell-cover-visual" aria-hidden="true">
             <div class="bell-cover-bg">${bg('gate')}</div>
             <div class="bell-cast">${cast.map((id,i)=>`<div class="bell-hero bell-hero-${id}">${coverPortrait43(id,moods[i])}</div>`).join('')}</div>
+            <div class="bell-cover-plate"><span>01 / O COLÉGIO</span><span>EDIÇÃO APÓS A AULA</span></div>
         </div>
         <div class="bell-cover-copy">
             <div class="bell-cover-brand">${bellmontCrest43()}<span>COLÉGIO BELLMONT</span></div>
             <h1 class="bell-title">${bellmontTitle43()}</h1>
-            <div class="bell-ornament" aria-hidden="true">✦</div>
-            <p class="bell-cover-line">Há coisas que só descobrimos<br>quando o colégio fica em silêncio.</p><div class="entre-cover-edition">BLOOM 2.0 <span> / </span> TEMPORADA 01</div>
+            <p class="bell-cover-line">Há coisas que só descobrimos quando o colégio fica em silêncio.</p>
             <nav class="bell-cover-actions" aria-label="Menu inicial">
-                <button class="primary" data-act="new">Novo jogo ♡</button>
+                <button class="primary" data-act="new">Novo jogo <span aria-hidden="true">→</span></button>
                 <button class="soft" data-act="continue" ${saved?'':'disabled'}>Continuar</button>
                 <button class="soft" data-act="cast">Conheça o elenco</button>
                 <button class="soft" data-act="about">Sobre o jogo</button>
                 <button class="soft" data-act="import14">Importar progresso</button>
             </nav>
-            <small class="bell-version">TEMPORADA 01 · BLOOM 2.0 · VISUAL EDITION</small>
         </div>
     </section>`;
 };
