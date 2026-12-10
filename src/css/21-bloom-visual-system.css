@@ -342,3 +342,65 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     #modal .phone-overlay40 .thread94 .bpbubble { font-size: 17px; }
     #modal .phone-overlay40 .bpnavbtn { font-size: 12px; }
 }
+
+/* Acabamento do aparelho. Só usa CSS: não carrega novas imagens ou fontes. */
+#modal .phone-overlay40 > .panel[data-kind="phone"] {
+    --phone-screen46: #f9f2f5;
+    --phone-gesture46: #392b3d;
+    position: relative;
+    --panel-width: 428px;
+    border: 6px solid transparent;
+    border-radius: clamp(31px, 10vw, 46px);
+    background:
+        linear-gradient(var(--phone-screen46), var(--phone-screen46)) padding-box,
+        linear-gradient(145deg, #8d7387 0%, #362737 21%, #241b28 64%, #674c62 100%) border-box;
+    box-shadow: 0 0 0 1px #231826, 0 0 0 2px #d9a5bd57, 0 20px 46px #140e19a0;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"]:has(.bp-night) {
+    --phone-screen46: #272337;
+    --phone-gesture46: #e8d9ec;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"].bppanel {
+    grid-template-rows: auto minmax(0, 1fr) 17px;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"].bppanel::before {
+    content: "";
+    position: absolute; z-index: 34; pointer-events: none;
+    top: 8px; left: 50%; translate: -50% 0;
+    width: 54px; height: 13px; border-radius: 999px;
+    background: radial-gradient(circle at 80% 50%, #887392 0 1px, #3c3042 2px, transparent 3.5px), #211826;
+    box-shadow: 0 1px 1px #fff8fb55, inset 0 1px 1px #0007;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"].bppanel::after {
+    content: "";
+    grid-row: 3; justify-self: center; align-self: center;
+    width: min(31%,118px); height: 4px;
+    border-radius: 999px; background: var(--phone-gesture46);
+    opacity: .78; pointer-events: none;
+}
+#modal .phone-overlay40 > .bppanel > .panelhead {
+    padding: 24px 12px 6px;
+    background: var(--phone-screen46);
+    border-bottom-color: transparent;
+    box-shadow: none;
+}
+#modal .phone-overlay40 > .bppanel:has(.bp-night) > .panelhead :is(h2,button) { color: #f5e7f3; }
+#modal .phone-overlay40 > .bppanel > .panelhead button {
+    min-height: 44px; padding-inline: 9px;
+    border: 0; border-radius: 999px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+#modal .phone-overlay40 > .bppanel > .panelhead button:hover {
+    background: color-mix(in srgb, currentColor 15%, transparent);
+}
+#modal .phone-overlay40 .bpstatus {
+    background: var(--bp-bg); color: var(--bp-ink);
+    padding-inline: 13px; border-bottom: 1px solid var(--bp-line);
+}
+#modal .phone-overlay40 .bpnav { padding: 5px 7px 3px; }
+#modal .phone-overlay40 .bpnavbtn { border-radius: 999px; }
+#modal .phone-overlay40 .thread94 { border-radius: 20px; }
+@media(max-width: 360px) {
+    #modal .phone-overlay40 > .panel[data-kind="phone"] { border-width: 5px; }
+    #modal .phone-overlay40 > .bppanel > .panelhead { padding-inline: 8px; }
+}
