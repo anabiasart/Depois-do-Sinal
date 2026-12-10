@@ -199,6 +199,27 @@ class Bellmont(unittest.TestCase):
         self.assertEqual(data["aff"]["dante"], 7)
         self.assertEqual(data["episode"], 1)
 
+    def test_top_menu_and_phone_text(self):
+        self.new_game()
+        for width, height in [(1440, 900), (768, 900), (390, 844), (320, 568)]:
+            self.page.set_viewport_size({"width": width, "height": height})
+            nav = self.page.locator(".rail12 .nav" if width >= 768 else ".bloom-mobile-nav")
+            phone = nav.locator("[data-act=phone]")
+            expect(phone).to_be_visible()
+            self.assertLess(nav.bounding_box()["y"], self.page.locator(".bloom-stage").bounding_box()["y"])
+            self.assertGreater(phone.bounding_box()["x"], width * 0.7)
+            self.assertLessEqual(phone.bounding_box()["x"] + phone.bounding_box()["width"], width + 1)
+            self.assertTrue(nav.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
+        self.page.evaluate("""() => {
+            state.messages.push({who:'dante',text:'A conversa precisa ficar legível.',chapter42:1});
+            render();
+        }""")
+        self.action("phone").click()
+        self.action("bp90chat", "dante").click()
+        bubble = self.page.locator(".history94 .bpbubble").last
+        expect(bubble).to_be_visible()
+        self.assertGreaterEqual(float(bubble.evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")),17)
+
     def test_bellphone_raises_over_scene_and_puts_away(self):
         self.new_game()
         initial_node = self.save()["node"]

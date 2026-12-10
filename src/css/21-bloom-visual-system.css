@@ -257,3 +257,88 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     #modal .phone-overlay40 > .phone-lowering40,
     #modal .phone-overlay40.phone-putting-away40 { animation: none !important; }
 }
+
+/* A barra fica acima da cena. O atalho do aparelho acompanha o lado de onde ele vem. */
+.shell12.bell-editorial.bloom-shell .rail12 .nav .bell-phone-shortcut,
+.shell12.bell-editorial.bloom-shell .bloom-mobile-nav .bell-phone-shortcut {
+    background: var(--bloom-accent);
+    color: white;
+    border-radius: 10px;
+}
+.bloom-shell .bell-phone-shortcut .bell-nav-icon { color: currentColor; }
+.bloom-shell .bell-phone-shortcut em { background: #fff5f9; color: #67364f; }
+.bloom-shell .bell-top-dropdown { display: grid; gap: 2px; }
+.bloom-shell .bell-nav-more:not([open]) > .bell-top-dropdown { display: none; }
+@media(min-width:768px) {
+    .shell12.bell-editorial.bloom-shell .layout,
+    .shell12.bell-editorial.bloom-shell.story-focus .layout {
+        grid-template: auto minmax(0,1fr) / minmax(0,1fr) !important;
+    }
+    .shell12.bell-editorial.bloom-shell .rail12 {
+        grid-area: 1 / 1; z-index: 4; position: relative;
+        border-right: 0; border-bottom: 1px solid var(--bloom-line);
+        padding: 4px clamp(10px,2vw,28px); overflow: visible;
+    }
+    .shell12.bell-editorial.bloom-shell .rail12 .nav {
+        flex-direction: row; align-items: center; gap: 5px;
+    }
+    .shell12.bell-editorial.bloom-shell .main { grid-area: 2 / 1; }
+    .bloom-shell .bell-rail-brand { display: none; }
+    .bloom-shell .bell-nav-group {
+        display: flex; align-items: center; gap: 3px; width: auto;
+        align-self: stretch;
+    }
+    .bloom-shell .bell-nav-more { position: relative; width: auto; padding: 0; border: 0; }
+    .shell12.bell-editorial.bloom-shell .rail12 .nav :is(.bell-nav-group button,.bell-phone-shortcut) {
+        width: auto; white-space: nowrap; min-height: 40px;
+    }
+    .shell12.bell-editorial.bloom-shell .rail12 .nav .bell-phone-shortcut { margin-inline-start: auto; }
+    .bloom-shell .bell-nav-more summary { min-height: 40px; box-sizing: border-box; align-items: center; gap: 7px; white-space: nowrap; }
+    .bloom-shell .bell-top-dropdown {
+        position: absolute; top: calc(100% + 5px); left: 0; z-index: 6;
+        width: 192px; max-height: min(56dvh, 440px); overflow: auto;
+        padding: 6px; border: 1px solid var(--bloom-line); border-radius: 12px;
+        background: var(--bloom-paper); box-shadow: 0 8px 22px #28192830;
+    }
+}
+@media(min-width:768px) and (max-width:900px) {
+    .shell12.bell-editorial.bloom-shell .rail12 .nav .bell-nav-group button { padding-inline: 7px; gap: 5px; }
+}
+@media(max-width:767px) {
+    .shell12.bell-editorial.bloom-shell > .layout { position: relative; grid-row: 3; }
+    .shell12.bell-editorial.bloom-shell > .bloom-mobile-nav {
+        grid-row: 2; border-top: 0; border-bottom: 1px solid var(--bloom-line);
+        padding-block: 3px;
+    }
+    .shell12.bell-editorial.bloom-shell.bloom-menu-open .rail12 { top: 5px; bottom: auto; }
+}
+
+/* Leitura de mensageiro: fonte de sistema, balões mais marcados e menos ruído. */
+#modal .phone-overlay40 .panelhead h2 { font: 650 clamp(17px,2.6vw,21px)/1.2 system-ui,sans-serif; }
+#modal .phone-overlay40 .bp90 { font: 400 16px/1.45 system-ui,sans-serif; }
+#modal .phone-overlay40 .bpinboxleft h3 { margin-block: 4px 10px; font: 650 21px/1.25 system-ui,sans-serif; }
+#modal .phone-overlay40 .bpinboxleft input { font: inherit; min-height: 44px; }
+#modal .phone-overlay40 .bpcontact { padding: 10px 6px; min-height: 64px; border-bottom: 1px solid var(--bp-line); }
+#modal .phone-overlay40 .bpcontact b,
+#modal .phone-overlay40 .bpthreadhead b { font: 650 17px/1.25 system-ui,sans-serif; }
+#modal .phone-overlay40 .bpcontact small { font: 400 14px/1.35 system-ui,sans-serif; }
+#modal .phone-overlay40 .bpcontact[aria-pressed="true"] small { color: #fff0f6; }
+#modal .phone-overlay40 .bpcontact .waiting94 { margin-block-start: 2px; color: var(--bp-accent); font-weight: 550; }
+#modal .phone-overlay40 .bpcontact[aria-pressed="true"] .waiting94 { color: #fff0f6 !important; }
+#modal .phone-overlay40 :is(.bpnavbtn,.filters94 .bpbutton,.day94,.thread-topics94) { font-size: 13px; }
+#modal .phone-overlay40 .filters94 .bpbutton { min-height: 36px; }
+#modal .phone-overlay40 .history94 {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--bp-accent) 13%, transparent) 1px, transparent 1.5px);
+    background-size: 21px 21px;
+}
+#modal .phone-overlay40 .thread94 .bpbubble {
+    font: 400 18px/1.45 system-ui,sans-serif; max-width: 92%;
+    padding: 9px 12px; border-radius: 5px 14px 14px 14px;
+}
+#modal .phone-overlay40 .thread94 .bpmine { border-radius: 14px 5px 14px 14px; }
+#modal .phone-overlay40 .inline-reply94 .bpchoices button { font: 500 16px/1.35 system-ui,sans-serif; }
+#modal .phone-overlay40 .bpinbox:has(.contacts94 .contact94):not(:has(.thread94)) .bpempty { display: none; }
+@media(max-width:360px) {
+    #modal .phone-overlay40 .thread94 .bpbubble { font-size: 17px; }
+    #modal .phone-overlay40 .bpnavbtn { font-size: 12px; }
+}

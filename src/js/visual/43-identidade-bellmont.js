@@ -62,9 +62,8 @@ const bellNav43 = {
 };
 
 const bellGroups43 = [
-    ['Vida em Bellmont',['calendar12','phone','journal','city10','wardrobe']],
-    ['Coleção',['gallery','cast','stats','settings12']],
-    ['Mais opções',['room11','memory12','gifts5','sound','saves','home']]
+    ['Vida em Bellmont',['calendar12','journal','city10','wardrobe']],
+    ['Mais opções',['gallery','cast','stats','settings12','room11','memory12','gifts5','sound','saves','home']]
 ];
 let bellMore43 = false;
 
@@ -78,6 +77,14 @@ function arrangeBellNav43(app) {
     rail.insertAdjacentHTML('afterbegin',`<div class="bell-rail-brand">${bellmontCrest43()}<small>COLÉGIO BELLMONT</small><div class="bell-title">${bellmontTitle43()}</div><small class="bloom-edition">BLOOM</small></div>`);
     nav.setAttribute('aria-label','Navegação do jogo');
     nav.replaceChildren();
+    const phone = byId.get('phone');
+    byId.delete('phone');
+    function dressButton(b,id) {
+        const badge = b.querySelector('em');
+        const [label,path] = bellNav43[id];
+        b.innerHTML = `<svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${label}</span>`;
+        if (badge) b.append(badge);
+    }
     for (const [name,ids] of bellGroups43) {
         const more = name === 'Mais opções';
         const group = document.createElement(more?'details':'div');
@@ -90,15 +97,22 @@ function arrangeBellNav43(app) {
         for (const id of ids) {
             const b = byId.get(id);
             if (!b) continue;
-            const badge = b.querySelector('em');
-            const [label,path] = bellNav43[id];
-            b.innerHTML = `<svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${label}</span>`;
-            if (badge) b.append(badge);
+            dressButton(b,id);
             group.append(b);
             byId.delete(id);
         }
-        if (more) byId.forEach(b=>group.append(b));
+        if (more) {
+            const dropdown = document.createElement('div');
+            dropdown.className = 'bell-top-dropdown';
+            dropdown.append(...group.querySelectorAll('button'), ...byId.values());
+            group.append(dropdown);
+        }
         nav.append(group);
+    }
+    if (phone) {
+        dressButton(phone,'phone');
+        phone.classList.add('bell-phone-shortcut');
+        nav.append(phone);
     }
 }
 

@@ -144,7 +144,7 @@ function renderEntrelinhasIdentity(app) {
     const quick = document.createElement('nav');
     quick.className = 'bloom-mobile-nav';
     quick.setAttribute('aria-label', 'Navegação rápida');
-    for (const act of ['calendar12', 'phone', 'wardrobe', 'journal']) {
+    for (const act of ['calendar12', 'wardrobe', 'journal']) {
         const original = nav.querySelector('[data-act="' + act + '"]');
         if (!original) continue;
         const button = original.cloneNode(true);
@@ -157,7 +157,13 @@ function renderEntrelinhasIdentity(app) {
     menu.setAttribute('aria-expanded', 'false');
     menu.innerHTML = '<svg class="bell-nav-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>';
     quick.append(menu);
-    app.append(quick);
+    const phone = nav.querySelector('[data-act="phone"]');
+    if (phone) {
+        const shortcut = phone.cloneNode(true);
+        shortcut.title = 'BellPhone';
+        quick.append(shortcut);
+    }
+    app.querySelector(':scope > .layout')?.before(quick);
 
     const scene = main.querySelector(':scope > .scene');
     const dialog = main.querySelector(':scope > .dialog');
