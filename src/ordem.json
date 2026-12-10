@@ -46,6 +46,7 @@
     "src/js/visual/41-experiencia.js",
     "src/js/historia/42-continuidade-narrativa.js",
     "src/js/visual/44-composicao-de-cena.js",
+    "src/js/visual/46-leitura-e-teclado.js",
     "src/js/visual/43-identidade-bellmont.js",
     "src/js/historia/entrelinhas.js",
     "src/js/celular/45-depois-das-cinco.js",
@@ -77,6 +78,7 @@
     "src/css/23-edicao-apos-a-aula.css",
     "src/css/24-atelie-e-atlas.css",
     "src/css/25-camera-dos-dialogos.css",
-    "src/css/26-fechos-e-convites.css"
+    "src/css/26-fechos-e-convites.css",
+    "src/css/27-leitura-no-pc.css"
   ]
 }

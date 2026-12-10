@@ -582,6 +582,44 @@ class Bellmont(unittest.TestCase):
                 expect(self.page.locator(".bloom-stage")).to_be_visible()
                 self.assertEqual(self.save()["node"], before)
 
+    def test_desktop_reading_size_and_keyboard_navigation(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        self.page.set_viewport_size({"width": 1886, "height": 960})
+        font = self.page.get_by_role("button", name="Texto maior")
+        text = self.page.locator(".bloom-stage .dialog p")
+        base_size = text.evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
+        font.click()
+        expect(font).to_have_attribute("aria-pressed", "true")
+        self.assertGreater(text.evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)"), base_size)
+        self.page.reload()
+        self.action("continue").click()
+        expect(font).to_have_attribute("aria-pressed", "true")
+
+        self.page.keyboard.press("Tab")
+        skip = self.page.get_by_role("button", name="Pular para o conteúdo")
+        expect(skip).to_be_focused()
+        self.page.keyboard.press("Enter")
+        dialog = self.page.get_by_role("region", name="Diálogo")
+        expect(dialog).to_be_focused()
+        for _ in range(13):
+            if dialog.locator('[aria-keyshortcuts="2"]').count():
+                break
+            self.page.keyboard.press("Enter")
+        choice = dialog.locator('[aria-keyshortcuts="2"]')
+        expect(choice).to_be_visible()
+        self.page.keyboard.press("2")
+        expect(dialog).to_be_focused()
+        expect(text).to_contain_text("ventilador")
+        self.assertEqual(self.save()["flags"]["mabel"], 1)
+
+        for width, height in [(1886, 960), (1366, 768), (1024, 600), (768, 670)]:
+            self.page.set_viewport_size({"width": width, "height": height})
+            expect(font).to_be_visible()
+            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width + 1)
+            self.action("next").scroll_into_view_if_needed()
+            expect(self.action("next")).to_be_in_viewport()
+
     def test_top_menu_and_phone_text(self):
         self.new_game()
         for width, height in [(1440, 900), (768, 900), (390, 844), (320, 568)]:

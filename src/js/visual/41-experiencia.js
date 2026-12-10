@@ -147,14 +147,3 @@ close = function () {
         document.querySelector('.bloom-mobile-nav [data-act="bloomMenu"]');
     if (target?.getClientRects().length) target.focus({preventScroll: true});
 };
-
-document.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
-        modalType || screen !== 'game' || !state || ![' ', 'Enter'].includes(e.key)) return;
-    if (e.target.closest?.('button,input,textarea,select,a,summary,[contenteditable]')) return;
-    const next = document.querySelector('.main .dialog [data-act="next"]');
-    if (!next || next.disabled) return;
-    e.preventDefault();
-    if (typing11) finishTyping11();
-    else next.click();
-});

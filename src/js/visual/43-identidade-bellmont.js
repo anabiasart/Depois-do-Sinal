@@ -124,6 +124,7 @@ function renderBellmontIdentity() {
     arrangeBellNav43(app);
     renderEntrelinhasIdentity(app);
     bellmontScene.compose(app, {place: state.loc, phase: world12().phase});
+    bellmontReading.setup(app);
     const heading = app.querySelector('.main > .map h2');
     if (heading?.textContent === 'Onde você vai?') heading.textContent = 'Onde você quer ir?';
 }
