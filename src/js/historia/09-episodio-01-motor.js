@@ -52,7 +52,7 @@ function next(){
     break;
     case'gate3':state.node='map';
     state.messages.push({
-      day94:roomData11().day,who:'mabel',text:'Bem-vinda a Bellmont! Não esquece de me contar quem você conhecer. 💗'
+      day94:roomData11().day,who:'mabel',text:'entrou? kkk me conta quem vc conheceu. pode mandar em partes 💗'
     });
     break;
     case'enc0':state.node='enc1';

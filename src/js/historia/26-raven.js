@@ -14,7 +14,7 @@ visualProfiles.raven={
 chatTopics7.raven=[['Jornal','Qual história você está investigando?','Uma sobre o arquivo antigo de Bellmont. Preciso de uma parceira que questione tudo.'],['Dia','Como foi seu dia?','Dois cafés e uma entrevista desastrosa. Agora melhorou.'],['Flertar','Você é sempre tão interessante ou é só comigo?','Isso foi um flerte? Porque funcionou.'],['Livros','Me recomenda um livro?','Um bom mistério. Depois quero ouvir sua teoria.']];
 
 phoneData90.raven={
-  invite:'A cafeteria está vazia depois da aula. Quer ler minha matéria antes de eu publicar?',
+  invite:'A cafeteria fica vazia depois da aula. Quer ler a matéria antes de eu publicar? Pode riscar o que não fizer sentido.',
   place:'Cafeteria',
   loc:'cafe',
   scene:'Raven coloca dois cafés sobre a mesa e fecha o caderno. Pela primeira vez, não está entrevistando ninguém. Ela sorri e conta que é bissexual, com a naturalidade de quem divide uma parte da própria vida.',

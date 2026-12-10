@@ -14,7 +14,7 @@ const phoneApps90={
 let app90='messages',chat90=null,filter90='all';
 const phoneData90={
  dante:{
-  invite:'Tenho uma música nova. Quer ouvir antes de todo mundo?',
+  invite:'gravei um negócio novo. quer ouvir antes que eu mude tudo de novo?',
   place:'Sala de música',
   loc:'music',
   scene:'Dante tira um fone do ouvido e oferece o outro. A música começa baixinho. Pela primeira vez, ele não tenta preencher o silêncio com uma provocação.',
@@ -23,7 +23,7 @@ const phoneData90={
   extra:['Hoje o amplificador resolveu cooperar. Até estranhei.','Eu lembrei da nossa conversa. Não se acostuma.']
 },
  soren:{
-  invite:'Tenho alguns minutos livres depois da reunião. Gostaria de caminhar comigo?',
+  invite:'A reunião termina cedo hoje. Quer dar uma volta comigo depois?',
   place:'Jardim',
   loc:'garden',
   scene:'Soren fecha a agenda e guarda o celular. No jardim, ele observa as flores em vez de consultar o relógio.',
@@ -32,7 +32,7 @@ const phoneData90={
   extra:['Finalmente terminei os documentos do conselho.','Sua opinião tem sido mais útil do que imagina.']
 },
  theo:{
-  invite:'Quer dividir um lanche depois do treino? Prometo que não vou falar só de basquete.',
+  invite:'vai fazer alguma coisa depois do treino? bora comer. prometo falar de pelo menos UM assunto que não seja basquete',
   place:'Pátio',
   loc:'gate',
   scene:'Theo aparece com dois lanches e um sorriso imenso. Ele escolhe um banco tranquilo, longe da quadra.',
@@ -41,7 +41,7 @@ const phoneData90={
   extra:['Hoje eu quase fiz uma cesta de olhos fechados. Quase.','Tem dias que uma conversa sua ajuda mais que um treino.']
 },
  ezra:{
-  invite:'Encontrei um lugar bonito para fotografar. Quer me acompanhar?',
+  invite:'Achei um lugar bom pra tirar fotos. Quer ir comigo? A luz fica melhor no fim da tarde.',
   place:'Biblioteca',
   loc:'library',
   scene:'Ezra folheia um pequeno álbum e aponta para uma foto de uma janela. A luz da tarde ilumina suas mãos.',
@@ -50,7 +50,7 @@ const phoneData90={
   extra:['Achei um filme antigo na mochila. Vou experimentar.','Algumas coisas ficam mais bonitas quando temos com quem compartilhá-las.']
 },
  valentim:{
-  invite:'Um intervalo longe da plateia seria agradável. Aceita minha companhia?',
+  invite:'Me tira daqui no intervalo? Tô há uma hora ouvindo a mesma fala. Sem plateia, por favor.',
   place:'Jardim de inverno',
   loc:'garden',
   scene:'Valentim deixa de lado o roteiro da peça e sorri sem a habitual pose teatral. O jardim está quase vazio.',

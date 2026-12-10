@@ -313,7 +313,7 @@ const encounters={
     choices:[['Depende. Você sempre dá concertos particulares?',9,6,'Só para pessoas que sabem bater na porta. Mas admito que essa foi boa.'],['Desculpa, ouvi a música. Você toca muito bem.',5,7,'Valeu. Não espalha. Tenho uma reputação a preservar.'],['Nossa, que simpatia. Já estou indo.',-5,1,'A saída está atrás de você.'],],
     extra:'Dante guarda uma palheta vermelha no bolso, mas uma segunda cai ao chão.',
     gift:'Palheta vermelha',
-    msg:'A música era minha. E não, você não ouviu isso de mim.',
+    msg:'sim, era eu tocando. o refrão ainda tá pela metade. não espalha.',
     flag:'dante'
   },
   hall:{
@@ -323,7 +323,7 @@ const encounters={
     choices:[['Você pode me ajudar a terminar?',7,8,'Posso. Pelo menos alguém aqui sabe pedir ajuda.'],['É o seu passatempo fiscalizar horários?',-4,0,'Não. Meu passatempo é evitar que outros desperdicem o meu tempo.'],['Já terminei. Só faltava sua assinatura.',9,5,'Interessante. Uma pessoa preparada. Que mudança agradável.']],
     extra:'Ele entrega um mapa dobrado, com anotações perfeitamente alinhadas.',
     gift:'Mapa anotado',
-    msg:'A biblioteca fecha às 17h. Não perca a hora novamente.',
+    msg:'A biblioteca fecha às 17h. Se for passar lá, vai antes.',
     flag:'soren'
   },
   gym:{
@@ -333,7 +333,7 @@ const encounters={
     choices:[['Vi tudo. Aceito chocolate em troca de silêncio.',10,5,'Negócio fechado. Gostei de você.'],['Está tudo bem? Você se machucou?',6,8,'Só meu orgulho. Ele sobrevive, infelizmente.'],['Você devia aprender a amarrar os tênis.',-3,1,'Justo. Vou incluir isso no próximo treino.']],
     extra:'Theo desenha uma carinha feliz em um adesivo do time e entrega para você.',
     gift:'Adesivo do time',
-    msg:'A testemunha do meu tombo ainda está viva? 🍫',
+    msg:'vc tá bem? eu tô. meu orgulho a gente conversa depois 🍫',
     flag:'theo'
   },
   library:{
@@ -343,7 +343,7 @@ const encounters={
     choices:[['Posso ver a foto?',9,7,'Pode. A maioria das pessoas nem pergunta.'],['Eu também gosto de observar a luz.',7,8,'Então talvez você entenda por que gosto daqui.'],['É melhor não fotografar estranhos mesmo.',-4,2,'Concordo. Por isso não fotografei.']],
     extra:'Ezra separa uma foto antiga do jardim e a deixa sobre a mesa.',
     gift:'Fotografia do jardim',
-    msg:'Revelei a foto. Acho que você iria gostar.',
+    msg:'Revelei a foto. Ficou um pouco tremida. Gostei mais assim.',
     flag:'ezra'
   },
   garden:{
@@ -353,7 +353,7 @@ const encounters={
     choices:[['A visita guiada. A desculpa fica para outra ocasião.',7,6,'Prudente. Vou tentar não estragar sua primeira impressão.'],['Depende. Qual é a sua comissão?',10,4,'Finalmente, alguém que negocia. Um café talvez?'],['Obrigada, prefiro descobrir sozinha.',1,3,'Uma escolha respeitável. Até a próxima, então.']],
     extra:'Valentim oferece um marcador de livro que estava usando.',
     gift:'Marcador dourado',
-    msg:'Espero que Bellmont esteja à altura das suas expectativas.',
+    msg:'E aí, Bellmont sobreviveu à sua primeira impressão? Pode falar mal. Não sou da comissão.',
     flag:'valentim'
   }
   
@@ -575,7 +575,7 @@ function next(){
     break;
     case'gate3':state.node='map';
     state.messages.push({
-      day94:roomData11().day,who:'mabel',text:'Bem-vinda a Bellmont! Não esquece de me contar quem você conhecer. 💗'
+      day94:roomData11().day,who:'mabel',text:'entrou? kkk me conta quem vc conheceu. pode mandar em partes 💗'
     });
     break;
     case'enc0':state.node='enc1';
@@ -2639,7 +2639,7 @@ const phoneApps90={
 let app90='messages',chat90=null,filter90='all';
 const phoneData90={
  dante:{
-  invite:'Tenho uma música nova. Quer ouvir antes de todo mundo?',
+  invite:'gravei um negócio novo. quer ouvir antes que eu mude tudo de novo?',
   place:'Sala de música',
   loc:'music',
   scene:'Dante tira um fone do ouvido e oferece o outro. A música começa baixinho. Pela primeira vez, ele não tenta preencher o silêncio com uma provocação.',
@@ -2648,7 +2648,7 @@ const phoneData90={
   extra:['Hoje o amplificador resolveu cooperar. Até estranhei.','Eu lembrei da nossa conversa. Não se acostuma.']
 },
  soren:{
-  invite:'Tenho alguns minutos livres depois da reunião. Gostaria de caminhar comigo?',
+  invite:'A reunião termina cedo hoje. Quer dar uma volta comigo depois?',
   place:'Jardim',
   loc:'garden',
   scene:'Soren fecha a agenda e guarda o celular. No jardim, ele observa as flores em vez de consultar o relógio.',
@@ -2657,7 +2657,7 @@ const phoneData90={
   extra:['Finalmente terminei os documentos do conselho.','Sua opinião tem sido mais útil do que imagina.']
 },
  theo:{
-  invite:'Quer dividir um lanche depois do treino? Prometo que não vou falar só de basquete.',
+  invite:'vai fazer alguma coisa depois do treino? bora comer. prometo falar de pelo menos UM assunto que não seja basquete',
   place:'Pátio',
   loc:'gate',
   scene:'Theo aparece com dois lanches e um sorriso imenso. Ele escolhe um banco tranquilo, longe da quadra.',
@@ -2666,7 +2666,7 @@ const phoneData90={
   extra:['Hoje eu quase fiz uma cesta de olhos fechados. Quase.','Tem dias que uma conversa sua ajuda mais que um treino.']
 },
  ezra:{
-  invite:'Encontrei um lugar bonito para fotografar. Quer me acompanhar?',
+  invite:'Achei um lugar bom pra tirar fotos. Quer ir comigo? A luz fica melhor no fim da tarde.',
   place:'Biblioteca',
   loc:'library',
   scene:'Ezra folheia um pequeno álbum e aponta para uma foto de uma janela. A luz da tarde ilumina suas mãos.',
@@ -2675,7 +2675,7 @@ const phoneData90={
   extra:['Achei um filme antigo na mochila. Vou experimentar.','Algumas coisas ficam mais bonitas quando temos com quem compartilhá-las.']
 },
  valentim:{
-  invite:'Um intervalo longe da plateia seria agradável. Aceita minha companhia?',
+  invite:'Me tira daqui no intervalo? Tô há uma hora ouvindo a mesma fala. Sem plateia, por favor.',
   place:'Jardim de inverno',
   loc:'garden',
   scene:'Valentim deixa de lado o roteiro da peça e sorri sem a habitual pose teatral. O jardim está quase vazio.',
@@ -2949,7 +2949,7 @@ visualProfiles.raven={
 chatTopics7.raven=[['Jornal','Qual história você está investigando?','Uma sobre o arquivo antigo de Bellmont. Preciso de uma parceira que questione tudo.'],['Dia','Como foi seu dia?','Dois cafés e uma entrevista desastrosa. Agora melhorou.'],['Flertar','Você é sempre tão interessante ou é só comigo?','Isso foi um flerte? Porque funcionou.'],['Livros','Me recomenda um livro?','Um bom mistério. Depois quero ouvir sua teoria.']];
 
 phoneData90.raven={
-  invite:'A cafeteria está vazia depois da aula. Quer ler minha matéria antes de eu publicar?',
+  invite:'A cafeteria fica vazia depois da aula. Quer ler a matéria antes de eu publicar? Pode riscar o que não fizer sentido.',
   place:'Cafeteria',
   loc:'cafe',
   scene:'Raven coloca dois cafés sobre a mesa e fecha o caderno. Pela primeira vez, não está entrevistando ninguém. Ela sorri e conta que é bissexual, com a naturalidade de quem divide uma parte da própria vida.',
@@ -5467,29 +5467,29 @@ seed90 = function () {
 // Respostas específicas para os recados de cada encontro principal.
 const storyReplies42 = {
     dante: [
-        ['A música era sua? Gostei do refrão.','Só não deixa isso virar assunto do corredor. Ainda está incompleta.'],
-        ['Quero ouvir a versão nova quando terminar.','Fechado. Vou levar a gravação para o ensaio.'],
-        ['Pode deixar. Da próxima vez bato na porta.','Finalmente alguém que respeita o ritual.']
+        ['Gostei do refrão. Mesmo pela metade.','valeu. só não conta pra ninguém ainda, tá?'],
+        ['Me manda quando ficar pronta?','mando. se eu trocar o refrão de novo, finge que não ouviu a primeira'],
+        ['Pode deixar. Da próxima vez bato na porta.','duas batidas. uma só eu acho que foi o amp']
     ],
     soren: [
-        ['Obrigada pelo aviso. Vou guardar o mapa.','Se precisar localizar outra sala, passe no conselho.'],
-        ['Fico feliz que a questão dos horários tenha sido resolvida.','Agora podemos retomar os ensaios sem mais alterações no mural.'],
-        ['Vou deixar a lista com você até reunirmos as pistas.','Certo. Não vou divulgar as anotações antes de confirmar os fatos.']
+        ['Valeu pelo mapa. Vou tentar não me perder de novo.','Se der errado, passa no conselho. Até as 16h eu tô lá.'],
+        ['Ufa. Então os horários ficaram como a gente combinou?','Ficaram. Já avisei os clubes. Se alguém riscar o mural de novo, me avisa.'],
+        ['Vou deixar a lista com você até reunirmos as pistas.','Deixa comigo. Só mostro a lista depois que a gente conferir os nomes.']
     ],
     theo: [
-        ['Viva e guardando o segredo do ginásio.','Meu orgulho agradece. Até o próximo treino!'],
-        ['Três cestas! Já é um começo e tanto.','A próxima meta é quatro. Sem pressão desnecessária.'],
-        ['A investigação acabou. Panquecas parecem uma boa recompensa.','Quando tiver tempo, combinamos. Sem mistério dessa vez.']
+        ['Tô viva kkk. Não vi tombo nenhum.','ufa. eu tb não vi. tava de olho fechado na hora que caí'],
+        ['Três cestas! Já é um começo e tanto.','a quarta bateu no aro e voltou na minha cara. prefiro contar só as três'],
+        ['A investigação acabou. Panquecas parecem uma boa recompensa.','fechou. e dessa vez o único mistério é quem paga a calda extra']
     ],
     ezra: [
-        ['Obrigada por me mostrar a fotografia.','Vou guardar uma cópia para a próxima vez que nos encontrarmos.'],
-        ['Quero ver como ficou a legenda.','Deixei a versão final junto às fotos da exposição.'],
-        ['Imagino como a luz do jardim deve ter ficado.','Foi um daqueles instantes que acabam antes de a gente perceber.']
+        ['Posso ficar com uma cópia?','Pode. Separei uma pra você. Te entrego quando te vir.'],
+        ['Quero ver como ficou a legenda.','Tá junto das fotos da exposição. Tirei aquela última frase. A foto já dizia.'],
+        ['Imagino como a luz do jardim deve ter ficado.','Durou pouco. Quando olhei de novo, o banco já tava na sombra.']
     ],
     valentim: [
-        ['Estou conhecendo Bellmont aos poucos.','É uma escola que fica mais interessante depois das primeiras impressões.'],
-        ['Prometo guardar o segredo da promoção.','Uma colega discreta vale mais que uma plateia inteira.'],
-        ['Sem roteiro? Agora fiquei curiosa.','Desta vez vou deixar a conversa acontecer por conta própria.']
+        ['Ainda tô tentando decorar onde é a saída.','Se sair pelo auditório, não é a saída. Eu já tentei.'],
+        ['Prometo guardar o segredo da promoção.','Ótimo. O elenco não tá pronto pro escândalo.'],
+        ['Sem roteiro? Agora fiquei curiosa.','Se eu começar a declamar, pode me cortar. Tô falando sério.']
     ]
 };
 const recallReplies42 = {
@@ -5499,13 +5499,15 @@ const recallReplies42 = {
     ezra:['Quero ver quando nos encontrarmos.','Vou guardar esse registro para te mostrar pessoalmente.'],
     valentim:['Quero saber como ficou a cena.','Vou deixar o roteiro separado para você.']
 };
+const firstChatLegacy42 = {'dante': 'A música era minha. E não, você não ouviu isso de mim.', 'soren': 'A biblioteca fecha às 17h. Não perca a hora novamente.', 'theo': 'A testemunha do meu tombo ainda está viva? 🍫', 'ezra': 'Revelei a foto. Acho que você iria gostar.', 'valentim': 'Espero que Bellmont esteja à altura das suas expectativas.'};
 const repliesBefore42 = replies90;
 replies90 = function(id,m) {
     let pair;
     if (m.storyRecall42) pair = recallReplies42[id];
     else {
         const sources = [encounters,ep2,ep3];
-        const i = sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
+        const i = firstChatLegacy42[id] && firstChatLegacy42[id] === m.text ? 0
+            : sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
         if(i>=0) pair = storyReplies42[id]?.[i];
     }
     if (!pair) return repliesBefore42(id,m);

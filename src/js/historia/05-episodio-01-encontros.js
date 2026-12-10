@@ -7,7 +7,7 @@ const encounters={
     choices:[['Depende. Você sempre dá concertos particulares?',9,6,'Só para pessoas que sabem bater na porta. Mas admito que essa foi boa.'],['Desculpa, ouvi a música. Você toca muito bem.',5,7,'Valeu. Não espalha. Tenho uma reputação a preservar.'],['Nossa, que simpatia. Já estou indo.',-5,1,'A saída está atrás de você.'],],
     extra:'Dante guarda uma palheta vermelha no bolso, mas uma segunda cai ao chão.',
     gift:'Palheta vermelha',
-    msg:'A música era minha. E não, você não ouviu isso de mim.',
+    msg:'sim, era eu tocando. o refrão ainda tá pela metade. não espalha.',
     flag:'dante'
   },
   hall:{
@@ -17,7 +17,7 @@ const encounters={
     choices:[['Você pode me ajudar a terminar?',7,8,'Posso. Pelo menos alguém aqui sabe pedir ajuda.'],['É o seu passatempo fiscalizar horários?',-4,0,'Não. Meu passatempo é evitar que outros desperdicem o meu tempo.'],['Já terminei. Só faltava sua assinatura.',9,5,'Interessante. Uma pessoa preparada. Que mudança agradável.']],
     extra:'Ele entrega um mapa dobrado, com anotações perfeitamente alinhadas.',
     gift:'Mapa anotado',
-    msg:'A biblioteca fecha às 17h. Não perca a hora novamente.',
+    msg:'A biblioteca fecha às 17h. Se for passar lá, vai antes.',
     flag:'soren'
   },
   gym:{
@@ -27,7 +27,7 @@ const encounters={
     choices:[['Vi tudo. Aceito chocolate em troca de silêncio.',10,5,'Negócio fechado. Gostei de você.'],['Está tudo bem? Você se machucou?',6,8,'Só meu orgulho. Ele sobrevive, infelizmente.'],['Você devia aprender a amarrar os tênis.',-3,1,'Justo. Vou incluir isso no próximo treino.']],
     extra:'Theo desenha uma carinha feliz em um adesivo do time e entrega para você.',
     gift:'Adesivo do time',
-    msg:'A testemunha do meu tombo ainda está viva? 🍫',
+    msg:'vc tá bem? eu tô. meu orgulho a gente conversa depois 🍫',
     flag:'theo'
   },
   library:{
@@ -37,7 +37,7 @@ const encounters={
     choices:[['Posso ver a foto?',9,7,'Pode. A maioria das pessoas nem pergunta.'],['Eu também gosto de observar a luz.',7,8,'Então talvez você entenda por que gosto daqui.'],['É melhor não fotografar estranhos mesmo.',-4,2,'Concordo. Por isso não fotografei.']],
     extra:'Ezra separa uma foto antiga do jardim e a deixa sobre a mesa.',
     gift:'Fotografia do jardim',
-    msg:'Revelei a foto. Acho que você iria gostar.',
+    msg:'Revelei a foto. Ficou um pouco tremida. Gostei mais assim.',
     flag:'ezra'
   },
   garden:{
@@ -47,7 +47,7 @@ const encounters={
     choices:[['A visita guiada. A desculpa fica para outra ocasião.',7,6,'Prudente. Vou tentar não estragar sua primeira impressão.'],['Depende. Qual é a sua comissão?',10,4,'Finalmente, alguém que negocia. Um café talvez?'],['Obrigada, prefiro descobrir sozinha.',1,3,'Uma escolha respeitável. Até a próxima, então.']],
     extra:'Valentim oferece um marcador de livro que estava usando.',
     gift:'Marcador dourado',
-    msg:'Espero que Bellmont esteja à altura das suas expectativas.',
+    msg:'E aí, Bellmont sobreviveu à sua primeira impressão? Pode falar mal. Não sou da comissão.',
     flag:'valentim'
   }
   

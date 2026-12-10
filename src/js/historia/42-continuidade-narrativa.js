@@ -419,29 +419,29 @@ seed90 = function () {
 // Respostas específicas para os recados de cada encontro principal.
 const storyReplies42 = {
     dante: [
-        ['A música era sua? Gostei do refrão.','Só não deixa isso virar assunto do corredor. Ainda está incompleta.'],
-        ['Quero ouvir a versão nova quando terminar.','Fechado. Vou levar a gravação para o ensaio.'],
-        ['Pode deixar. Da próxima vez bato na porta.','Finalmente alguém que respeita o ritual.']
+        ['Gostei do refrão. Mesmo pela metade.','valeu. só não conta pra ninguém ainda, tá?'],
+        ['Me manda quando ficar pronta?','mando. se eu trocar o refrão de novo, finge que não ouviu a primeira'],
+        ['Pode deixar. Da próxima vez bato na porta.','duas batidas. uma só eu acho que foi o amp']
     ],
     soren: [
-        ['Obrigada pelo aviso. Vou guardar o mapa.','Se precisar localizar outra sala, passe no conselho.'],
-        ['Fico feliz que a questão dos horários tenha sido resolvida.','Agora podemos retomar os ensaios sem mais alterações no mural.'],
-        ['Vou deixar a lista com você até reunirmos as pistas.','Certo. Não vou divulgar as anotações antes de confirmar os fatos.']
+        ['Valeu pelo mapa. Vou tentar não me perder de novo.','Se der errado, passa no conselho. Até as 16h eu tô lá.'],
+        ['Ufa. Então os horários ficaram como a gente combinou?','Ficaram. Já avisei os clubes. Se alguém riscar o mural de novo, me avisa.'],
+        ['Vou deixar a lista com você até reunirmos as pistas.','Deixa comigo. Só mostro a lista depois que a gente conferir os nomes.']
     ],
     theo: [
-        ['Viva e guardando o segredo do ginásio.','Meu orgulho agradece. Até o próximo treino!'],
-        ['Três cestas! Já é um começo e tanto.','A próxima meta é quatro. Sem pressão desnecessária.'],
-        ['A investigação acabou. Panquecas parecem uma boa recompensa.','Quando tiver tempo, combinamos. Sem mistério dessa vez.']
+        ['Tô viva kkk. Não vi tombo nenhum.','ufa. eu tb não vi. tava de olho fechado na hora que caí'],
+        ['Três cestas! Já é um começo e tanto.','a quarta bateu no aro e voltou na minha cara. prefiro contar só as três'],
+        ['A investigação acabou. Panquecas parecem uma boa recompensa.','fechou. e dessa vez o único mistério é quem paga a calda extra']
     ],
     ezra: [
-        ['Obrigada por me mostrar a fotografia.','Vou guardar uma cópia para a próxima vez que nos encontrarmos.'],
-        ['Quero ver como ficou a legenda.','Deixei a versão final junto às fotos da exposição.'],
-        ['Imagino como a luz do jardim deve ter ficado.','Foi um daqueles instantes que acabam antes de a gente perceber.']
+        ['Posso ficar com uma cópia?','Pode. Separei uma pra você. Te entrego quando te vir.'],
+        ['Quero ver como ficou a legenda.','Tá junto das fotos da exposição. Tirei aquela última frase. A foto já dizia.'],
+        ['Imagino como a luz do jardim deve ter ficado.','Durou pouco. Quando olhei de novo, o banco já tava na sombra.']
     ],
     valentim: [
-        ['Estou conhecendo Bellmont aos poucos.','É uma escola que fica mais interessante depois das primeiras impressões.'],
-        ['Prometo guardar o segredo da promoção.','Uma colega discreta vale mais que uma plateia inteira.'],
-        ['Sem roteiro? Agora fiquei curiosa.','Desta vez vou deixar a conversa acontecer por conta própria.']
+        ['Ainda tô tentando decorar onde é a saída.','Se sair pelo auditório, não é a saída. Eu já tentei.'],
+        ['Prometo guardar o segredo da promoção.','Ótimo. O elenco não tá pronto pro escândalo.'],
+        ['Sem roteiro? Agora fiquei curiosa.','Se eu começar a declamar, pode me cortar. Tô falando sério.']
     ]
 };
 const recallReplies42 = {
@@ -451,13 +451,15 @@ const recallReplies42 = {
     ezra:['Quero ver quando nos encontrarmos.','Vou guardar esse registro para te mostrar pessoalmente.'],
     valentim:['Quero saber como ficou a cena.','Vou deixar o roteiro separado para você.']
 };
+const firstChatLegacy42 = {'dante': 'A música era minha. E não, você não ouviu isso de mim.', 'soren': 'A biblioteca fecha às 17h. Não perca a hora novamente.', 'theo': 'A testemunha do meu tombo ainda está viva? 🍫', 'ezra': 'Revelei a foto. Acho que você iria gostar.', 'valentim': 'Espero que Bellmont esteja à altura das suas expectativas.'};
 const repliesBefore42 = replies90;
 replies90 = function(id,m) {
     let pair;
     if (m.storyRecall42) pair = recallReplies42[id];
     else {
         const sources = [encounters,ep2,ep3];
-        const i = sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
+        const i = firstChatLegacy42[id] && firstChatLegacy42[id] === m.text ? 0
+            : sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
         if(i>=0) pair = storyReplies42[id]?.[i];
     }
     if (!pair) return repliesBefore42(id,m);
