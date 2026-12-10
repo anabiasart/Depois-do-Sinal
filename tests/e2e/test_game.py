@@ -235,6 +235,37 @@ class Bellmont(unittest.TestCase):
         expect(case).to_contain_text("CASO ENCERRADO")
         expect(case).to_contain_text("falei com ela no privado")
 
+    def test_episode_four_memory_pair_and_continue(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        self.page.evaluate("""() => {
+            state.episode = 4;
+            state.node = 'e4ending';
+            state.loc = 'music';
+            state.e4.partner = 'dante';
+            state.e4.accepted = true;
+            state.e4.memoryLooks.dante = {...state.look};
+            story42().scenes['4:e4ending:common'] = {index: 2, answer: null};
+            render();
+        }""")
+        ending = self.page.locator(".main > .ending")
+        expect(ending.get_by_role("heading", name="Uma música para dois")).to_be_visible()
+        shot = ending.locator(".bloom-memory-pair")
+        for width, height in [(1189, 850), (390, 844), (320, 568)]:
+            self.page.set_viewport_size({"width": width, "height": height})
+            pair = shot.locator(".duohero > svg,.duoboy > svg")
+            expect(pair).to_have_count(2)
+            views = pair.evaluate_all("(els) => els.map(el => el.viewBox.baseVal.width / el.viewBox.baseVal.height)")
+            self.assertAlmostEqual(views[0], views[1], places=2)
+            a, b = [pair.nth(i).bounding_box() for i in range(2)]
+            self.assertAlmostEqual(a["y"], b["y"], delta=2)
+            self.assertAlmostEqual(a["height"], b["height"], delta=2)
+            self.assertGreaterEqual(b["x"], a["x"] + a["width"] - 2)
+            expect(ending.locator('[data-act="startroof7"]')).to_have_css("background-color", "rgb(38, 54, 80)")
+            self.assertTrue(self.page.locator(".main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
+        self.action("startroof7").click()
+        self.assertEqual(self.save()["episode"], 5)
+
     def test_episode_three_summary_and_raven_invitation(self):
         self.page.emulate_media(reduced_motion="reduce")
         self.new_game()

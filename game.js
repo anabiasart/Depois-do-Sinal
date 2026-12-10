@@ -5984,6 +5984,22 @@ function frameDialogueActor43(scene) {
     scene.classList.add('bloom-camera-close');
 }
 
+// Uma CG de dupla mistura retratos e sprites de corpo inteiro. Use a mesma
+// proporção para que as duas figuras pareçam estar no mesmo plano.
+function frameMemoryPair43(scene) {
+    const pair = [...scene.querySelectorAll(':scope > :is(.duohero,.duoboy) > svg')];
+    if (pair.length !== 2 || pair.some(actor => !actor.viewBox.baseVal.width || !actor.viewBox.baseVal.height)) return;
+    for (const actor of pair) {
+        const {x, y, width, height} = actor.viewBox.baseVal;
+        const full = actor.classList.contains('bloom-full-body');
+        const portraitHeight = Math.round(height * (full ? .48 : width / height > .9 ? 1 : .90));
+        const portraitWidth = Math.round(portraitHeight * .8);
+        actor.setAttribute('viewBox', [x + (width - portraitWidth) / 2, y, portraitWidth, portraitHeight].join(' '));
+        actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+    }
+    scene.classList.add('bloom-memory-pair');
+}
+
 function renderEntrelinhasIdentity(app) {
     if (!app || !state) return;
     app.classList.add('bloom-shell', 'entrelinhas-edition');
@@ -6024,7 +6040,8 @@ function renderEntrelinhasIdentity(app) {
     app.querySelector(':scope > .layout')?.before(quick);
 
     const endingArt = main.querySelector(':scope > .ending > .scene');
-    if (endingArt) frameDialogueActor43(endingArt);
+    if (endingArt?.classList.contains('duo5')) frameMemoryPair43(endingArt);
+    else if (endingArt) frameDialogueActor43(endingArt);
     const scene = main.querySelector(':scope > .scene');
     const dialog = main.querySelector(':scope > .dialog');
     if (!scene || !dialog) return;
