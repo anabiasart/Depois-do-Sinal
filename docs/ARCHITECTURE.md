@@ -108,3 +108,7 @@ Executar `node --check game.js` quando Node.js estiver disponível. Isso verific
 Manter `main` como versão estável, `develop` como integração e branches curtas para mudanças. Revisar diffs em PRs, atualizar documentação e promover apenas após regressão. GitHub Pages pode servir a raiz de `main`; a configuração precisa ser verificada no repositório.
 
 Esta documentação foi elaborada a partir de `index.html`, `game.js`, `style.css`, `LEIA-ME.txt` e metadados do snapshot v0.14. O arquivo de mídia não foi integralmente inspecionado. Nenhuma alteração de arquitetura executável é feita por esta documentação.
+
+### Composição das cenas
+
+`src/js/visual/08-interface-base.js` emite o cenário, os retratos e as escolhas. O local visual fica em `data-scene-place`, inclusive quando uma fala usa um cenário diferente do local do save. `src/js/visual/44-composicao-de-cena.js` aplica câmera, recorte e luz em um só ponto depois da renderização, sem alterar o estado do jogo. As lembranças em dupla compartilham um plano e mantêm a luz da cena, independentemente do horário em que o jogador as revê. `src/css/25-camera-dos-dialogos.css` concentra a apresentação dessas composições.

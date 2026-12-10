@@ -257,6 +257,9 @@ class Bellmont(unittest.TestCase):
         ending = self.page.locator(".main > .ending")
         expect(ending.get_by_role("heading", name="Uma música para dois")).to_be_visible()
         shot = ending.locator(".bloom-memory-pair")
+        expect(shot).to_have_attribute("data-bloom-light", "warm")
+        expect(ending.locator(".bloom-memory-caption")).to_have_text("Memórias do Coração ♡")
+        expect(shot.locator(".duolabel")).to_have_count(0)
         edge = shot.locator('.duoboy svg[data-character="dante"] > image')
         expect(edge).to_have_attribute("filter", re.compile(r"url\(#dante-edge-\d+\)"))
         expect(shot.locator(".duohero image[filter*='dante-edge']")).to_have_count(0)
@@ -269,7 +272,8 @@ class Bellmont(unittest.TestCase):
             a, b = [pair.nth(i).bounding_box() for i in range(2)]
             self.assertAlmostEqual(a["y"], b["y"], delta=2)
             self.assertAlmostEqual(a["height"], b["height"], delta=2)
-            self.assertGreaterEqual(b["x"], a["x"] + a["width"] - 2)
+            overlap = a["x"] + a["width"] - b["x"]
+            self.assertLessEqual(overlap, shot.bounding_box()["width"] * .15)
             expect(ending.locator('[data-act="startroof7"]')).to_have_css("background-color", "rgb(38, 54, 80)")
             self.assertTrue(self.page.locator(".main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
         self.action("startroof7").click()

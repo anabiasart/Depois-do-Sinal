@@ -122,6 +122,7 @@ function renderBellmontIdentity() {
     app.classList.add('bell-editorial');
     arrangeBellNav43(app);
     renderEntrelinhasIdentity(app);
+    bellmontScene.compose(app, {place: state.loc, phase: world12().phase});
     const heading = app.querySelector('.main > .map h2');
     if (heading?.textContent === 'Onde você vai?') heading.textContent = 'Onde você quer ir?';
 }

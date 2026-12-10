@@ -126,73 +126,13 @@ function showEntrelinhas(sceneId = null) {
     document.querySelector('#modal .panel')?.classList.add('entre-modal');
 }
 
-// Limpa só a franja clara no limite do recorte original do Dante.
-let danteEdgeSerial43 = 0;
-function cleanDanteEdge43(actor) {
-    if (!actor.matches('svg.bloom-full-body[data-character="dante"]')) return;
-    const image = actor.querySelector(':scope > image');
-    if (!image || image.hasAttribute('filter')) return;
-    const id = 'dante-edge-' + (++danteEdgeSerial43);
-    actor.insertAdjacentHTML('afterbegin', `<defs><filter id="${id}" color-interpolation-filters="sRGB">
-        <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="inner"/>
-        <feMorphology in="SourceAlpha" operator="erode" radius="5" result="core"/>
-        <feColorMatrix in="SourceGraphic" type="matrix" result="dark"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 3 -10 0 3.15"/>
-        <feComposite in="inner" in2="dark" operator="in" result="darkEdge"/>
-        <feComposite in="core" in2="darkEdge" operator="over" result="cleanMask"/>
-        <feGaussianBlur in="cleanMask" stdDeviation=".5" result="edge"/>
-        <feComposite in="SourceGraphic" in2="edge" operator="in"/>
-    </filter></defs>`);
-    image.setAttribute('filter', 'url(#' + id + ')');
-}
-
-// Os retratos e as artes de corpo inteiro não têm a mesma distância de câmera.
-function frameDialogueActor43(scene) {
-    const sprites = scene.querySelectorAll(':scope > .sprite');
-    if (sprites.length !== 1) return; // Cenas de grupo mantêm a composição original.
-    const actor = sprites[0].querySelector(':scope > svg.anime-sprite');
-    const view = actor?.viewBox?.baseVal;
-    if (!view || view.width <= 0 || view.height <= 0) return;
-    const {x, y, width, height} = view;
-    const fullBody = actor.classList.contains('bloom-full-body');
-    const ratio = width / height;
-    const fraction = fullBody ? .42 : ratio > .87 ? .94 : ratio < .58 ? .54 : .72;
-    const crop = Math.round(height * fraction);
-    const cropWidth = fullBody ? Math.round(width * .86) : width;
-    actor.setAttribute('viewBox', [x + (width - cropWidth) / 2, y, cropWidth, crop].join(' '));
-    actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-    actor.style.setProperty('--scene-portrait-ratio', String(cropWidth / crop));
-    // Limite discreto em telas grandes: a arte raster original não vira um zoom embaçado.
-    actor.style.setProperty('--scene-portrait-limit', Math.round(cropWidth * 1.14) + 'px');
-    cleanDanteEdge43(actor);
-    scene.classList.add('bloom-camera-close');
-}
-
-// Uma CG de dupla mistura retratos e sprites de corpo inteiro. Use a mesma
-// proporção para que as duas figuras pareçam estar no mesmo plano.
-function frameMemoryPair43(scene) {
-    const pair = [...scene.querySelectorAll(':scope > :is(.duohero,.duoboy) > svg')];
-    if (pair.length !== 2 || pair.some(actor => !actor.viewBox.baseVal.width || !actor.viewBox.baseVal.height)) return;
-    for (const actor of pair) {
-        const {x, y, width, height} = actor.viewBox.baseVal;
-        const full = actor.classList.contains('bloom-full-body');
-        const portraitHeight = Math.round(height * (full ? .48 : width / height > .9 ? 1 : .90));
-        const portraitWidth = Math.round(portraitHeight * .8);
-        actor.setAttribute('viewBox', [x + (width - portraitWidth) / 2, y, portraitWidth, portraitHeight].join(' '));
-        actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-        cleanDanteEdge43(actor);
-    }
-    scene.classList.add('bloom-memory-pair');
-}
-
 function renderEntrelinhasIdentity(app) {
     if (!app || !state) return;
     app.classList.add('bloom-shell', 'entrelinhas-edition');
     app.dataset.entrePhase = world12().phase;
     const rail = app.querySelector('.rail12');
     const nav = rail?.querySelector('.nav');
-    const main = app.querySelector('.main');
-    if (!nav || !main) return;
+    if (!nav) return;
 
     const group = nav.querySelector('.bell-nav-group');
     if (group) group.insertAdjacentHTML('beforeend', '<button data-act="entreArchive"><svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v4H4z M5 10h14v11H5z M9 14h6"/></svg><span>Arquivo</span></button>');
@@ -223,27 +163,6 @@ function renderEntrelinhasIdentity(app) {
         quick.append(shortcut);
     }
     app.querySelector(':scope > .layout')?.before(quick);
-
-    const endingArt = main.querySelector(':scope > .ending > .scene');
-    if (endingArt?.classList.contains('duo5')) frameMemoryPair43(endingArt);
-    else if (endingArt) frameDialogueActor43(endingArt);
-    const scene = main.querySelector(':scope > .scene');
-    const dialog = main.querySelector(':scope > .dialog');
-    if (!scene || !dialog) return;
-    const frame = document.createElement('section');
-    frame.className = 'bloom-stage';
-    scene.before(frame);
-    frame.append(scene, dialog);
-    // Keep background composition independent from the dialogue camera.
-    scene.dataset.bloomLocation = state.loc || '';
-    scene.dataset.bloomLight = world12().phase || 'day';
-    frameDialogueActor43(scene);
-    const controls = document.createElement('div');
-    controls.className = 'bloom-controls';
-    const next = dialog.querySelector('.nextrow');
-    if (next) controls.append(next);
-    controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="history12">Histórico</button>');
-    dialog.append(controls);
 }
 
 document.addEventListener('click', event => {

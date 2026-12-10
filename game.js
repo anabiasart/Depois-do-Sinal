@@ -518,7 +518,36 @@ function toast(message) {
 function avatar(look,mood='neutral'){const outfitClass={uniforme:'',cardigan:' outfit-cardigan',jaqueta:' outfit-jaqueta'}[look.outfit]||'';const hairClass={castanho:'',preto:' hair-preto',rosa:' hair-rosa',loiro:' hair-loiro'}[look.hair]||'';const eyeClass={mel:'',azul:' eyes-azul',verde:' eyes-verde',castanho:' eyes-castanho'}[look.eyes]||'';const skinClass={clara:'',media:' skin-media',escura:' skin-escura'}[look.skin]||'';if(expressionArt.heroine){return sheetSprite(expressionArt.heroine,mood,'Protagonista',`anime-sprite protagonist-sprite${outfitClass}${hairClass}${eyeClass}${skinClass}`);}const [data,w,h]=protagonistArt;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="anime-sprite protagonist-sprite${outfitClass}${hairClass}${eyeClass}${skinClass}" role="img" aria-label="Protagonista"><image href="${mediaURL14(data,'image/webp')}" width="${w}" height="${h}"/></svg>`}
 function side(){return `<aside class="side"><h3>♡ Relacionamentos</h3>${routes.map(id=>`<button class="person" data-act="profile" data-id="${id}"><div class="portrait">${sprite(id)}</div><div class="info"><div class="pname"><span>${chars[id].name}</span><span>${state.aff[id]>0?'+':''}${state.aff[id]}</span></div><div class="bar"><span style="width:${Math.max(0,Math.min(100,50+state.aff[id]*2))}%"></span></div><div class="tiny">Confiança: ${state.trust[id]}</div></div></button>`).join('')}<hr><h3>Objetivo atual</h3><div class="objective">${state.node==='map'?`Conheça os alunos de Bellmont. Encontros: ${state.visited.length}/5. Depois de 3 encontros, você pode encerrar o dia.`:state.node==='ending'?'Episódio concluído.':'Acompanhe a história e escolha como reagir.'}</div><hr><div class="tiny">${storageOK?'● Progresso salvo neste navegador':'⚠ Salvamento indisponível neste navegador'}</div></aside>`}
 function cover(){return `<div class="cover"><div class="covercopy"><div class="tag">Bellmont • Temporada 01</div><h1>Depois do <i>Sinal</i></h1><p>Algumas histórias começam quando a aula termina. Cinco episódios, seis opções de romance e nenhuma garantia de que o seu coração vai se comportar.</p><div class="coverbuttons"><button class="primary" data-act="new">Novo jogo ♡</button><button class="soft" data-act="continue" ${saved?'':'disabled'}>Continuar</button><button class="soft" data-act="cast">Conheça o elenco ♡</button><button class="soft" data-act="about">Sobre o jogo</button></div><p class="tiny">Episódio 01 • A garota nova • Edição 0.7 • Expressões em Cena</p></div><div class="coverart">${['dante','soren','theo','ezra','valentim'].map(x=>`<div class="hero">${sprite(x,({dante:'neutral',soren:'neutral',theo:'smile',ezra:'shy',valentim:'smile'})[x]).replace('<svg ','<svg style="height:100%;width:auto" ')}</div>`).join('')}</div></div>`}
-function dialogue(who,text,choices=null,mood='neutral',loc=state.loc){const c=chars[who],me=who==='me',outdoor=['gate','garden','roof'].includes(loc);return `<div class="scene">${bg(loc)}<span class="loc">✦ ${locs[loc][0]}</span><span class="timechip">${locs[loc][1]}</span>${outdoor?`<div class="petals">${Array.from({length:9},(_,i)=>`<i style="--x:${(i*31+7)%100}%;--t:${7+i%4}s;--d:${-i*1.4}s"></i>`).join('')}</div>`:''}${c||me?`<div class="sprite ${me?'protagonist':''}">${(me?avatar(state.look,mood):sprite(who,mood)).replace('<svg ','<svg style="height:100%;width:auto" ')}</div>`:''}</div><div class="dialog" style="--speaker:${visualProfiles[who]?.color||'#a8416f'}"><span class="speaker">${esc(c?c.name:me?state.name:'Narradora')}</span><p>${esc(text)}</p>${choices?`<div class="choices">${choices.map((v,i)=>`<button class="choice" data-act="choose" data-i="${i}">${esc(Array.isArray(v)?v[0]:v)}</button>`).join('')}</div>`:`<div class="nextrow"><button class="primary" data-act="next">Continuar ›</button></div>`}</div>`}
+function dialogue(who, text, choices = null, mood = 'neutral', place = state.loc) {
+    const loc = Object.hasOwn(locs, place) ? place : 'gate';
+    const [locationName, locationTime] = locs[loc];
+    const player = who === 'me';
+    const character = chars[who];
+    const speaker = character?.name ?? (player ? state.name : 'Narradora');
+    const color = visualProfiles[who]?.color ?? '#a8416f';
+    const art = player ? avatar(state.look, mood) : character ? sprite(who, mood) : '';
+    const outdoor = ['gate', 'garden', 'roof'].includes(loc);
+    const petals = outdoor ? Array.from({length: 9}, (_, i) =>
+        `<i style="--x:${(i * 31 + 7) % 100}%;--t:${7 + i % 4}s;--d:${-i * 1.4}s"></i>`
+    ).join('') : '';
+    const controls = choices
+        ? `<div class="choices">${choices.map((choice, i) =>
+            `<button class="choice" data-act="choose" data-i="${i}">${esc(Array.isArray(choice) ? choice[0] : choice)}</button>`
+        ).join('')}</div>`
+        : '<div class="nextrow"><button class="primary" data-act="next">Continuar ›</button></div>';
+
+    return `<div class="scene" data-scene-place="${esc(loc)}">
+        ${bg(loc)}
+        <span class="loc">✦ ${esc(locationName)}</span>
+        <span class="timechip">${esc(locationTime)}</span>
+        ${petals ? `<div class="petals" aria-hidden="true">${petals}</div>` : ''}
+        ${art ? `<div class="sprite${player ? ' protagonist' : ''}">${art.replace('<svg ', '<svg style="height:100%;width:auto" ')}</div>` : ''}
+    </div><div class="dialog" style="--speaker:${color}">
+        <span class="speaker">${esc(speaker)}</span>
+        <p>${esc(text)}</p>
+        ${controls}
+    </div>`;
+}
 function mapView(){return `<div class="map"><div class="tag">Intervalo • Explore Bellmont</div><h2>Onde você vai?</h2><p class="hint">Os alunos estão espalhados pelo colégio. Cada encontro oferece novas escolhas.</p><div class="places">${Object.entries(encounters).map(([id,e])=>`<button class="place ${state.visited.includes(id)?'done':''}" data-act="visit" data-id="${id}" ${state.visited.includes(id)?'disabled':''}>${bg(id)}<span>${locs[id][0]}<small>${state.visited.includes(id)?'✓ Encontro concluído':chars[e.who].name+' está por aqui'}</small></span></button>`).join('')}<button class="place" data-act="finish" ${state.visited.length<3?'disabled':''}>${bg('cafe')}<span>Último sinal<small>${state.visited.length<3?'Conheça pelo menos 3 alunos':'Encerrar o dia e escolher um encontro'}</small></span></button></div></div>`}
 
 // episodio-01-motor | v0.14
@@ -1580,7 +1609,17 @@ function pick5(id){
 }
 
 const known5=profileKnown;profileKnown=id=>!!state&&(known5(id)||(state.episode===4&&state.e4?.partner===id));
-function scene5(id){return `<div class="scene duo5">${bg(pairs5[id].loc)}<div class="duohero">${avatar(state.e4.memoryLooks[id]||state.look,'smile')}</div><div class="duoboy">${sprite(id,['dante','soren'].includes(id)?'tender':'shy')}</div><span class="duolabel">Memórias do Coração ♡</span></div>`}
+function scene5(id) {
+    const {loc} = pairs5[id];
+    const look = state.e4.memoryLooks[id] || state.look;
+    const mood = ['dante', 'soren'].includes(id) ? 'tender' : 'shy';
+    return `<div class="scene duo5" data-scene-place="${esc(loc)}">
+        ${bg(loc)}
+        <div class="duohero">${avatar(look, 'smile')}</div>
+        <div class="duoboy">${sprite(id, mood)}</div>
+        <span class="duolabel">Memórias do Coração ♡</span>
+    </div>`;
+}
 const curr5=current;current=function(){if(state.episode!==4){let h=curr5();if(state.node==='e3ending')h=h.replace('Próximo episódio: Duplas inconvenientes • Ainda não disponível','Próximo episódio: Duplas inconvenientes').replace('<p><button class="primary" data-act="gallery">','<p><button class="primary" data-act="episode4">Iniciar episódio 04 ♡</button></p><p><button class="primary" data-act="gallery">');return h}let id=state.e4.partner,p=pairs5[id];switch(state.node){case'e4intro':return dialogue('mabel','É hoje! A comissão vai distribuir as duplas do festival. Eu só espero que ninguém jogue uma cadeira em ninguém.');case'e4cecilia':return dialogue('cecilia','As tarefas estão no mural. Escolha a dupla com quem deseja trabalhar. Não é uma competição de popularidade.');case'e4iris':return dialogue('iris','Minha previsão: alguém vai acabar descobrindo que um encontro pode acontecer sem ser planejado. Mas escolha por você, não pelas estrelas.');case'e4pick':return `<div class="map"><div class="tag">Dia 4 • Comissão do festival</div><h2>Duplas inconvenientes</h2><p>Escolha livremente sua dupla. Os convites pessoais são desbloqueados pela confiança; trabalhar com alguém não obriga a iniciar um romance.</p><div class="places">${routes.map(x=>e3tile(pairs5[x].loc,chars[x].name,pairs5[x].task+(state.e4.invites[x]==='accepted'?' • Convite aceito':state.e4.invites[x]==='pending'?' • Convidou você':''),'pick5',x)).join('')}${e3tile('library','Trabalhar com Íris','Meu próprio caminho','pick5','solo')}</div></div>`;case'e4work':return dialogue(id,p.start,p.options);case'e4answer':return dialogue(id,p.options[state.e4.choice][3],null,'smile');case'e4remember':{let log=state.log.filter(x=>x.who===id&&x.choice&&x.choice!==p.options[state.e4.choice][0]).at(-1);return dialogue(id,state.trust[id]>=15?p.quiet+(log?` Eu lembro daquela vez que você disse: “${log.choice}”` :''):'Acho que podemos fazer uma boa equipe. Ainda estou conhecendo você.');}case'e4final':return dialogue(id,p.close,['Aceitar o convite.','Prefiro encerrar por hoje.'],'shy');case'e4finalanswer':return dialogue(id,state.e4.accepted?p.yes:p.no,null,state.e4.accepted?'smile':'neutral');case'e4solo':return dialogue('iris','Trabalhamos juntas na decoração. Você não precisa de romance para ter uma história incrível. Mas eu ainda quero ouvir as fofocas da Mabel.');case'e4ending':return `<div class="ending"><div class="tag">Episódio 04 concluído</div><h2>${state.e4.accepted?p.title:'No meu próprio ritmo'}</h2>${state.e4.accepted?scene5(id):''}<p>Os preparativos para o festival terminaram. O próximo dia promete revelar mais sobre Bellmont.</p><p><button class="primary" data-act="gallery">Memórias do Coração ♡</button> <button class="soft" data-act="home">Menu inicial</button></p><div class="tag">Próximo: O segredo do terraço • Em desenvolvimento</div></div>`;default:return '<p>Estado de episódio desconhecido. Volte ao menu.</p>'}};
 const next5=next;
 next=function(){
@@ -5722,6 +5761,118 @@ showProfile = function (id, mood = 'neutral') {
         ${list.slice(-3).map(e=>'<p><small>Capítulo '+e.chapter+'</small> · '+esc(e.text)+'</p>').join('')}</section>`);
 };
 
+// Direção de cena. Opera somente no DOM; não altera a história nem o progresso.
+const bellmontScene = (() => {
+    const profiles = {
+        dante: { duet: .39, top: .011 },
+        soren: { duet: .45 }
+    };
+    const indoor = new Set(['bedroom', 'hall', 'music', 'library', 'gym', 'cafe']);
+    let filterSerial = 0;
+
+    function lighting(place, phase) {
+        if (['noite', 'night'].includes(String(phase).toLowerCase())) return 'night';
+        if (['music', 'bedroom', 'library', 'cafe'].includes(place)) return 'warm';
+        return indoor.has(place) ? 'neutral' : 'day';
+    }
+
+    function portraitPlan({x, y, width, height}, {duet = false, fullBody = false, character = ''} = {}) {
+        if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return null;
+        const ratio = width / height;
+        const fraction = duet
+            ? fullBody ? profiles[character]?.duet ?? .46 : ratio > .90 ? 1 : .9
+            : fullBody ? .42 : ratio > .87 ? .94 : ratio < .58 ? .54 : .72;
+        const croppedHeight = Math.round(height * fraction);
+        const croppedWidth = duet ? Math.round(croppedHeight * .8) : fullBody ? Math.round(width * .86) : width;
+        const top = duet && fullBody ? Math.round(height * (profiles[character]?.top ?? 0)) : 0;
+        return { x: x + (width - croppedWidth) / 2, y: y + top, width: croppedWidth, height: croppedHeight };
+    }
+
+    function cleanDanteEdge(actor) {
+        if (!actor.matches('svg.bloom-full-body[data-character="dante"]')) return;
+        const image = actor.querySelector(':scope > image');
+        if (!image || image.hasAttribute('filter')) return;
+        const id = 'dante-edge-' + (++filterSerial);
+        actor.insertAdjacentHTML('afterbegin', `<defs><filter id="${id}" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="inner"/>
+            <feMorphology in="SourceAlpha" operator="erode" radius="5" result="core"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" result="dark"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 3 -10 0 3.15"/>
+            <feComposite in="inner" in2="dark" operator="in" result="darkEdge"/>
+            <feComposite in="core" in2="darkEdge" operator="over" result="cleanMask"/>
+            <feGaussianBlur in="cleanMask" stdDeviation=".5" result="edge"/>
+            <feComposite in="SourceGraphic" in2="edge" operator="in"/>
+        </filter></defs>`);
+        image.setAttribute('filter', `url(#${id})`);
+    }
+
+    function framePortrait(actor, plan) {
+        actor.setAttribute('viewBox', [plan.x, plan.y, plan.width, plan.height].join(' '));
+        actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+        cleanDanteEdge(actor);
+    }
+
+    function frame(scene, context) {
+        if (!scene || scene.dataset.sceneComposed) return;
+        const place = scene.dataset.scenePlace || context.place;
+        // Para retratos de memória, a luz da cena não muda com o relógio do jogador.
+        const duet = scene.classList.contains('duo5');
+        scene.dataset.bloomLight = lighting(place, duet ? '' : context.phase);
+        scene.dataset.sceneComposed = 'true';
+        const holders = [...scene.querySelectorAll(duet ? ':scope > :is(.duohero,.duoboy)' : ':scope > .sprite')];
+        if (holders.length !== (duet ? 2 : 1)) return;
+        const portraits = holders.map(holder => holder.querySelector(':scope > svg.anime-sprite'));
+        const plans = portraits.map(actor => {
+            const view = actor?.viewBox?.baseVal;
+            return view && portraitPlan(view, {
+                duet,
+                fullBody: actor.classList.contains('bloom-full-body'),
+                character: actor.dataset.character
+            });
+        });
+        if (plans.some(plan => !plan)) return;
+        portraits.forEach((actor, i) => framePortrait(actor, plans[i]));
+
+        if (duet) {
+            scene.classList.add('bloom-memory-pair');
+            const label = scene.querySelector(':scope > .duolabel');
+            if (label) {
+                label.className = 'bloom-memory-caption';
+                scene.after(label);
+            }
+        } else {
+            const [actor] = portraits, [plan] = plans;
+            actor.style.setProperty('--scene-portrait-ratio', String(plan.width / plan.height));
+            actor.style.setProperty('--scene-portrait-limit', Math.round(plan.width * 1.14) + 'px');
+            scene.classList.add('bloom-camera-close');
+        }
+    }
+
+    function compose(app, context) {
+        const main = app.querySelector('.main');
+        if (!main) return;
+        frame(main.querySelector(':scope > .ending > .scene'), context);
+        const scene = main.querySelector(':scope > .scene');
+        const dialog = main.querySelector(':scope > .dialog');
+        if (!scene || !dialog) return;
+
+        const stage = document.createElement('section');
+        stage.className = 'bloom-stage';
+        scene.before(stage);
+        stage.append(scene, dialog);
+        frame(scene, context);
+
+        const controls = document.createElement('div');
+        controls.className = 'bloom-controls';
+        const next = dialog.querySelector('.nextrow');
+        if (next) controls.append(next);
+        controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="history12">Histórico</button>');
+        dialog.append(controls);
+    }
+
+    return { compose, lighting, portraitPlan };
+})();
+
 // Identidade visual de Bellmont: capa e navegação, sem alterar a história.
 function bellmontCrest43() {
     return '<svg class="bell-crest" viewBox="0 0 70 80" aria-hidden="true"><path d="M35 4 59 13 56 47Q51 62 35 72 19 62 14 47L11 13Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M35 9 54 16 51 45Q47 58 35 66 23 58 19 45L16 16Z" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M8 36Q1 58 22 69M62 36Q69 58 48 69" fill="none" stroke="currentColor"/><text x="35" y="47" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="36">B</text></svg>';
@@ -5846,6 +5997,7 @@ function renderBellmontIdentity() {
     app.classList.add('bell-editorial');
     arrangeBellNav43(app);
     renderEntrelinhasIdentity(app);
+    bellmontScene.compose(app, {place: state.loc, phase: world12().phase});
     const heading = app.querySelector('.main > .map h2');
     if (heading?.textContent === 'Onde você vai?') heading.textContent = 'Onde você quer ir?';
 }
@@ -5978,73 +6130,13 @@ function showEntrelinhas(sceneId = null) {
     document.querySelector('#modal .panel')?.classList.add('entre-modal');
 }
 
-// Limpa só a franja clara no limite do recorte original do Dante.
-let danteEdgeSerial43 = 0;
-function cleanDanteEdge43(actor) {
-    if (!actor.matches('svg.bloom-full-body[data-character="dante"]')) return;
-    const image = actor.querySelector(':scope > image');
-    if (!image || image.hasAttribute('filter')) return;
-    const id = 'dante-edge-' + (++danteEdgeSerial43);
-    actor.insertAdjacentHTML('afterbegin', `<defs><filter id="${id}" color-interpolation-filters="sRGB">
-        <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="inner"/>
-        <feMorphology in="SourceAlpha" operator="erode" radius="5" result="core"/>
-        <feColorMatrix in="SourceGraphic" type="matrix" result="dark"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 3 -10 0 3.15"/>
-        <feComposite in="inner" in2="dark" operator="in" result="darkEdge"/>
-        <feComposite in="core" in2="darkEdge" operator="over" result="cleanMask"/>
-        <feGaussianBlur in="cleanMask" stdDeviation=".5" result="edge"/>
-        <feComposite in="SourceGraphic" in2="edge" operator="in"/>
-    </filter></defs>`);
-    image.setAttribute('filter', 'url(#' + id + ')');
-}
-
-// Os retratos e as artes de corpo inteiro não têm a mesma distância de câmera.
-function frameDialogueActor43(scene) {
-    const sprites = scene.querySelectorAll(':scope > .sprite');
-    if (sprites.length !== 1) return; // Cenas de grupo mantêm a composição original.
-    const actor = sprites[0].querySelector(':scope > svg.anime-sprite');
-    const view = actor?.viewBox?.baseVal;
-    if (!view || view.width <= 0 || view.height <= 0) return;
-    const {x, y, width, height} = view;
-    const fullBody = actor.classList.contains('bloom-full-body');
-    const ratio = width / height;
-    const fraction = fullBody ? .42 : ratio > .87 ? .94 : ratio < .58 ? .54 : .72;
-    const crop = Math.round(height * fraction);
-    const cropWidth = fullBody ? Math.round(width * .86) : width;
-    actor.setAttribute('viewBox', [x + (width - cropWidth) / 2, y, cropWidth, crop].join(' '));
-    actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-    actor.style.setProperty('--scene-portrait-ratio', String(cropWidth / crop));
-    // Limite discreto em telas grandes: a arte raster original não vira um zoom embaçado.
-    actor.style.setProperty('--scene-portrait-limit', Math.round(cropWidth * 1.14) + 'px');
-    cleanDanteEdge43(actor);
-    scene.classList.add('bloom-camera-close');
-}
-
-// Uma CG de dupla mistura retratos e sprites de corpo inteiro. Use a mesma
-// proporção para que as duas figuras pareçam estar no mesmo plano.
-function frameMemoryPair43(scene) {
-    const pair = [...scene.querySelectorAll(':scope > :is(.duohero,.duoboy) > svg')];
-    if (pair.length !== 2 || pair.some(actor => !actor.viewBox.baseVal.width || !actor.viewBox.baseVal.height)) return;
-    for (const actor of pair) {
-        const {x, y, width, height} = actor.viewBox.baseVal;
-        const full = actor.classList.contains('bloom-full-body');
-        const portraitHeight = Math.round(height * (full ? .48 : width / height > .9 ? 1 : .90));
-        const portraitWidth = Math.round(portraitHeight * .8);
-        actor.setAttribute('viewBox', [x + (width - portraitWidth) / 2, y, portraitWidth, portraitHeight].join(' '));
-        actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-        cleanDanteEdge43(actor);
-    }
-    scene.classList.add('bloom-memory-pair');
-}
-
 function renderEntrelinhasIdentity(app) {
     if (!app || !state) return;
     app.classList.add('bloom-shell', 'entrelinhas-edition');
     app.dataset.entrePhase = world12().phase;
     const rail = app.querySelector('.rail12');
     const nav = rail?.querySelector('.nav');
-    const main = app.querySelector('.main');
-    if (!nav || !main) return;
+    if (!nav) return;
 
     const group = nav.querySelector('.bell-nav-group');
     if (group) group.insertAdjacentHTML('beforeend', '<button data-act="entreArchive"><svg class="bell-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v4H4z M5 10h14v11H5z M9 14h6"/></svg><span>Arquivo</span></button>');
@@ -6075,27 +6167,6 @@ function renderEntrelinhasIdentity(app) {
         quick.append(shortcut);
     }
     app.querySelector(':scope > .layout')?.before(quick);
-
-    const endingArt = main.querySelector(':scope > .ending > .scene');
-    if (endingArt?.classList.contains('duo5')) frameMemoryPair43(endingArt);
-    else if (endingArt) frameDialogueActor43(endingArt);
-    const scene = main.querySelector(':scope > .scene');
-    const dialog = main.querySelector(':scope > .dialog');
-    if (!scene || !dialog) return;
-    const frame = document.createElement('section');
-    frame.className = 'bloom-stage';
-    scene.before(frame);
-    frame.append(scene, dialog);
-    // Keep background composition independent from the dialogue camera.
-    scene.dataset.bloomLocation = state.loc || '';
-    scene.dataset.bloomLight = world12().phase || 'day';
-    frameDialogueActor43(scene);
-    const controls = document.createElement('div');
-    controls.className = 'bloom-controls';
-    const next = dialog.querySelector('.nextrow');
-    if (next) controls.append(next);
-    controls.insertAdjacentHTML('beforeend', '<button class="soft" data-act="history12">Histórico</button>');
-    dialog.append(controls);
 }
 
 document.addEventListener('click', event => {

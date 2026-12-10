@@ -5678,6 +5678,69 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
 }
 .bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close .petals { z-index: 1; }
 
+/* A lembrança da dupla usa a mesma câmera do diálogo, mas com um plano compartilhado. */
+.bloom-shell .ending > .bloom-memory-pair {
+    height: auto !important;
+    aspect-ratio: 1.92;
+    overflow: hidden;
+    border-radius: 9px 9px 0 0;
+    margin-block: 18px 0;
+}
+.bloom-shell .bloom-memory-pair > .bg { filter: brightness(.9) saturate(.84); }
+.bloom-shell .bloom-memory-pair::before { background: none; }
+.bloom-shell .bloom-memory-pair::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(0deg,#171f3454,transparent 36%);
+}
+.bloom-shell .bloom-memory-pair[data-bloom-light="warm"]::after {
+    background: linear-gradient(0deg,#25203455,transparent 34%), linear-gradient(115deg,#e1a36326,transparent 58%);
+}
+.bloom-shell .ending .bloom-memory-pair :is(.duohero,.duoboy) {
+    display: grid;
+    align-items: end;
+    top: 6%;
+    bottom: 0;
+    width: 44%;
+    height: auto;
+    z-index: 2;
+}
+.bloom-shell .bloom-memory-pair .duohero { left: 13%; }
+.bloom-shell .bloom-memory-pair .duoboy { right: 13%; }
+.bloom-shell .ending .bloom-memory-pair :is(.duohero,.duoboy) > svg {
+    width: 100%;
+    height: 100%;
+    filter: none;
+    overflow: hidden;
+}
+.bloom-shell .bloom-memory-pair[data-bloom-light="warm"] .duoboy > svg {
+    filter: sepia(.13) saturate(1.16) brightness(1.034);
+}
+.bloom-shell .bloom-memory-caption {
+    display: block;
+    max-width: 620px;
+    box-sizing: border-box;
+    margin: 0 auto 12px;
+    padding: 7px 12px;
+    border: 1px solid var(--bloom-line);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    background: var(--bloom-soft);
+    color: var(--bloom-muted);
+    font: 600 10px/1.4 var(--edition-mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.bloom-shell .bloom-memory-pair .weather12 { display: none; }
+@media (max-width: 550px) {
+    .bloom-shell .ending > .bloom-memory-pair { aspect-ratio: 1.66; }
+    .bloom-shell .bloom-memory-pair .duohero { left: 8%; }
+    .bloom-shell .bloom-memory-pair .duoboy { right: 8%; }
+}
+
 /* O fim do episódio e os convites usam tinta escura sobre papel, como os diálogos. */
 .bloom-shell .main > :is(.ending,.raven-invite93) {
     flex: 0 0 auto;
@@ -5747,38 +5810,3 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     border: 1px solid var(--bloom-line);
 }
 .bloom-shell .main :is(.ending,.raven-invite93) button:hover { filter: brightness(.93); }
-
-/* A foto final da dupla tem enquadramento próprio, sem alterar a galeria. */
-.bloom-shell .ending > .bloom-memory-pair {
-    height: auto !important;
-    aspect-ratio: 2.07;
-    overflow: hidden;
-}
-.bloom-shell .ending .bloom-memory-pair :is(.duohero,.duoboy) {
-    top: 5%;
-    bottom: 0;
-    height: auto;
-    width: 42%;
-    z-index: 2;
-}
-.bloom-shell .ending .bloom-memory-pair .duohero { left: 8%; }
-.bloom-shell .ending .bloom-memory-pair .duoboy { right: 8%; }
-.bloom-shell .ending .bloom-memory-pair :is(.duohero,.duoboy) > svg {
-    width: 100%;
-    height: 100%;
-    filter: none;
-    overflow: hidden;
-}
-.bloom-shell .ending .bloom-memory-pair .duolabel {
-    max-width: calc(100% - 16px);
-    color: #fff8e8;
-    background: #263650ef;
-    border: 1px solid #fff8e869;
-    border-radius: 5px;
-    font: 500 12px/1.4 Georgia,serif;
-}
-@media (max-width: 550px) {
-    .bloom-shell .ending > .bloom-memory-pair { aspect-ratio: 1.8; }
-    .bloom-shell .ending .bloom-memory-pair .duohero { left: 6%; }
-    .bloom-shell .ending .bloom-memory-pair .duoboy { right: 6%; }
-}
