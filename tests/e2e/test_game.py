@@ -49,7 +49,12 @@ class Bellmont(unittest.TestCase):
         visible = self.page.locator(selector).filter(visible=True)
         menu = self.page.locator('[data-act="bloomMenu"]')
         if not visible.count() and menu.is_visible():
-            menu.click()
+            if menu.get_attribute("aria-expanded") != "true":
+                menu.click()
+        more = self.page.locator(".bell-nav-more")
+        if not visible.count() and more.locator(selector).count() and more.is_visible():
+            if more.get_attribute("open") is None:
+                more.locator("summary").click()
         return self.page.locator(selector).filter(visible=True).first
 
     def new_game(self):
@@ -170,7 +175,8 @@ class Bellmont(unittest.TestCase):
                 expect(self.page.locator(".bloom-mobile-nav")).to_be_hidden()
             self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width + 1)
             dialog = frame.locator(".dialog")
-            self.assertEqual(dialog.evaluate("(el) => getComputedStyle(el).overflowY"), "visible")
+            self.assertGreater(frame.locator(".scene").bounding_box()["height"], 0)
+            self.assertTrue(dialog.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
             self.action("next").scroll_into_view_if_needed()
             expect(self.action("next")).to_be_in_viewport()
 
@@ -421,6 +427,126 @@ class Bellmont(unittest.TestCase):
         expect(self.action("next")).to_be_in_viewport()
         self.action("next").click()
         self.assertEqual(self.save()["name"], "Teste Bellmont")
+
+    def test_failed_boot_shows_recovery_message(self):
+        blocked = self.context.new_page()
+        blocked.route("**/assets.js", lambda route: route.abort())
+        blocked.goto(self.page.url)
+        expect(blocked.get_by_role("status")).to_contain_text("Não foi possível abrir o jogo")
+        blocked.close()
+
+    def test_slot_restore_resets_transient_state_and_restores_saved_scene(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        self.action("settings12").click()
+        save_slot = self.page.locator('[data-act="slotSave12"][data-i="1"]')
+        save_slot.click()
+        expect(save_slot).to_be_focused()
+        self.page.locator("#modal .close").click()
+        self.assertEqual(self.page.evaluate("document.activeElement.dataset.act"), "settings12")
+        self.action("next").click()
+        changed = self.save()["story42"]["scenes"]["1:intro0:common"]["index"]
+        self.assertEqual(changed, 1)
+        self.page.evaluate("typingMap95.set('dante', {owner: state, i: 0})")
+        self.action("settings12").click()
+        self.page.locator('[data-act="slotLoad12"][data-i="1"]').click()
+        expect(self.page.locator("#modal .panel")).to_have_count(0)
+        self.assertEqual(self.page.evaluate("typingMap95.size"), 0)
+        expect(self.page.locator(".main .dialog")).to_contain_text("Deixei o uniforme")
+
+    def test_bellfeed_photo_keyboard_stays_in_viewer(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        self.action("phone").click()
+        self.action("bp90app", "feed").click()
+        self.action("bp90publish").click()
+        button = self.page.get_by_role("button", name="Ampliar foto do visual").first
+        button.focus()
+        self.page.keyboard.press("Enter")
+        viewer = self.page.locator("#feedviewer13")
+        expect(viewer).to_be_visible()
+        self.page.keyboard.press("Tab")
+        self.page.keyboard.press("Shift+Tab")
+        self.assertTrue(viewer.evaluate("(el) => el.contains(document.activeElement) || document.activeElement === document.body"))
+        self.page.keyboard.press("Escape")
+        expect(viewer).to_be_hidden()
+        expect(button).to_be_focused()
+        expect(self.page.locator(".feed13")).to_be_visible()
+        self.page.keyboard.press("Escape")
+        expect(self.page.locator("#modal .panel")).to_have_count(0)
+
+    def test_campaign_from_new_game_to_episode_five(self):
+        self.play_campaign()
+
+    def test_campaign_solo_on_mobile(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.play_campaign(solo=True)
+
+    def play_campaign(self, solo=False):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        visits = {"map": ("visit",  "visited", "finish", None),
+                  "e2map": ("visit2", "visited2", "route2", "finish"),
+                  "e3map": ("visit3", "visited3", "deduce3", "solve")}
+        routes = {"select": "route", "e2select": "route2", "e3select": "route3"}
+        transitions = {"ending": "episode2", "e2ending": "episode3",
+                       "e3ending": "episode4", "e4ending": "startroof7"}
+        finished = []
+        for _ in range(180):
+            data = self.save()
+            node = data["node"]
+            main = self.page.locator(".main")
+            choices = main.locator('.choice[data-act="choose"]:visible')
+            advance = main.locator('[data-act="next"]:visible')
+            if node == "e5ending" and main.locator(".ending").count():
+                finished.append(5)
+                expect(main.locator(".ending")).to_contain_text("Episódio 05 concluído")
+                break
+            if choices.count():
+                choices.first.click()
+            elif advance.count():
+                advance.first.click()
+            elif node in visits:
+                visit, visited, finish, target = visits[node]
+                if len(data[visited]) < 3:
+                    main.locator(f'[data-act="{visit}"]:not(:disabled)').first.click()
+                else:
+                    self.action(finish, target).click()
+            elif node in routes:
+                if solo:
+                    self.action(routes[node], "solo").click()
+                else:
+                    main.locator(f'[data-act="{routes[node]}"]:not([data-id="solo"])').first.click()
+            elif node in transitions:
+                finished.append(data["episode"])
+                self.action(transitions[node]).click()
+            elif node in ("e4pick", "e5map"):
+                self.action("pick5" if node == "e4pick" else "roofpick7", "solo" if solo else "dante").click()
+            else:
+                self.fail(f"Sem ação disponível no episódio {data['episode']}: {node}")
+        self.assertEqual(finished, [1, 2, 3, 4, 5])
+        self.page.reload()
+        self.action("continue").click()
+        expect(self.page.locator(".ending")).to_contain_text("Episódio 05 concluído")
+        self.assertEqual(self.save()["node"], "e5ending")
+        self.assertEqual(self.save()["e5"]["partner"], "solo" if solo else "dante")
+
+    def test_primary_systems_open_and_return_on_mobile(self):
+        self.new_game()
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        for act in ("calendar12", "journal", "city10", "wardrobe", "entreArchive",
+                    "gallery", "cast", "stats", "settings12", "room11",
+                    "memory12", "gifts5", "saves", "phone"):
+            with self.subTest(act=act):
+                before = self.save()["node"]
+                self.action(act).click()
+                panel = self.page.locator("#modal .panel")
+                expect(panel).to_be_visible()
+                self.assertTrue(panel.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), act)
+                panel.locator(".panelhead .close").click()
+                expect(panel).to_have_count(0)
+                expect(self.page.locator(".bloom-stage")).to_be_visible()
+                self.assertEqual(self.save()["node"], before)
 
     def test_top_menu_and_phone_text(self):
         self.new_game()

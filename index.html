@@ -4,13 +4,26 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Depois do Sinal | Bloom</title>
-        <link rel="stylesheet" href="style.css?v=bloom22-memorias-dupla" />
+        <link rel="stylesheet" href="style.css?v=bloom22-revisao-geral" />
     </head>
     <body>
-        <div id="root"></div>
+        <div id="root">
+            <main class="bell-startup" aria-labelledby="bell-startup-title">
+                <h1 id="bell-startup-title">Depois do Sinal</h1>
+                <p id="bell-startup-status" role="status">Carregando Bellmont…</p>
+                <noscript><p>Ative o JavaScript no navegador para jogar.</p></noscript>
+            </main>
+        </div>
         <div id="modal"></div>
-        <script src="assets.js"></script>
-        <script src="bloom-sprites.js?v=3"></script>
-        <script src="game.js?v=bloom22-memorias-dupla"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const status = document.getElementById('bell-startup-status');
+                if (!status) return;
+                status.textContent = 'Não foi possível abrir o jogo. Recarregue a página ou confira se os arquivos estão juntos.';
+            }, { once: true });
+        </script>
+        <script defer src="assets.js"></script>
+        <script defer src="bloom-sprites.js?v=3"></script>
+        <script defer src="game.js?v=bloom22-revisao-geral"></script>
     </body>
 </html>

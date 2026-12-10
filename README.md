@@ -12,7 +12,7 @@
 
 > A publicação via GitHub Pages depende da configuração de hospedagem do repositório. A execução local não depende dela.
 
-## O que já existe na v0.14
+## O que já existe
 
 - Cinco episódios narrativos, com escolhas, afinidade e confiança.
 - Seis interesses românticos, incluindo Raven em uma história paralela.
@@ -39,7 +39,7 @@ A história principal tem cinco episódios: *A garota nova*, *Péssimas primeira
 
 ## Executar localmente
 
-Requisitos: navegador moderno e os arquivos do projeto na mesma pasta. A distribuição versionada abre diretamente, sem dependências. Para editar os fontes, use Node.js 18+ e execute o build.
+Requisitos: navegador moderno e os arquivos do projeto na mesma pasta. A distribuição versionada abre diretamente, sem dependências. Para editar os fontes, use Node.js 18+ e execute o build. Para testar pelo Vite, instale as dependências com `npm ci` e rode `npm run dev`.
 
 ```bash
 git clone https://github.com/anabiasart/Depois-do-Sinal.git
@@ -57,6 +57,8 @@ Acesse http://localhost:8000. O jogo roda no cliente, sem servidor de aplicaçã
 ### Salvamentos
 
 O progresso fica no armazenamento local do navegador. Antes de atualizar, trocar de navegador, domínio ou abrir o jogo por outra URL, exporte um JSON pelo menu de salvamentos. Importe-o na nova instalação. Não envie seus saves pessoais ao GitHub.
+
+Para abrir **Progresso** no computador, use **Mais opções → Progresso**. No celular, use **Menu → Mais opções → Progresso**. Os três slots estão em **Configurações → Salvamentos independentes**.
 
 ## Estrutura
 

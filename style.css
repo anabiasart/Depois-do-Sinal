@@ -5230,6 +5230,20 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     outline: 2px solid #ddb06e; outline-offset: 2px;
 }
 
+/* Mensagem inicial enquanto os arquivos do jogo carregam. */
+.bell-startup {
+    display: grid;
+    min-height: 100dvh;
+    place-content: center;
+    gap: 12px;
+    padding: 20px;
+    background: #151e30;
+    color: #fff6df;
+    text-align: center;
+}
+.bell-startup h1 { margin: 0; font: 400 clamp(32px,6vw,60px)/1.05 Georgia,serif; }
+.bell-startup p { margin: 0; font: 15px/1.45 system-ui,sans-serif; }
+
 /* Após a Aula: azul de caderno, papel quente e amarelo de marca-texto.
    O BellPhone conserva a paleta do aparelho, independente da interface do jogo. */
 .bloom-cover.bell-cover,

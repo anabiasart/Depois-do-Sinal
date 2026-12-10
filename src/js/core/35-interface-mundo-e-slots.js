@@ -497,14 +497,11 @@ document.addEventListener('click', e => {
                     'Carregar este slot e substituir a sessão atual?'
                 )
             ) return;
-            state = normalize(s);
-            scene10 = null;
-            activeRoutine12 = null;
-            modalType = null;
-            document.getElementById('modal')
-                .innerHTML = '';
-            persist();
-            render();
+            try {
+                commitSave14(s);
+            } catch {
+                toast('Não foi possível carregar este slot.');
+            }
             break;
         }
         // Histórico de escolhas

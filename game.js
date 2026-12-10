@@ -795,6 +795,18 @@ function stage(id){
 // Controle central de janelas. O conteúdo continua compatível com os sistemas antigos.
 let modalOpener = null;
 
+function samePanelControl40(root, previous) {
+    if (!root || !previous) return null;
+    if (previous.id) {
+        const replacement = document.getElementById(previous.id);
+        if (root.contains(replacement) && !replacement.disabled && replacement.getClientRects().length) return replacement;
+    }
+    if (!previous.dataset?.act) return null;
+    return [...root.querySelectorAll('[data-act]')].find(el =>
+        !el.disabled && el.getClientRects().length &&
+        ['act','id','i','j','key'].every(key => el.dataset[key] === previous.dataset[key])) || null;
+}
+
 function showPanel(title, content) {
     const root = document.getElementById('modal');
     const previous = root.querySelector('.panel');
@@ -803,6 +815,7 @@ function showPanel(title, content) {
     const raisePhone = isPhone && previous?.dataset.kind !== 'phone';
     const page = [modalType, title, modalType === 'phone' ? app90 + ':' + chat90 : ''].join('|');
     const same = previous?.dataset.page === page;
+    const active = previous?.contains(document.activeElement) ? document.activeElement : null;
     const scroll = same ? previous.scrollTop : 0;
     const contentScroll = same ? previous.querySelector('.bpcontent')?.scrollTop || 0 : 0;
     const oldNav = modalType === 'phone' ? previous?.querySelector('.bpnav') : null;
@@ -829,7 +842,7 @@ function showPanel(title, content) {
             if (e.target === panel && e.animationName === 'bellphone-raise40') panel.classList.remove('phone-raising40');
         });
     }
-    if (!same) panel.focus({preventScroll: true});
+    (same && samePanelControl40(panel, active) || panel).focus({preventScroll: true});
     if (same || oldNav) requestAnimationFrame(() => {
         if (!panel.isConnected) return;
         if (same) {
@@ -861,9 +874,9 @@ function lowerPhone40(panel = document.querySelector('#modal [data-kind="phone"]
 }
 
 document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || modalType !== 'phone') return;
+    if (e.key !== 'Escape' || modalType !== 'phone' ||
+        document.querySelector('#modal dialog[open]')) return;
     e.stopImmediatePropagation();
-    if (document.querySelector('#modal dialog[open]')) return;
     e.preventDefault();
     lowerPhone40();
 }, true);
@@ -900,7 +913,8 @@ function backModal(title) {
 // Foco de teclado: impede que Tab navegue para trás da janela.
 document.addEventListener('keydown', e => {
     const panel = document.querySelector('#modal .panel');
-    if (!panel || e.key !== 'Tab') return;
+    // O dialog nativo da fotografia já controla Tab e devolve o foco ao fechar.
+    if (!panel || e.key !== 'Tab' || panel.querySelector('dialog[open]')) return;
     const items = [...panel.querySelectorAll('button:not([disabled]), input:not([disabled]), select, textarea, a[href], summary, [tabindex="0"]')]
         .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
     if (!items.length) { e.preventDefault(); panel.focus(); return; }
@@ -2096,7 +2110,7 @@ function startRoof7(){
   update()
 }
 
-const current7=current;current=function(){if(state.episode!==5){let h=current7();if(state.node==='e4ending')h=h.replace('O segredo do terraço • Em desenvolvimento','O segredo do terraço').replace('<p><button class="primary" data-act="gallery">','<p><button class="primary" data-act="startroof7">Iniciar episódio 05 ♡</button></p><p><button class="primary" data-act="gallery">');return h}let id=state.e5.partner;switch(state.node){case'e5intro':return dialogue('iris','A caixa no terraço tem o brasão antigo do colégio. Alguém deixou uma pista de propósito. Vamos descobrir o que aconteceu?');case'e5map':return `<div class="map"><div class="tag">Dia 5 • Depois do sinal</div><h2>O segredo do terraço</h2><p>Escolha alguém para investigar a caixa ou siga por conta própria.</p><div class="places">${routes.map(x=>e3tile(pairs5[x].loc,chars[x].name,'Investigar juntos','roofpick7',x)).join('')}${e3tile('roof','Investigar sozinha','Seguir minhas próprias pistas','roofpick7','solo')}</div></div>`;case'e5clue':return dialogue(id==='solo'?'me':id,id==='solo'?'Encontrei uma fotografia antiga e uma carta dentro da caixa.':roof7[id][0],null,'surprise');case'e5choice':return dialogue(id==='solo'?'me':id,id==='solo'?'A carta fala de uma apresentação cancelada. O que faço agora?':roof7[id][1],['Ler a carta com cuidado antes de falar com alguém.','Levar as pistas à comissão do festival.','Guardar a lembrança e respeitar a privacidade dos envolvidos.'],'neutral');case'e5reveal':return dialogue('cecilia','Descobrimos a verdade. A antiga comissão cancelou uma apresentação por engano. Os ex-alunos esconderam a carta para que o festival deste ano não repetisse a história. Podemos corrigir isso sem expor ninguém.',null,'smile');case'e5moment':return dialogue(id,id==='solo'?'':roof7[id][2],['Quero ficar mais um pouco com você.','Vamos voltar juntos para a comissão.'],'shy');case'e5answer':return dialogue(id==='solo'?'me':id,state.e5.romance?'Então vamos guardar este momento para nós.':'Combinado. O festival ainda precisa da gente.',null,state.e5.romance?'smile':'neutral');case'e5ending':return `<div class="ending"><div class="tag">Episódio 05 concluído</div><h2>${state.e5.romance?'Depois do último raio de sol':'Uma verdade revelada'}</h2><p>A história do terraço será lembrada no festival. Você escolheu como lidar com a verdade e com seus próprios sentimentos.</p><button class="primary" data-act="journal">Registrar no diário</button> <button class="soft" data-act="gallery">Galeria ♡</button> <button class="soft" data-act="home">Menu</button><p class="hint">Fim da versão 0.8.1 • Episódio 06 em desenvolvimento.</p></div>`;default:return '<p>Volte ao menu para continuar.</p>'}};
+const current7=current;current=function(){if(state.episode!==5){let h=current7();if(state.node==='e4ending')h=h.replace('O segredo do terraço • Em desenvolvimento','O segredo do terraço').replace('<p><button class="primary" data-act="gallery">','<p><button class="primary" data-act="startroof7">Iniciar episódio 05 ♡</button></p><p><button class="primary" data-act="gallery">');return h}let id=state.e5.partner;switch(state.node){case'e5intro':return dialogue('iris','A caixa no terraço tem o brasão antigo do colégio. Alguém deixou uma pista de propósito. Vamos descobrir o que aconteceu?');case'e5map':return `<div class="map"><div class="tag">Dia 5 • Depois do sinal</div><h2>O segredo do terraço</h2><p>Escolha alguém para investigar a caixa ou siga por conta própria.</p><div class="places">${routes.map(x=>e3tile(pairs5[x].loc,chars[x].name,'Investigar juntos','roofpick7',x)).join('')}${e3tile('roof','Investigar sozinha','Seguir minhas próprias pistas','roofpick7','solo')}</div></div>`;case'e5clue':return dialogue(id==='solo'?'me':id,id==='solo'?'Encontrei uma fotografia antiga e uma carta dentro da caixa.':roof7[id][0],null,'surprise');case'e5choice':return dialogue(id==='solo'?'me':id,id==='solo'?'A carta fala de uma apresentação cancelada. O que faço agora?':roof7[id][1],['Ler a carta com cuidado antes de falar com alguém.','Levar as pistas à comissão do festival.','Guardar a lembrança e respeitar a privacidade dos envolvidos.'],'neutral');case'e5reveal':return dialogue('cecilia','Descobrimos a verdade. A antiga comissão cancelou uma apresentação por engano. Os ex-alunos esconderam a carta para que o festival deste ano não repetisse a história. Podemos corrigir isso sem expor ninguém.',null,'smile');case'e5moment':return dialogue(id,id==='solo'?'':roof7[id][2],['Quero ficar mais um pouco com você.','Vamos voltar juntos para a comissão.'],'shy');case'e5answer':return dialogue(id==='solo'?'me':id,state.e5.romance?'Então vamos guardar este momento para nós.':'Combinado. O festival ainda precisa da gente.',null,state.e5.romance?'smile':'neutral');case'e5ending':return `<div class="ending"><div class="tag">Episódio 05 concluído</div><h2>${state.e5.romance?'Depois do último raio de sol':'Uma verdade revelada'}</h2><p>A história do terraço será lembrada no festival. Você escolheu como lidar com a verdade e com seus próprios sentimentos.</p><button class="primary" data-act="journal">Registrar no diário</button> <button class="soft" data-act="gallery">Galeria ♡</button> <button class="soft" data-act="home">Menu</button><p class="hint">Fim dos episódios disponíveis nesta versão.</p></div>`;default:return '<p>Volte ao menu para continuar.</p>'}};
 const next7=next;
 next=function(){
   if(state.episode!==5)return next7();
@@ -4624,14 +4638,11 @@ document.addEventListener('click', e => {
                     'Carregar este slot e substituir a sessão atual?'
                 )
             ) return;
-            state = normalize(s);
-            scene10 = null;
-            activeRoutine12 = null;
-            modalType = null;
-            document.getElementById('modal')
-                .innerHTML = '';
-            persist();
-            render();
+            try {
+                commitSave14(s);
+            } catch {
+                toast('Não foi possível carregar este slot.');
+            }
             break;
         }
         // Histórico de escolhas
@@ -5085,7 +5096,11 @@ close = function () {
     const opener = modalOpener;
     modalOpener = null;
     closeBeforeExperience();
-    if (opener?.isConnected) opener.focus({preventScroll: true});
+    if (!opener) return;
+    const target = opener.isConnected && opener.getClientRects().length ? opener :
+        samePanelControl40(document.querySelector('#root'), opener) ||
+        document.querySelector('.bloom-mobile-nav [data-act="bloomMenu"]');
+    if (target?.getClientRects().length) target.focus({preventScroll: true});
 };
 
 document.addEventListener('keydown', e => {

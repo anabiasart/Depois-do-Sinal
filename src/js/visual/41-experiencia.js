@@ -141,7 +141,11 @@ close = function () {
     const opener = modalOpener;
     modalOpener = null;
     closeBeforeExperience();
-    if (opener?.isConnected) opener.focus({preventScroll: true});
+    if (!opener) return;
+    const target = opener.isConnected && opener.getClientRects().length ? opener :
+        samePanelControl40(document.querySelector('#root'), opener) ||
+        document.querySelector('.bloom-mobile-nav [data-act="bloomMenu"]');
+    if (target?.getClientRects().length) target.focus({preventScroll: true});
 };
 
 document.addEventListener('keydown', e => {

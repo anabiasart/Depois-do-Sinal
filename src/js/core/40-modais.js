@@ -1,6 +1,18 @@
 // Controle central de janelas. O conteúdo continua compatível com os sistemas antigos.
 let modalOpener = null;
 
+function samePanelControl40(root, previous) {
+    if (!root || !previous) return null;
+    if (previous.id) {
+        const replacement = document.getElementById(previous.id);
+        if (root.contains(replacement) && !replacement.disabled && replacement.getClientRects().length) return replacement;
+    }
+    if (!previous.dataset?.act) return null;
+    return [...root.querySelectorAll('[data-act]')].find(el =>
+        !el.disabled && el.getClientRects().length &&
+        ['act','id','i','j','key'].every(key => el.dataset[key] === previous.dataset[key])) || null;
+}
+
 function showPanel(title, content) {
     const root = document.getElementById('modal');
     const previous = root.querySelector('.panel');
@@ -9,6 +21,7 @@ function showPanel(title, content) {
     const raisePhone = isPhone && previous?.dataset.kind !== 'phone';
     const page = [modalType, title, modalType === 'phone' ? app90 + ':' + chat90 : ''].join('|');
     const same = previous?.dataset.page === page;
+    const active = previous?.contains(document.activeElement) ? document.activeElement : null;
     const scroll = same ? previous.scrollTop : 0;
     const contentScroll = same ? previous.querySelector('.bpcontent')?.scrollTop || 0 : 0;
     const oldNav = modalType === 'phone' ? previous?.querySelector('.bpnav') : null;
@@ -35,7 +48,7 @@ function showPanel(title, content) {
             if (e.target === panel && e.animationName === 'bellphone-raise40') panel.classList.remove('phone-raising40');
         });
     }
-    if (!same) panel.focus({preventScroll: true});
+    (same && samePanelControl40(panel, active) || panel).focus({preventScroll: true});
     if (same || oldNav) requestAnimationFrame(() => {
         if (!panel.isConnected) return;
         if (same) {
@@ -67,9 +80,9 @@ function lowerPhone40(panel = document.querySelector('#modal [data-kind="phone"]
 }
 
 document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || modalType !== 'phone') return;
+    if (e.key !== 'Escape' || modalType !== 'phone' ||
+        document.querySelector('#modal dialog[open]')) return;
     e.stopImmediatePropagation();
-    if (document.querySelector('#modal dialog[open]')) return;
     e.preventDefault();
     lowerPhone40();
 }, true);
@@ -106,7 +119,8 @@ function backModal(title) {
 // Foco de teclado: impede que Tab navegue para trás da janela.
 document.addEventListener('keydown', e => {
     const panel = document.querySelector('#modal .panel');
-    if (!panel || e.key !== 'Tab') return;
+    // O dialog nativo da fotografia já controla Tab e devolve o foco ao fechar.
+    if (!panel || e.key !== 'Tab' || panel.querySelector('dialog[open]')) return;
     const items = [...panel.querySelectorAll('button:not([disabled]), input:not([disabled]), select, textarea, a[href], summary, [tabindex="0"]')]
         .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
     if (!items.length) { e.preventDefault(); panel.focus(); return; }
