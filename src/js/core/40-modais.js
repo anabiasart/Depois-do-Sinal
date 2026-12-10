@@ -92,7 +92,7 @@ function backModal(title) {
             return phone7();
         }
         if (app90 !== 'messages') {
-            app90 = ['contacts','invites','photos','agenda','settings'].includes(app90) ? 'home' : 'messages';
+            app90 = ['contacts','invites','photos','agenda','settings','case'].includes(app90) ? 'home' : 'messages';
             return phone7();
         }
         return lowerPhone40();

@@ -47,6 +47,7 @@
     "src/js/historia/42-continuidade-narrativa.js",
     "src/js/visual/43-identidade-bellmont.js",
     "src/js/historia/entrelinhas.js",
+    "src/js/celular/45-depois-das-cinco.js",
     "src/js/core/39-executar.js"
   ],
   "css": [
@@ -70,6 +71,7 @@
     "src/css/18-identidade-bellmont.css",
     "src/css/19-entrelinhas.css",
     "src/css/20-cinema.css",
-    "src/css/21-bloom-visual-system.css"
+    "src/css/21-bloom-visual-system.css",
+    "src/css/22-depois-das-cinco.css"
   ]
 }

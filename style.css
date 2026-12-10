@@ -5204,3 +5204,52 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     #modal .phone-overlay40 > .panel[data-kind="phone"] { border-width: 5px; }
     #modal .phone-overlay40 > .bppanel > .panelhead { padding-inline: 8px; }
 }
+
+/* Cartão e foto interativa do caso opcional do BellPhone. */
+.after-five-card, .after-five-title {
+    display: grid; gap: 6px; text-align: left; padding: 15px;
+    background: linear-gradient(143deg, #3b293e, #5a3b55);
+    color: #fff3eb; border: 1px solid #9e7489; border-radius: 18px;
+}
+.after-five-card { width: 100%; margin-bottom: 15px; cursor: pointer; font: inherit; }
+.after-five-card:hover { border-color: #dfafba; }
+.after-five-card b, .after-five-title h3 { margin: 0; font: 600 25px/1.2 Georgia,serif; }
+.after-five-kicker { color: #f0c3ce; font-size: 11px; font-weight: 680; letter-spacing: .11em; }
+.after-five-card-link { font-size: 14px; font-weight: 680; margin-top: 3px; }
+.after-five { display: grid; gap: 12px; color: var(--bp-ink); }
+.after-five p { margin: 0; }
+.after-five-title p { font-size: 14px; }
+.after-five-chat {
+    display: grid; gap: 6px; border: 1px solid var(--bp-line);
+    background: var(--bp-surface); border-radius: 14px; padding: 10px 12px;
+}
+.after-five-chat strong { color: var(--bp-accent); font-size: 13px; }
+.after-five-chat p { font-size: 15px; }
+.after-five-evidence, .after-five-result {
+    display: grid; gap: 8px; background: var(--bp-surface); border: 1px solid var(--bp-line);
+    border-radius: 14px; padding: 10px;
+}
+.after-five-sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.after-five h4 { margin: 0; font: 650 16px/1.35 system-ui,sans-serif; }
+.after-five-sectionhead > span { color: var(--bp-muted); font-size: 13px; white-space: nowrap; }
+.after-five-photo { position: relative; overflow: hidden; border-radius: 10px; }
+.after-five-photo-art { width: 100%; height: auto; display: block; }
+.after-five-pin {
+    position: absolute; left: var(--pin-x); top: var(--pin-y); translate: -50% -50%;
+    display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid #fff2eb;
+    border-radius: 50%; background: #442c49; color: #fff; font: 700 16px system-ui,sans-serif; cursor: pointer;
+    box-shadow: 0 2px 9px #19101ab0;
+}
+.after-five-pin[data-found="true"] { background: #665779; }
+.after-five-pin[aria-pressed="true"] { background: #f8e5b7; color: #322337; }
+.after-five-note, .after-five-observation {
+    min-height: 1em; padding: 8px 10px; background: var(--bp-bg); border-radius: 9px; font-size: 14px;
+}
+.after-five-choices { display: grid; gap: 6px; }
+.after-five-choices .bpbutton { text-align: left; min-height: 44px; font-size: 15px; }
+.after-five-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.after-five-actions .bpbutton { min-height: 42px; }
+.after-five-actions [aria-pressed="true"] { background: var(--bp-soft); font-weight: 700; }
+.after-five-result h4:focus-visible, .after-five-title h3:focus-visible, .after-five-pin:focus-visible {
+    outline: 2px solid #ddb06e; outline-offset: 2px;
+}
