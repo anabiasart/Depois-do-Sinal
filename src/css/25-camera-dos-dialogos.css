@@ -25,11 +25,36 @@
     image-rendering: auto;
     overflow: hidden;
 }
-.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .bg {
-    filter: brightness(.86) saturate(.86);
+/* O cenário recebe o tom do local; os retratos mantêm as cores do Ateliê. */
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light] {
+    --scene-grade: brightness(.95) saturate(.94);
+    --scene-wash: linear-gradient(115deg,#f5d9a512,transparent 48%);
+    --scene-base: linear-gradient(0deg,#1c2b4057,transparent 32%);
 }
-.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
-    filter: brightness(.73) saturate(.8);
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light="warm"] {
+    --scene-grade: brightness(.94) saturate(.91) sepia(.08);
+    --scene-wash: radial-gradient(ellipse at 15% 7%,#ffcd832b,transparent 65%);
+    --scene-base: linear-gradient(0deg,#3020345e,transparent 31%);
+}
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light="neutral"] {
+    --scene-grade: brightness(.94) saturate(.84);
+    --scene-wash: linear-gradient(130deg,#d7e3f013,transparent 58%);
+}
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light="night"] {
+    --scene-grade: brightness(.75) saturate(.77);
+    --scene-wash: radial-gradient(ellipse at 76% 12%,#7e94d82e,transparent 70%);
+    --scene-base: linear-gradient(0deg,#1320397a,transparent 43%);
+}
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light] > .bg {
+    filter: var(--scene-grade);
+}
+.bloom-shell :is(.bloom-stage,.ending) .scene[data-bloom-light]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--scene-base), var(--scene-wash);
 }
 .bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close .petals { z-index: 1; }
 
@@ -41,19 +66,7 @@
     border-radius: 9px 9px 0 0;
     margin-block: 18px 0;
 }
-.bloom-shell .bloom-memory-pair > .bg { filter: brightness(.9) saturate(.84); }
 .bloom-shell .bloom-memory-pair::before { background: none; }
-.bloom-shell .bloom-memory-pair::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    background: linear-gradient(0deg,#171f3454,transparent 36%);
-}
-.bloom-shell .bloom-memory-pair[data-bloom-light="warm"]::after {
-    background: linear-gradient(0deg,#25203455,transparent 34%), linear-gradient(115deg,#e1a36326,transparent 58%);
-}
 .bloom-shell .ending .bloom-memory-pair :is(.duohero,.duoboy) {
     display: grid;
     align-items: end;

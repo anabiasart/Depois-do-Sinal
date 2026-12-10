@@ -274,7 +274,7 @@ class Bellmont(unittest.TestCase):
             self.assertAlmostEqual(a["height"], b["height"], delta=2)
             overlap = a["x"] + a["width"] - b["x"]
             self.assertLessEqual(overlap, shot.bounding_box()["width"] * .15)
-            expect(ending.locator('[data-act="startroof7"]')).to_have_css("background-color", "rgb(38, 54, 80)")
+            expect(ending.locator('[data-act="startroof7"]')).to_have_css("background-color", "rgb(44, 64, 94)")
             self.assertTrue(self.page.locator(".main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
         self.action("startroof7").click()
         self.assertEqual(self.save()["episode"], 5)
@@ -322,6 +322,33 @@ class Bellmont(unittest.TestCase):
         expect(end.get_by_role("heading", name="Entre páginas")).to_be_visible()
         self.action("episode4").click()
         self.assertEqual(self.save()["episode"], 4)
+
+    def test_lighting_grades_the_setting_not_the_customized_portrait(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        tones = self.page.evaluate("""() => {
+            const previous = current;
+            const oldPhase = world12().phase;
+            const shots = [['Tarde', 'music'], ['Tarde', 'gate'], ['Noite', 'music']];
+            try {
+                return shots.map(([phase, place]) => {
+                    world12().phase = phase;
+                    current = () => dialogue('me', 'Teste de luz.', null, 'neutral', place);
+                    render();
+                    const scene = document.querySelector('.bloom-camera-close');
+                    return {
+                        light: scene.dataset.bloomLight,
+                        bg: getComputedStyle(scene.querySelector('.bg')).filter,
+                        wash: getComputedStyle(scene, '::after').backgroundImage,
+                        actor: getComputedStyle(scene.querySelector('.sprite svg')).filter
+                    };
+                });
+            } finally { current = previous; world12().phase = oldPhase; }
+        }""")
+        self.assertEqual([shot["light"] for shot in tones], ["warm", "day", "night"])
+        self.assertEqual(len({shot["bg"] for shot in tones}), 3)
+        self.assertEqual(len({shot["wash"] for shot in tones}), 3)
+        self.assertTrue(all(shot["actor"] == "none" for shot in tones))
 
     def test_dialogue_camera_keeps_original_character_art(self):
         self.page.emulate_media(reduced_motion="reduce")

@@ -57,7 +57,7 @@
 }
 .bloom-shell .main .ending button.primary:is([data-act^="episode"],[data-act="startroof7"]),
 .bloom-shell .main .raven-invite93 button {
-    color: #fff8e8;
+    color: var(--bloom-paper);
     background: var(--edition-blue);
     border: 1px solid var(--edition-blue);
 }

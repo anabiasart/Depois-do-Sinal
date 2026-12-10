@@ -5,8 +5,8 @@
     place-content: center;
     gap: 12px;
     padding: 20px;
-    background: #151e30;
-    color: #fff6df;
+    background: #182437;
+    color: #fbefd6;
     text-align: center;
 }
 .bell-startup h1 { margin: 0; font: 400 clamp(32px,6vw,60px)/1.05 Georgia,serif; }
@@ -17,18 +17,18 @@
 .bloom-cover.bell-cover,
 .shell12.bell-editorial.bloom-shell,
 body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
-    --edition-night: #151e30;
-    --edition-blue: #263650;
-    --edition-light: #fff6df;
-    --edition-yellow: #f2cf78;
-    --edition-rule: #c8bc9f;
+    --edition-night: #182437;
+    --edition-blue: #2c405e;
+    --edition-light: #fbefd6;
+    --edition-yellow: #edc985;
+    --edition-rule: #cfc0a4;
     --edition-mono: ui-monospace, Consolas, monospace;
-    --bloom-ink: #202c41;
-    --bloom-muted: #5a6170;
-    --bloom-paper: #fff8e8;
-    --bloom-accent: #2f466b;
-    --bloom-line: #dcd0b5;
-    --bloom-soft: #f3e9d2;
+    --bloom-ink: #253347;
+    --bloom-muted: #515b6a;
+    --bloom-paper: #fbf3e4;
+    --bloom-accent: #365175;
+    --bloom-line: #deceb2;
+    --bloom-soft: #f0e5ce;
 }
 
 /* Capa: a composição do elenco é a imagem de uma página, não o fundo do menu. */
@@ -197,7 +197,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 }
 .shell12.bell-editorial.bloom-shell .main > .bloom-stage {
     background: var(--bloom-paper);
-    border: 1px solid #eedbb178;
+    border: 1px solid #bda98692;
     border-radius: 14px 14px 5px 5px;
 }
 .bloom-shell .bloom-stage .scene::before {
@@ -208,6 +208,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 .shell12.bell-editorial.bloom-shell .bloom-stage > .dialog {
     background: var(--bloom-paper);
     border: 0;
+    border-top: 1px solid var(--bloom-line);
     border-radius: 0;
     padding: clamp(12px, 1.4vw, 20px) clamp(14px, 3vw, 40px);
     box-shadow: none;
@@ -226,7 +227,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     position: static;
     flex: 0 0 15px;
     width: 15px; height: 3px;
-    background: #a17428;
+    background: #9c722f;
 }
 .bloom-shell .bloom-stage .dialog p {
     max-width: 78ch;
@@ -237,7 +238,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 .bloom-shell .bloom-stage .choice {
     display: flex; align-items: center; gap: 10px;
     min-height: 44px;
-    background: #fffdf6;
+    background: #fffaf0;
     border: 1px solid var(--edition-rule);
     border-radius: 5px;
     color: var(--bloom-ink);
@@ -247,10 +248,10 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     flex: 0 0 6px;
     height: 6px;
     transform: rotate(45deg);
-    background: #795819;
+    background: #7c5a24;
 }
-.bloom-shell .bloom-stage .choice:is(:hover,:focus-visible) { background: #f7e7bc; }
-.bloom-shell .bloom-controls .primary { min-height: 44px; border-radius: 6px; background: #263d61; }
+.bloom-shell .bloom-stage .choice:is(:hover,:focus-visible) { background: #f6e5c2; border-color: #a98652; }
+.bloom-shell .bloom-controls .primary { min-height: 44px; border-radius: 6px; background: var(--edition-blue); }
 .bloom-shell .bloom-controls .soft { border-radius: 6px; background: var(--bloom-soft); }
 .bloom-shell :is(.rail12,.bloom-mobile-nav) button:focus-visible,
 .bloom-shell .bell-nav-more summary:focus-visible { outline: 2px solid var(--edition-yellow); outline-offset: -2px; }
