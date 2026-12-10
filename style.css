@@ -4986,3 +4986,74 @@ body:has(.bloom-shell) #modal .panel,body:has(.bloom-shell) #modal .panelhead,bo
     .bppanel:has(.thread94) > .bp90 { grid-template-rows:minmax(0,1fr); }
     .bppanel:has(.thread94) .bpshell { grid-template-rows:minmax(0,1fr); }
 }
+
+/* BellPhone in the scene: the case rises once, not on every app redraw. */
+#modal .phone-overlay40 {
+    --phone-edge40: clamp(8px, 2.5vw, 30px);
+    place-items: end;
+    padding: 8px var(--phone-edge40) max(8px,env(safe-area-inset-bottom));
+    background: linear-gradient(90deg, #2019241a 10%, #20192445 75%, #20192466);
+    backdrop-filter: none;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"] {
+    --panel-width: 448px;
+    width: min(var(--panel-width), 100%);
+    height: min(780px, 91dvh);
+    max-height: 100%;
+    border: clamp(4px,1vw,7px) solid #362537;
+    border-radius: clamp(15px,4vw,30px);
+    box-shadow: 0 0 0 1px #c48aa5, 0 18px 42px #160e1a80;
+    transform-origin: 85% 100%;
+}
+#modal .phone-overlay40 > .panel[data-kind="phone"]:not(.bppanel) { padding: 14px; }
+#modal .phone-overlay40 .panelhead { gap: 6px; }
+#modal .phone-overlay40 .panelhead h2 { font-size: clamp(17px, 2.5vw, 22px); }
+#modal .phone-overlay40 .panelhead button { padding-inline: 7px; }
+#modal .phone-overlay40 .bpstatus { padding: 7px 10px; letter-spacing: .11em; }
+#modal .phone-overlay40 .bpshell { grid-template: minmax(0,1fr) auto / minmax(0,1fr); }
+#modal .phone-overlay40 .bpcontent { grid-row: 1; grid-column: 1; padding: 10px; }
+#modal .phone-overlay40 .bpnav {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px;
+    grid-row: 2; grid-column: 1; border: 0; border-top: 1px solid var(--bp-line);
+    padding: 4px; overflow: hidden;
+}
+#modal .phone-overlay40 .bpnavbtn { display: flex; justify-content: center; padding-inline: 3px; }
+#modal .phone-overlay40 .bpinbox { grid-template-columns: minmax(0,1fr); }
+#modal .phone-overlay40 .bpinboxleft { max-height: none; border: 0; overflow: visible; }
+#modal .phone-overlay40 .contacts94 { display: flex; flex-direction: column; gap: 4px; }
+#modal .phone-overlay40 .bpempty { padding: 12px; min-height: 0; }
+#modal .phone-overlay40 .bpinbox:has(.thread94) .bpinboxleft,
+#modal .phone-overlay40 .bppanel:has(.thread94) :is(.bpnav,.bpstatus) { display: none; }
+#modal .phone-overlay40 .bppanel:has(.thread94) > .bp90,
+#modal .phone-overlay40 .bppanel:has(.thread94) .bpshell { grid-template-rows: minmax(0,1fr); }
+#modal .phone-overlay40 .bpcontact[aria-pressed="true"] small { color: #f8e9f0; }
+#modal .phone-overlay40 > .phone-raising40 { animation: bellphone-raise40 290ms cubic-bezier(.18,.82,.35,1) both; }
+#modal .phone-overlay40 > .phone-lowering40 { animation: bellphone-lower40 175ms ease-in both; pointer-events: none; }
+#modal .phone-overlay40.phone-putting-away40 { animation: bellphone-clear40 175ms ease-in both; }
+
+@keyframes bellphone-raise40 {
+    from { transform: translate3d(10%,105%,0) rotate(11deg); }
+    80% { transform: translate3d(0,-1.5%,0) rotate(-1deg); }
+    to { transform: none; }
+}
+@keyframes bellphone-lower40 {
+    to { transform: translate3d(9%,105%,0) rotate(10deg); }
+}
+@keyframes bellphone-clear40 { to { background-color: transparent; opacity: 0; } }
+@media(max-width: 680px) {
+    #modal .phone-overlay40 {
+        place-items: end center;
+        padding-inline: max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right));
+        background: linear-gradient(#20192410, #20192455);
+    }
+    #modal .phone-overlay40 > .panel[data-kind="phone"] { height: min(780px,92dvh); }
+}
+@media(max-width: 360px) {
+    #modal .phone-overlay40 .bpnavbtn span { display: none; }
+    #modal .phone-overlay40 .bpnavbtn { gap: 4px; font-size: 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #modal .phone-overlay40 > .phone-raising40,
+    #modal .phone-overlay40 > .phone-lowering40,
+    #modal .phone-overlay40.phone-putting-away40 { animation: none !important; }
+}

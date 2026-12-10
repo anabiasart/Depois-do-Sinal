@@ -4,6 +4,9 @@ let modalOpener = null;
 function showPanel(title, content) {
     const root = document.getElementById('modal');
     const previous = root.querySelector('.panel');
+    const isPhone = modalType === 'phone';
+    if (isPhone && previous?.classList.contains('phone-lowering40')) return;
+    const raisePhone = isPhone && previous?.dataset.kind !== 'phone';
     const page = [modalType, title, modalType === 'phone' ? app90 + ':' + chat90 : ''].join('|');
     const same = previous?.dataset.page === page;
     const scroll = same ? previous.scrollTop : 0;
@@ -13,7 +16,7 @@ function showPanel(title, content) {
     const navTop = oldNav?.scrollTop || 0;
     if (!previous) modalOpener = document.activeElement;
 
-    root.innerHTML = `<div class="overlay"><section class="panel" role="dialog"
+    root.innerHTML = `<div class="overlay${isPhone ? ' phone-overlay40' : ''}"><section class="panel" role="dialog"
         aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
         <header class="panelhead">
             <button type="button" class="modal-back" aria-label="Voltar">‹ <span>Voltar</span></button>
@@ -25,6 +28,13 @@ function showPanel(title, content) {
     panel.dataset.page = page;
     panel.dataset.kind = modalType || '';
     panel.querySelector('.modal-back').onclick = () => backModal(title);
+    if (isPhone) {
+        if (raisePhone) panel.classList.add('phone-raising40');
+        panel.querySelector('.close').onclick = e => { e.stopPropagation(); lowerPhone40(panel); };
+        panel.addEventListener('animationend', e => {
+            if (e.target === panel && e.animationName === 'bellphone-raise40') panel.classList.remove('phone-raising40');
+        });
+    }
     if (!same) panel.focus({preventScroll: true});
     if (same || oldNav) requestAnimationFrame(() => {
         if (!panel.isConnected) return;
@@ -40,6 +50,29 @@ function showPanel(title, content) {
         }
     });
 }
+
+function lowerPhone40(panel = document.querySelector('#modal [data-kind="phone"]')) {
+    if (!panel || matchMedia('(prefers-reduced-motion: reduce)').matches) return close();
+    if (panel.classList.contains('phone-lowering40')) return;
+    panel.classList.remove('phone-raising40');
+    panel.classList.add('phone-lowering40');
+    panel.parentElement.classList.add('phone-putting-away40');
+    const finish = () => {
+        if (panel.isConnected && modalType === 'phone') close();
+    };
+    panel.addEventListener('animationend', e => {
+        if (e.target === panel && e.animationName === 'bellphone-lower40') finish();
+    });
+    setTimeout(finish, 230);
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || modalType !== 'phone') return;
+    e.stopImmediatePropagation();
+    if (document.querySelector('#modal dialog[open]')) return;
+    e.preventDefault();
+    lowerPhone40();
+}, true);
 
 function backModal(title) {
     if (modalType === 'entrelinhas') return calendar12();
@@ -62,6 +95,7 @@ function backModal(title) {
             app90 = ['contacts','invites','photos','agenda','settings'].includes(app90) ? 'home' : 'messages';
             return phone7();
         }
+        return lowerPhone40();
     }
     if (modalType === 'cg10') return title === 'Galeria · Momentos da cidade' ? cityPanel10() : gallery10();
     if (modalType === 'city10' && title !== 'Cidade de Bellmont') return cityPanel10();

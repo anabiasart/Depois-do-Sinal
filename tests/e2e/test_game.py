@@ -1,6 +1,7 @@
 """Testes reais de navegador; não requer backend do jogo."""
 import json
 import os
+import re
 from pathlib import Path
 import unittest
 
@@ -197,6 +198,32 @@ class Bellmont(unittest.TestCase):
         self.assertEqual(data["name"], "Alex Teste")
         self.assertEqual(data["aff"]["dante"], 7)
         self.assertEqual(data["episode"], 1)
+
+    def test_bellphone_raises_over_scene_and_puts_away(self):
+        self.new_game()
+        initial_node = self.save()["node"]
+        self.action("phone").click()
+        panel = self.page.locator(".phone-overlay40 .bppanel")
+        expect(panel).to_be_in_viewport()
+        expect(panel).not_to_have_class(re.compile("phone-raising40"))
+        expect(self.page.locator(".bloom-stage")).to_be_visible()
+        self.assertLessEqual(panel.bounding_box()["width"], 448)
+        self.assertGreater(panel.bounding_box()["x"], 600)
+        self.action("bp90app", "feed").click()
+        expect(panel).not_to_have_class(re.compile("phone-raising40"))
+        expect(panel.locator(".feed13")).to_be_visible()
+        self.page.keyboard.press("Escape")
+        expect(panel).to_have_count(0)
+        self.assertEqual(self.save()["node"], initial_node)
+
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.page.emulate_media(reduced_motion="reduce")
+        self.action("phone").click()
+        expect(panel).to_be_in_viewport()
+        self.assertEqual(panel.evaluate("(el) => getComputedStyle(el).animationName"), "none")
+        self.assertLessEqual(panel.bounding_box()["width"], 390)
+        panel.get_by_role("button", name="Fechar janela").click()
+        expect(panel).to_have_count(0)
 
     def test_mobile_phone(self):
         self.page.set_viewport_size({"width": 390, "height": 844})
