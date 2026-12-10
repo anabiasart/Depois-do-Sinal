@@ -372,7 +372,7 @@ pendingList94 = id => pendingBefore42(id).filter(({m}) => liveMessage42(m));
 unread90 = function (id = null) {
     const d = data90();
     return state.messages.reduce((n, m, i) =>
-        n + Number(liveMessage42(m) && !m.topic7 && !d.read.includes(i) && (!id || m.who === id)), 0);
+        n + Number(liveMessage42(m) && !waitingFollow94(m) && !m.topic7 && !d.read.includes(i) && (!id || m.who === id)), 0);
 };
 
 // Conserva a tela de convites, mas deixa de criar uma avalanche de notificações.
@@ -452,20 +452,88 @@ const recallReplies42 = {
     valentim:['Quero saber como ficou a cena.','Vou deixar o roteiro separado para você.']
 };
 const firstChatLegacy42 = {'dante': 'A música era minha. E não, você não ouviu isso de mim.', 'soren': 'A biblioteca fecha às 17h. Não perca a hora novamente.', 'theo': 'A testemunha do meu tombo ainda está viva? 🍫', 'ezra': 'Revelei a foto. Acho que você iria gostar.', 'valentim': 'Espero que Bellmont esteja à altura das suas expectativas.'};
+// Uma segunda pergunta só entra quando faz sentido depois da resposta escolhida.
+const chatTurn42 = {
+    refrain: {
+        prompt:'pera, você ouviu só do corredor ou chegou a entrar?',
+        choices:[
+            ['Do corredor. Achei melhor não atrapalhar.','ah. da próxima vez bate na porta, eu paro um minuto'],
+            ['Entrei até a metade. A porta tava aberta.','sabia que eu tinha ouvido a porta. achei que fosse o theo']
+        ]
+    },
+    fall: {
+        prompt:'fala a verdade, deu pra ouvir o barulho lá do corredor?',
+        choices:[
+            ['Deu. Achei que tinham derrubado uma cadeira.','uma cadeira teria levantado com mais dignidade kkk'],
+            ['Quase nada. Só vi você tentando disfarçar.','então meu plano de amarrar o tênis no chão não enganou ninguém']
+        ]
+    },
+    mabel: {
+        prompt:'tá, pergunta importante: alguém te mostrou onde fica a cantina?',
+        choices:[
+            ['Não! Eu tava prestes a perguntar.','fica atrás da escada. amanhã te busco no portão e a gente vai juntas'],
+            ['Achei! Mas rodei o prédio inteiro antes.','KKKK eu fiz exatamente isso no meu primeiro dia']
+        ]
+    }
+};
+const altReplies42 = {
+    dante:[
+        ['Fica tranquilo. Nem sei que sala era aquela.','melhor assim. se perguntarem, era o rádio'],
+        ['Eu gostei mais da que ouvi no corredor.','sério? eu quase apaguei aquela. vou guardar as duas'],
+        ['Então deixa a porta aberta. Aí eu sei que posso entrar.','fechou. se tiver fechada é porque o cabo tá atravessado na entrada de novo']
+    ],
+    soren:[
+        ['Você ainda vai estar por lá?','Na biblioteca, não. No conselho até as 16h, se precisar.'],
+        ['Os clubes já sabem ou vão olhar o mural amanhã e surtar?','Já mandei no grupo. Mas deixei o aviso no mural também, por garantia.'],
+        ['Tira uma foto da lista antes de guardar?','Boa. Vou tirar agora. Assim ninguém precisa mexer no original.']
+    ],
+    theo:[
+        ['Tô. Mas tô rindo de novo só de lembrar.','justo, eu também ia rir se não fosse comigo kkk'],
+        ['Três seguidas? Quero ver isso ao vivo.','aparece no treino então. só não me pede pra repetir na hora'],
+        ['Só vou se você parar de me chamar de detetive.','ok, sem detetive. dá pra ir mesmo assim ou eu já estraguei tudo?']
+    ],
+    ezra:[
+        ['Nem reparei no tremido. Gostei de como ficou.','Eu também. Na hora achei que tinha perdido a foto.'],
+        ['Me manda só a legenda? Tô curiosa.','Mando. Mas vê com a foto depois. Sem ela fica meio solta.'],
+        ['Se voltar lá amanhã, me chama. Quero ver de perto.','Chamo. Se não tiver sol, a gente senta no banco mesmo.']
+    ],
+    valentim:[
+        ['Sobreviveu. Ainda não decidi se isso é bom ou ruim.','Justo. Espera até ver uma reunião da comissão.'],
+        ['Agora eu quero saber quem tava disputando a vaga.','Ninguém. Inventei a promoção porque você foi a única que aguentou o ensaio.'],
+        ['E se a gente só for tomar alguma coisa?','Melhor. No café ninguém me pede pra projetar a voz.']
+    ]
+};
+function openingChat42(id,m){
+    if (id==='mabel') return ['entrou? kkk me conta quem vc conheceu. pode mandar em partes 💗','Bem-vinda a Bellmont! Não esquece de me contar quem você conhecer. 💗'].includes(m.text);
+    return !!firstChatLegacy42[id] && (firstChatLegacy42[id] === m.text ||
+        Object.values(encounters).some(e=>e.who===id && e.msg===m.text));
+}
 const repliesBefore42 = replies90;
 replies90 = function(id,m) {
-    let pair;
+    const turn = m.chatTurn94 && chatTurn42[m.chatTurn94];
+    if (turn) return turn.choices.map(([text,answer])=>[text,answer,0,0,null]);
+    if (id==='mabel' && openingChat42(id,m)) return [
+        ['Eu entrei, mas já me perdi duas vezes.','KKKK fica tranquila, eu entrei na sala errada no primeiro dia',2,2,'Carisma',0,'mabel'],
+        ['Calma kkk. Ainda tô tentando decorar os nomes.','tá bom, sem relatório por enquanto 💗',1,3,'Empatia'],
+        ['Te conto quando te encontrar. Muita coisa pra digitar.','aí sim. me procura no intervalo que eu quero a versão completa',0,1,'Ousadia']
+    ];
+    let pair,alt,follow;
     if (m.storyRecall42) pair = recallReplies42[id];
     else {
         const sources = [encounters,ep2,ep3];
-        const i = firstChatLegacy42[id] && firstChatLegacy42[id] === m.text ? 0
+        const i = openingChat42(id,m) ? 0
             : sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
-        if(i>=0) pair = storyReplies42[id]?.[i];
+        if(i>=0){
+            pair=storyReplies42[id]?.[i];
+            alt=altReplies42[id]?.[i];
+            if(i===0 && id==='dante')follow='refrain';
+            if(i===0 && id==='theo')follow='fall';
+        }
     }
     if (!pair) return repliesBefore42(id,m);
     return [
-        [pair[0],pair[1],1,2,'Empatia'],
-        ['Prefiro conversar pessoalmente quando der.','Combinado. Não precisa responder agora.',0,1,'Carisma']
+        [pair[0],pair[1],1,2,'Empatia',0,follow],
+        [...(alt||['Prefiro conversar pessoalmente quando der.','Combinado. Não precisa responder agora.']),0,1,'Carisma']
     ];
 };
 

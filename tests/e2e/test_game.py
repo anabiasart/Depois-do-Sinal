@@ -58,6 +58,39 @@ class Bellmont(unittest.TestCase):
         expect(self.page.locator(".shell12")).to_be_visible()
         self.assertEqual(self.save()["name"], "Teste Bellmont")
 
+    def test_bellphone_reply_changes_character_reaction(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.new_game()
+        snapshot = self.save()
+        outcomes = [
+            ("Gostei do refrão. Mesmo pela metade.", "valeu. só não conta pra ninguém ainda, tá?", True),
+            ("Fica tranquilo. Nem sei que sala era aquela.", "melhor assim. se perguntarem, era o rádio", False),
+        ]
+        for reply, reaction, followup in outcomes:
+            self.page.evaluate("""s => {
+                state = s;
+                state.messages.push({who:'dante', text:Object.values(encounters).find(e=>e.who==='dante').msg,
+                    chapter42:1, day94:1});
+                render();
+            }""", snapshot)
+            self.action("phone").click()
+            self.action("bp90chat", "dante").click()
+            choice = self.page.get_by_role("button", name=reply, exact=True)
+            expect(choice).to_be_visible()
+            choice.click()
+            expect(self.page.locator(".history94")).to_contain_text(reaction)
+            expected_aff = snapshot["aff"]["dante"] + (1 if followup else 0)
+            self.assertEqual(self.save()["aff"]["dante"], expected_aff)
+            prompt = self.page.locator(".history94").get_by_text("pera, você ouviu só do corredor ou chegou a entrar?", exact=True)
+            if followup:
+                expect(prompt).to_be_visible()
+                self.page.get_by_role("button", name="Do corredor. Achei melhor não atrapalhar.").click()
+                expect(self.page.locator(".history94")).to_contain_text("eu paro um minuto")
+                self.assertEqual(self.save()["aff"]["dante"], expected_aff)
+            else:
+                expect(prompt).to_have_count(0)
+            self.page.locator("#modal .close").click()
+
     def test_bellphone_inbox_pagination_and_inline_reply(self):
         self.page.set_viewport_size({"width": 390, "height": 844})
         self.new_game()

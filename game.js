@@ -2772,7 +2772,7 @@ function thread90(id){const d=data90();let h=`<div class="bpthreadhead">${face90
 const feed90=[['mabel',1,'Primeiro dia e já temos assunto para uma temporada inteira. 🌸'],['dante',2,'Ensaio encerrado. O amplificador sobreviveu.'],['soren',2,'O cronograma do festival está atualizado no mural.'],['theo',2,'Treino de hoje: 3 cestas, 1 tropeço. Progresso!'],['ezra',3,'A luz na biblioteca às quatro da tarde merece uma exposição.'],['scarlett',3,'Rumores não são informações. Obrigada.'],['iris',4,'A decoração do festival está quase pronta. Estrelas em todo lugar.'],['valentim',4,'Um ensaio sem plateia às vezes é a melhor apresentação.'],['cecilia',5,'A comissão agradece a colaboração de todos.']];
 
 function feedPanel90(){const d=data90(),v=closet9(state);let posts=feed90.map((p,i)=>({id:'npc'+i,who:p[0],day:p[1],text:p[2],likes:2+i%4})).filter(p=>p.day<=state.episode&&known90(p.who));posts.push(...v.posts.map((p,i)=>({id:'look'+i,who:'me',day:state.episode,text:p.caption||'Meu look de Bellmont ♡',photo:v.photos[p.photo],likes:p.likes||0,comments:p.comments||[]})));return `<div class="bpsection"><h3>BellFeed</h3><p class="bpmuted">O mural dos estudantes. Tudo acontece dentro do jogo.</p><div class="bpactions">${button90('bp90publish','Publicar meu visual')}${button90('bp90app','Meu álbum','data-id="photos"')}</div>${posts.reverse().map(p=>`<article class="bppost"><div class="bpthreadhead">${face90(p.who)}<div><b>${p.who==='me'?esc(state.name):name90(p.who)}</b><small>Dia ${p.day}</small></div></div><p>${esc(p.text)}</p>${p.photo?`<div class="bpfeedart bg9-${['rose','night','garden'].includes(p.photo.bg)?p.photo.bg:'rose'}">${art9(p.photo.look,true)}</div>`:''}<div class="bpactions">${button90('bp90like',(d.likes.includes(p.id)?'♥ ':'♡ ')+(p.likes+(d.likes.includes(p.id)?1:0)),`data-id="${p.id}"`)}${p.who!=='me'?button90('bp90comment','Comentar',`data-id="${p.id}"`):''}</div>${(p.comments||[]).map(c=>`<p class="bpcomment">${esc(c)}</p>`).join('')}${d.comments[p.id]?`<p class="bpcomment">Você: ${esc(d.comments[p.id])}</p>`:''}</article>`).join('')}</div>`}
-phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
+phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!waitingFollow94(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
  const nav=mainApps.map(k=>{const [icon,title]=phoneApps90[k];return `<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${active===k}"><span aria-hidden="true">${icon}</span>${k==='messages'?'Conversas':title}${k==='messages'&&count?`<em>${count}</em>`:''}</button>`}).join('');
  if(app90==='home')h=`<div class="bphome"><h3>Mais</h3><div class="bpappgrid">${['contacts','invites','photos','agenda','settings'].map(k=>{const [i,t]=phoneApps90[k];return `<button data-act="bp90app" data-id="${k}"><span aria-hidden="true">${i}</span><b>${t}</b>${k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`}).join('')}<button data-act="bp90shop"><span aria-hidden="true">✦</span><b>BellShop</b></button></div></div>`;
 if(app90==='messages')h=chats90();
@@ -2826,7 +2826,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 if(a==='bp90reply'){
   const m=state.messages[i],
   o=m&&replies90(m.who,m)[j];
-  if(!m||!o||!pending90(m,i)||m.invite90||m.invite5)return;
+  if(!m||!o||m.who!==chat90||!canReply94(m,i)||isTyping95(m.who))return;
   state.replied[i]={
     text:o[0],
     answer:o[1],
@@ -2840,8 +2840,12 @@ if(a==='bp90reply'){
     state.trust[m.who]+=o[3];
     if(o[5])state.attraction[m.who]=(state.attraction[m.who]||0)+o[5]
   }
-  state.attrs[o[4]]=(state.attrs[o[4]]||0)+1;
-  if(!m.follow90&&!m.day94&&romance93().includes(m.who)&&!d.follow[m.who+':'+state.episode]&&o[2]>0&& !state.messages.some(x=>x.who===m.who&&x.text===phoneData90[m.who].extra[1])){
+  if(o[4])state.attrs[o[4]]=(state.attrs[o[4]]||0)+1;
+  if(o[6] && chatTurn42[o[6]]){
+    const day=roomData11().day;
+    state.messages.push({who:m.who,text:chatTurn42[o[6]].prompt,chapter42:state.episode,day94:day,day90:day,chatTurn94:o[6],fromReply94:i});
+  }
+  if(!m.follow90&&!openingChat42(m.who,m)&&!m.day94&&romance93().includes(m.who)&&!d.follow[m.who+':'+state.episode]&&o[2]>0&& !state.messages.some(x=>x.who===m.who&&x.text===phoneData90[m.who].extra[1])){
     d.follow[m.who+':'+state.episode]=true;
     state.messages.push({
       day94:roomData11().day,who:m.who,text:phoneData90[m.who].extra[1],follow90:true,day90:roomData11().day
@@ -3038,13 +3042,14 @@ function affText94(id){
   })[id]||'Gostei da nossa conversa.'
 }
 
-const canReply94=(m,i)=>!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
+function waitingFollow94(m){return Number.isInteger(m.fromReply94)&&isTyping95(m.who,m.fromReply94);}
+const canReply94=(m,i)=>!waitingFollow94(m)&&!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
 let search94='';
 const threadPageSize94=20;
 function events94(id){
   let events=[];
   state.messages.forEach((m,i)=>{
-    if(m.who!==id)return;const day=m.day94||m.day90||null;const r=state.replied[i];if(!m.topic7)events.push({
+    if(m.who!==id||waitingFollow94(m))return;const day=m.day94||m.day90||null;const r=state.replied[i];if(!m.topic7)events.push({
       i,m,kind:'in',pos:i,sub:0,day,text:m.text
     });if(r){
       let timed=Number.isFinite(r.after94);const pos=timed?r.after94-.5:i+.25,sub=timed?(r.order94||0)*2:0;events.push({
@@ -3063,7 +3068,7 @@ function pendingList94(id){return state.messages.map((m,i)=>({m,i})).filter(({m,
 function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';if(m?.invite90)controls=inviteControls90(m.invite90);else if(m?.invite5){const st=state.e4.invites[m.who];controls=state.node==='e4pick'&&st==='pending'?`<div class="bpactions">${button90('invite5','Aceitar dupla','data-id="'+m.who+'" data-i="1"')}${button90('invite5','Recusar','data-id="'+m.who+'" data-i="0"')}</div>`:pill90(({accepted:'Dupla aceita',declined:'Recusado',closed:'Encerrado'})[st]||'Encerrado')}
  const pending=m&&canReply94(m,e.i),starred=m&&d.stars.includes(e.i);
  const busy=m&&isTyping95(m.who);
- const reply=pending?`<details class="inline-reply94"><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
+ const reply=pending?`<details class="inline-reply94" ${e.autoReply?'open':''}><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
  const star=m?`<details class="message-menu94"><summary aria-label="Opções da mensagem">⋯</summary>${button90('bp90star',starred?'Tirar dos favoritos':'Favoritar',`data-i="${e.i}"`)}</details>`:'';
  return `<div class="message94 ${mine?'own94':''}" data-event94="${e.i}-${e.kind}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}<span class="message-text94">${esc(e.text||'')}</span>${starred?'<span class="starflag94"> ★</span>':''}</div>${controls}${reply}${star}</div>`;
 }
@@ -3071,10 +3076,12 @@ function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';
 thread90=function(id){
  const all=events94(id),limit=threadWindow94?.owner===state&&threadWindow94.id===id?threadWindow94.limit:threadPageSize94;
  const list=all.slice(-limit),pending=pendingList94(id).length;
+ const last=list.at(-1);
+ const showChoices=last?.m&&canReply94(last.m,last.i)&&!isTyping95(id)&&(last.m.chatTurn94||openingChat42(id,last.m));
  let prev=Symbol(),hist='';
  for(const e of list){
   if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}
-  hist+=bubble94(e);
+  hist+=bubble94(e===last&&showChoices?{...e,autoReply:true}:e);
  }
  const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');
  return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div>${pending?`<small class="pending94">${pending} para responder</small>`:''}</div>
@@ -5420,7 +5427,7 @@ pendingList94 = id => pendingBefore42(id).filter(({m}) => liveMessage42(m));
 unread90 = function (id = null) {
     const d = data90();
     return state.messages.reduce((n, m, i) =>
-        n + Number(liveMessage42(m) && !m.topic7 && !d.read.includes(i) && (!id || m.who === id)), 0);
+        n + Number(liveMessage42(m) && !waitingFollow94(m) && !m.topic7 && !d.read.includes(i) && (!id || m.who === id)), 0);
 };
 
 // Conserva a tela de convites, mas deixa de criar uma avalanche de notificações.
@@ -5500,20 +5507,88 @@ const recallReplies42 = {
     valentim:['Quero saber como ficou a cena.','Vou deixar o roteiro separado para você.']
 };
 const firstChatLegacy42 = {'dante': 'A música era minha. E não, você não ouviu isso de mim.', 'soren': 'A biblioteca fecha às 17h. Não perca a hora novamente.', 'theo': 'A testemunha do meu tombo ainda está viva? 🍫', 'ezra': 'Revelei a foto. Acho que você iria gostar.', 'valentim': 'Espero que Bellmont esteja à altura das suas expectativas.'};
+// Uma segunda pergunta só entra quando faz sentido depois da resposta escolhida.
+const chatTurn42 = {
+    refrain: {
+        prompt:'pera, você ouviu só do corredor ou chegou a entrar?',
+        choices:[
+            ['Do corredor. Achei melhor não atrapalhar.','ah. da próxima vez bate na porta, eu paro um minuto'],
+            ['Entrei até a metade. A porta tava aberta.','sabia que eu tinha ouvido a porta. achei que fosse o theo']
+        ]
+    },
+    fall: {
+        prompt:'fala a verdade, deu pra ouvir o barulho lá do corredor?',
+        choices:[
+            ['Deu. Achei que tinham derrubado uma cadeira.','uma cadeira teria levantado com mais dignidade kkk'],
+            ['Quase nada. Só vi você tentando disfarçar.','então meu plano de amarrar o tênis no chão não enganou ninguém']
+        ]
+    },
+    mabel: {
+        prompt:'tá, pergunta importante: alguém te mostrou onde fica a cantina?',
+        choices:[
+            ['Não! Eu tava prestes a perguntar.','fica atrás da escada. amanhã te busco no portão e a gente vai juntas'],
+            ['Achei! Mas rodei o prédio inteiro antes.','KKKK eu fiz exatamente isso no meu primeiro dia']
+        ]
+    }
+};
+const altReplies42 = {
+    dante:[
+        ['Fica tranquilo. Nem sei que sala era aquela.','melhor assim. se perguntarem, era o rádio'],
+        ['Eu gostei mais da que ouvi no corredor.','sério? eu quase apaguei aquela. vou guardar as duas'],
+        ['Então deixa a porta aberta. Aí eu sei que posso entrar.','fechou. se tiver fechada é porque o cabo tá atravessado na entrada de novo']
+    ],
+    soren:[
+        ['Você ainda vai estar por lá?','Na biblioteca, não. No conselho até as 16h, se precisar.'],
+        ['Os clubes já sabem ou vão olhar o mural amanhã e surtar?','Já mandei no grupo. Mas deixei o aviso no mural também, por garantia.'],
+        ['Tira uma foto da lista antes de guardar?','Boa. Vou tirar agora. Assim ninguém precisa mexer no original.']
+    ],
+    theo:[
+        ['Tô. Mas tô rindo de novo só de lembrar.','justo, eu também ia rir se não fosse comigo kkk'],
+        ['Três seguidas? Quero ver isso ao vivo.','aparece no treino então. só não me pede pra repetir na hora'],
+        ['Só vou se você parar de me chamar de detetive.','ok, sem detetive. dá pra ir mesmo assim ou eu já estraguei tudo?']
+    ],
+    ezra:[
+        ['Nem reparei no tremido. Gostei de como ficou.','Eu também. Na hora achei que tinha perdido a foto.'],
+        ['Me manda só a legenda? Tô curiosa.','Mando. Mas vê com a foto depois. Sem ela fica meio solta.'],
+        ['Se voltar lá amanhã, me chama. Quero ver de perto.','Chamo. Se não tiver sol, a gente senta no banco mesmo.']
+    ],
+    valentim:[
+        ['Sobreviveu. Ainda não decidi se isso é bom ou ruim.','Justo. Espera até ver uma reunião da comissão.'],
+        ['Agora eu quero saber quem tava disputando a vaga.','Ninguém. Inventei a promoção porque você foi a única que aguentou o ensaio.'],
+        ['E se a gente só for tomar alguma coisa?','Melhor. No café ninguém me pede pra projetar a voz.']
+    ]
+};
+function openingChat42(id,m){
+    if (id==='mabel') return ['entrou? kkk me conta quem vc conheceu. pode mandar em partes 💗','Bem-vinda a Bellmont! Não esquece de me contar quem você conhecer. 💗'].includes(m.text);
+    return !!firstChatLegacy42[id] && (firstChatLegacy42[id] === m.text ||
+        Object.values(encounters).some(e=>e.who===id && e.msg===m.text));
+}
 const repliesBefore42 = replies90;
 replies90 = function(id,m) {
-    let pair;
+    const turn = m.chatTurn94 && chatTurn42[m.chatTurn94];
+    if (turn) return turn.choices.map(([text,answer])=>[text,answer,0,0,null]);
+    if (id==='mabel' && openingChat42(id,m)) return [
+        ['Eu entrei, mas já me perdi duas vezes.','KKKK fica tranquila, eu entrei na sala errada no primeiro dia',2,2,'Carisma',0,'mabel'],
+        ['Calma kkk. Ainda tô tentando decorar os nomes.','tá bom, sem relatório por enquanto 💗',1,3,'Empatia'],
+        ['Te conto quando te encontrar. Muita coisa pra digitar.','aí sim. me procura no intervalo que eu quero a versão completa',0,1,'Ousadia']
+    ];
+    let pair,alt,follow;
     if (m.storyRecall42) pair = recallReplies42[id];
     else {
         const sources = [encounters,ep2,ep3];
-        const i = firstChatLegacy42[id] && firstChatLegacy42[id] === m.text ? 0
+        const i = openingChat42(id,m) ? 0
             : sources.findIndex(src => Object.values(src).some(e=>e.who===id && e.msg===m.text));
-        if(i>=0) pair = storyReplies42[id]?.[i];
+        if(i>=0){
+            pair=storyReplies42[id]?.[i];
+            alt=altReplies42[id]?.[i];
+            if(i===0 && id==='dante')follow='refrain';
+            if(i===0 && id==='theo')follow='fall';
+        }
     }
     if (!pair) return repliesBefore42(id,m);
     return [
-        [pair[0],pair[1],1,2,'Empatia'],
-        ['Prefiro conversar pessoalmente quando der.','Combinado. Não precisa responder agora.',0,1,'Carisma']
+        [pair[0],pair[1],1,2,'Empatia',0,follow],
+        [...(alt||['Prefiro conversar pessoalmente quando der.','Combinado. Não precisa responder agora.']),0,1,'Carisma']
     ];
 };
 

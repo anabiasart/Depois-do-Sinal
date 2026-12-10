@@ -13,13 +13,14 @@ function affText94(id){
   })[id]||'Gostei da nossa conversa.'
 }
 
-const canReply94=(m,i)=>!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
+function waitingFollow94(m){return Number.isInteger(m.fromReply94)&&isTyping95(m.who,m.fromReply94);}
+const canReply94=(m,i)=>!waitingFollow94(m)&&!m.topic7&&!m.media95&&!m.invite90&&!m.invite5&&!state.replied[i]&&!data94().archived94.includes(i);
 let search94='';
 const threadPageSize94=20;
 function events94(id){
   let events=[];
   state.messages.forEach((m,i)=>{
-    if(m.who!==id)return;const day=m.day94||m.day90||null;const r=state.replied[i];if(!m.topic7)events.push({
+    if(m.who!==id||waitingFollow94(m))return;const day=m.day94||m.day90||null;const r=state.replied[i];if(!m.topic7)events.push({
       i,m,kind:'in',pos:i,sub:0,day,text:m.text
     });if(r){
       let timed=Number.isFinite(r.after94);const pos=timed?r.after94-.5:i+.25,sub=timed?(r.order94||0)*2:0;events.push({
@@ -38,7 +39,7 @@ function pendingList94(id){return state.messages.map((m,i)=>({m,i})).filter(({m,
 function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';if(m?.invite90)controls=inviteControls90(m.invite90);else if(m?.invite5){const st=state.e4.invites[m.who];controls=state.node==='e4pick'&&st==='pending'?`<div class="bpactions">${button90('invite5','Aceitar dupla','data-id="'+m.who+'" data-i="1"')}${button90('invite5','Recusar','data-id="'+m.who+'" data-i="0"')}</div>`:pill90(({accepted:'Dupla aceita',declined:'Recusado',closed:'Encerrado'})[st]||'Encerrado')}
  const pending=m&&canReply94(m,e.i),starred=m&&d.stars.includes(e.i);
  const busy=m&&isTyping95(m.who);
- const reply=pending?`<details class="inline-reply94"><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
+ const reply=pending?`<details class="inline-reply94" ${e.autoReply?'open':''}><summary ${busy?'inert':''}>Responder</summary><div class="bpchoices">${replies90(m.who,m).map((o,j)=>button90('bp90reply',esc(o[0]),`data-i="${e.i}" data-j="${j}"`)).join('')}</div>${button90('skip94','Deixar sem resposta',`data-i="${e.i}"`)}</details>`:'';
  const star=m?`<details class="message-menu94"><summary aria-label="Opções da mensagem">⋯</summary>${button90('bp90star',starred?'Tirar dos favoritos':'Favoritar',`data-i="${e.i}"`)}</details>`:'';
  return `<div class="message94 ${mine?'own94':''}" data-event94="${e.i}-${e.kind}"><div class="bpbubble ${mine?'bpmine':''}">${e.quote?`<div class="quote94">${esc(e.quote)}</div>`:''}<span class="message-text94">${esc(e.text||'')}</span>${starred?'<span class="starflag94"> ★</span>':''}</div>${controls}${reply}${star}</div>`;
 }
@@ -46,10 +47,12 @@ function bubble94(e){const mine=e.kind==='out',d=data94(),m=e.m;let controls='';
 thread90=function(id){
  const all=events94(id),limit=threadWindow94?.owner===state&&threadWindow94.id===id?threadWindow94.limit:threadPageSize94;
  const list=all.slice(-limit),pending=pendingList94(id).length;
+ const last=list.at(-1);
+ const showChoices=last?.m&&canReply94(last.m,last.i)&&!isTyping95(id)&&(last.m.chatTurn94||openingChat42(id,last.m));
  let prev=Symbol(),hist='';
  for(const e of list){
   if(e.day!==prev){hist+=`<div class="day94">${e.day?'Dia '+e.day:'Histórico anterior'}</div>`;prev=e.day}
-  hist+=bubble94(e);
+  hist+=bubble94(e===last&&showChoices?{...e,autoReply:true}:e);
  }
  const topics=(chatTopics7[id]||[]).map((t,i)=>button90('bp90topic',esc(t[0]),`data-id="${id}" data-i="${i}" ${state.phone7.topics[id+':'+i+':'+state.episode]?'disabled':''}`)).join('');
  return `<div class="thread94"><div class="bpthreadhead">${face90(id)}<div><b>${name90(id)}</b><small>${romance93().includes(id)?stage(id):'Amizade'}</small></div>${pending?`<small class="pending94">${pending} para responder</small>`:''}</div>

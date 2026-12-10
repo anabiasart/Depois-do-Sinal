@@ -147,7 +147,7 @@ function thread90(id){const d=data90();let h=`<div class="bpthreadhead">${face90
 const feed90=[['mabel',1,'Primeiro dia e já temos assunto para uma temporada inteira. 🌸'],['dante',2,'Ensaio encerrado. O amplificador sobreviveu.'],['soren',2,'O cronograma do festival está atualizado no mural.'],['theo',2,'Treino de hoje: 3 cestas, 1 tropeço. Progresso!'],['ezra',3,'A luz na biblioteca às quatro da tarde merece uma exposição.'],['scarlett',3,'Rumores não são informações. Obrigada.'],['iris',4,'A decoração do festival está quase pronta. Estrelas em todo lugar.'],['valentim',4,'Um ensaio sem plateia às vezes é a melhor apresentação.'],['cecilia',5,'A comissão agradece a colaboração de todos.']];
 
 function feedPanel90(){const d=data90(),v=closet9(state);let posts=feed90.map((p,i)=>({id:'npc'+i,who:p[0],day:p[1],text:p[2],likes:2+i%4})).filter(p=>p.day<=state.episode&&known90(p.who));posts.push(...v.posts.map((p,i)=>({id:'look'+i,who:'me',day:state.episode,text:p.caption||'Meu look de Bellmont ♡',photo:v.photos[p.photo],likes:p.likes||0,comments:p.comments||[]})));return `<div class="bpsection"><h3>BellFeed</h3><p class="bpmuted">O mural dos estudantes. Tudo acontece dentro do jogo.</p><div class="bpactions">${button90('bp90publish','Publicar meu visual')}${button90('bp90app','Meu álbum','data-id="photos"')}</div>${posts.reverse().map(p=>`<article class="bppost"><div class="bpthreadhead">${face90(p.who)}<div><b>${p.who==='me'?esc(state.name):name90(p.who)}</b><small>Dia ${p.day}</small></div></div><p>${esc(p.text)}</p>${p.photo?`<div class="bpfeedart bg9-${['rose','night','garden'].includes(p.photo.bg)?p.photo.bg:'rose'}">${art9(p.photo.look,true)}</div>`:''}<div class="bpactions">${button90('bp90like',(d.likes.includes(p.id)?'♥ ':'♡ ')+(p.likes+(d.likes.includes(p.id)?1:0)),`data-id="${p.id}"`)}${p.who!=='me'?button90('bp90comment','Comentar',`data-id="${p.id}"`):''}</div>${(p.comments||[]).map(c=>`<p class="bpcomment">${esc(c)}</p>`).join('')}${d.comments[p.id]?`<p class="bpcomment">Você: ${esc(d.comments[p.id])}</p>`:''}</article>`).join('')}</div>`}
-phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
+phone7=function(){modalType='phone';seed90();const d=data90();if(app90==='messages'&&chat90&&chat90!=='group'){for(const [i,m] of state.messages.entries())if(m.who===chat90&&liveMessage42(m)&&!waitingFollow94(m)&&!d.read.includes(i))d.read.push(i)}let h='';const count=unread90();const pending=Object.values(d.invites).filter(x=>x.status==='pending').length;const mainApps=['messages','feed','home'];const active=mainApps.includes(app90)?app90:'home';
  const nav=mainApps.map(k=>{const [icon,title]=phoneApps90[k];return `<button class="bpnavbtn" data-act="bp90app" data-id="${k}" aria-pressed="${active===k}"><span aria-hidden="true">${icon}</span>${k==='messages'?'Conversas':title}${k==='messages'&&count?`<em>${count}</em>`:''}</button>`}).join('');
  if(app90==='home')h=`<div class="bphome"><h3>Mais</h3><div class="bpappgrid">${['contacts','invites','photos','agenda','settings'].map(k=>{const [i,t]=phoneApps90[k];return `<button data-act="bp90app" data-id="${k}"><span aria-hidden="true">${i}</span><b>${t}</b>${k==='invites'&&pending?`<em>${pending}</em>`:''}</button>`}).join('')}<button data-act="bp90shop"><span aria-hidden="true">✦</span><b>BellShop</b></button></div></div>`;
 if(app90==='messages')h=chats90();
@@ -201,7 +201,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 if(a==='bp90reply'){
   const m=state.messages[i],
   o=m&&replies90(m.who,m)[j];
-  if(!m||!o||!pending90(m,i)||m.invite90||m.invite5)return;
+  if(!m||!o||m.who!==chat90||!canReply94(m,i)||isTyping95(m.who))return;
   state.replied[i]={
     text:o[0],
     answer:o[1],
@@ -215,8 +215,12 @@ if(a==='bp90reply'){
     state.trust[m.who]+=o[3];
     if(o[5])state.attraction[m.who]=(state.attraction[m.who]||0)+o[5]
   }
-  state.attrs[o[4]]=(state.attrs[o[4]]||0)+1;
-  if(!m.follow90&&!m.day94&&romance93().includes(m.who)&&!d.follow[m.who+':'+state.episode]&&o[2]>0&& !state.messages.some(x=>x.who===m.who&&x.text===phoneData90[m.who].extra[1])){
+  if(o[4])state.attrs[o[4]]=(state.attrs[o[4]]||0)+1;
+  if(o[6] && chatTurn42[o[6]]){
+    const day=roomData11().day;
+    state.messages.push({who:m.who,text:chatTurn42[o[6]].prompt,chapter42:state.episode,day94:day,day90:day,chatTurn94:o[6],fromReply94:i});
+  }
+  if(!m.follow90&&!openingChat42(m.who,m)&&!m.day94&&romance93().includes(m.who)&&!d.follow[m.who+':'+state.episode]&&o[2]>0&& !state.messages.some(x=>x.who===m.who&&x.text===phoneData90[m.who].extra[1])){
     d.follow[m.who+':'+state.episode]=true;
     state.messages.push({
       day94:roomData11().day,who:m.who,text:phoneData90[m.who].extra[1],follow90:true,day90:roomData11().day
