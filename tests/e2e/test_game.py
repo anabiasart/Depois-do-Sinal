@@ -257,6 +257,9 @@ class Bellmont(unittest.TestCase):
         ending = self.page.locator(".main > .ending")
         expect(ending.get_by_role("heading", name="Uma música para dois")).to_be_visible()
         shot = ending.locator(".bloom-memory-pair")
+        edge = shot.locator('.duoboy svg[data-character="dante"] > image')
+        expect(edge).to_have_attribute("filter", re.compile(r"url\(#dante-edge-\d+\)"))
+        expect(shot.locator(".duohero image[filter*='dante-edge']")).to_have_count(0)
         for width, height in [(1189, 850), (390, 844), (320, 568)]:
             self.page.set_viewport_size({"width": width, "height": height})
             pair = shot.locator(".duohero > svg,.duoboy > svg")

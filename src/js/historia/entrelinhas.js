@@ -126,6 +126,26 @@ function showEntrelinhas(sceneId = null) {
     document.querySelector('#modal .panel')?.classList.add('entre-modal');
 }
 
+// Limpa só a franja clara no limite do recorte original do Dante.
+let danteEdgeSerial43 = 0;
+function cleanDanteEdge43(actor) {
+    if (!actor.matches('svg.bloom-full-body[data-character="dante"]')) return;
+    const image = actor.querySelector(':scope > image');
+    if (!image || image.hasAttribute('filter')) return;
+    const id = 'dante-edge-' + (++danteEdgeSerial43);
+    actor.insertAdjacentHTML('afterbegin', `<defs><filter id="${id}" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="inner"/>
+        <feMorphology in="SourceAlpha" operator="erode" radius="5" result="core"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" result="dark"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 3 -10 0 3.15"/>
+        <feComposite in="inner" in2="dark" operator="in" result="darkEdge"/>
+        <feComposite in="core" in2="darkEdge" operator="over" result="cleanMask"/>
+        <feGaussianBlur in="cleanMask" stdDeviation=".5" result="edge"/>
+        <feComposite in="SourceGraphic" in2="edge" operator="in"/>
+    </filter></defs>`);
+    image.setAttribute('filter', 'url(#' + id + ')');
+}
+
 // Os retratos e as artes de corpo inteiro não têm a mesma distância de câmera.
 function frameDialogueActor43(scene) {
     const sprites = scene.querySelectorAll(':scope > .sprite');
@@ -144,6 +164,7 @@ function frameDialogueActor43(scene) {
     actor.style.setProperty('--scene-portrait-ratio', String(cropWidth / crop));
     // Limite discreto em telas grandes: a arte raster original não vira um zoom embaçado.
     actor.style.setProperty('--scene-portrait-limit', Math.round(cropWidth * 1.14) + 'px');
+    cleanDanteEdge43(actor);
     scene.classList.add('bloom-camera-close');
 }
 
@@ -159,6 +180,7 @@ function frameMemoryPair43(scene) {
         const portraitWidth = Math.round(portraitHeight * .8);
         actor.setAttribute('viewBox', [x + (width - portraitWidth) / 2, y, portraitWidth, portraitHeight].join(' '));
         actor.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+        cleanDanteEdge43(actor);
     }
     scene.classList.add('bloom-memory-pair');
 }
