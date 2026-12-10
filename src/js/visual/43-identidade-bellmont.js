@@ -22,22 +22,23 @@ cover = function () {
     const cast = ['dante','soren','theo','ezra','valentim'];
     const moods = ['neutral','neutral','smile','shy','smile'];
     return `<section class="bell-cover bloom-cover">
-        <header class="bell-cover-masthead"><span>UMA HISTÓRIA DE BELLMONT</span><i>TEMPORADA 01</i></header>
+        <header class="bell-cover-masthead"><span>COLÉGIO BELLMONT</span><i>TEMPORADA 01</i></header>
         <div class="bell-cover-visual" aria-hidden="true">
             <div class="bell-cover-bg">${bg('gate')}</div>
             <div class="bell-cast">${cast.map((id,i)=>`<div class="bell-hero bell-hero-${id}">${coverPortrait43(id,moods[i])}</div>`).join('')}</div>
-            <div class="bell-cover-plate"><span>01 / O COLÉGIO</span><span>EDIÇÃO APÓS A AULA</span></div>
         </div>
         <div class="bell-cover-copy">
-            <div class="bell-cover-brand">${bellmontCrest43()}<span>COLÉGIO BELLMONT</span></div>
+            <p class="bell-cover-brand">Drama interativo</p>
             <h1 class="bell-title">${bellmontTitle43()}</h1>
             <p class="bell-cover-line">Há coisas que só descobrimos quando o colégio fica em silêncio.</p>
             <nav class="bell-cover-actions" aria-label="Menu inicial">
                 <button class="primary" data-act="new">Novo jogo <span aria-hidden="true">→</span></button>
                 <button class="soft" data-act="continue" ${saved?'':'disabled'}>Continuar</button>
-                <button class="soft" data-act="cast">Conheça o elenco</button>
-                <button class="soft" data-act="about">Sobre o jogo</button>
-                <button class="soft" data-act="import14">Importar progresso</button>
+                <div class="bell-cover-secondary">
+                    <button class="soft" data-act="cast">Elenco</button>
+                    <button class="soft" data-act="about">Sobre</button>
+                    <button class="soft" data-act="import14">Importar progresso</button>
+                </div>
             </nav>
         </div>
     </section>`;

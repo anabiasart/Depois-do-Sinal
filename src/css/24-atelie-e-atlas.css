@@ -1,12 +1,12 @@
 /* Após a Aula: o Ateliê é um catálogo; a cidade, um atlas de bolso. */
 #modal .panel:is([data-kind="wardrobe"], .mapPanel13) {
-    --studio-ink: #202c41;
-    --studio-blue: #263650;
-    --studio-gold: #f2cf78;
-    --studio-paper: #fff8e8;
-    --studio-line: #ded1b7;
-    --studio-soft: #f4ebd7;
-    --studio-muted: #515b6b;
+    --studio-ink: #223440;
+    --studio-blue: #25394b;
+    --studio-gold: #b9d6d0;
+    --studio-paper: #f4f6f3;
+    --studio-line: #ccd6d3;
+    --studio-soft: #e6eeea;
+    --studio-muted: #4c5f66;
     border-color: var(--studio-line);
     border-radius: 12px;
     background: var(--studio-paper);
@@ -15,11 +15,11 @@
 }
 #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .panelhead {
     background: var(--studio-blue);
-    border-bottom-color: #202c41;
+    border-bottom-color: #223440;
 }
 body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .panelhead h2 { color: var(--studio-paper); }
 body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .panelhead button {
-    background: #344969; border-color: #8090a4; color: #fff8e8; border-radius: 5px;
+    background: #344969; border-color: #8090a4; color: #f4f6f3; border-radius: 5px;
 }
 #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .panelhead button:hover { background: #485d7d; }
 #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .panelhead button:focus-visible { outline-color: var(--studio-gold); }
@@ -31,7 +31,7 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     border: 1px solid var(--studio-line); background: var(--studio-soft); color: var(--studio-ink);
 }
 #modal .panel[data-kind="wardrobe"] .signature83 .fashionmirror9 {
-    background: #fffdf5; border: 1px solid var(--studio-line); border-radius: 9px; padding: 8px;
+    background: #fafbf9; border: 1px solid var(--studio-line); border-radius: 9px; padding: 8px;
 }
 #modal .panel[data-kind="wardrobe"] .signature83 .mirrorart9 {
     height: clamp(220px, 38dvh, 448px);
@@ -50,14 +50,14 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     color: var(--studio-ink); background: var(--studio-soft); border-color: var(--studio-line); border-radius: 5px;
 }
 #modal .panel[data-kind="wardrobe"] :is(.primary,button.soft[aria-pressed="true"]) {
-    background: var(--studio-blue); border-color: var(--studio-blue); color: #fff8e8; border-radius: 5px;
+    background: var(--studio-blue); border-color: var(--studio-blue); color: #f4f6f3; border-radius: 5px;
 }
-#modal .panel[data-kind="wardrobe"] .signature83 .look83 { border-color: var(--studio-line); border-radius: 6px; background: #fffdf6; }
-#modal .panel[data-kind="wardrobe"] .signature83 .look83[aria-pressed="true"] { outline-color: #8d661d; background: #fff5d9; }
+#modal .panel[data-kind="wardrobe"] .signature83 .look83 { border-color: var(--studio-line); border-radius: 6px; background: #fafbf9; }
+#modal .panel[data-kind="wardrobe"] .signature83 .look83[aria-pressed="true"] { outline-color: #567e75; background: #eaf4f0; }
 #modal .panel[data-kind="wardrobe"] .signature83 .look83 > b { color: var(--studio-ink); }
 #modal .panel[data-kind="wardrobe"] .signature83 .look83 > small { color: var(--studio-muted); }
 #modal .panel[data-kind="wardrobe"] .signature83 .look83[aria-pressed="true"] .lookimg83 span { color: var(--studio-ink); background: var(--studio-gold); }
-#modal .panel[data-kind="wardrobe"] .signature83 .acc8.is-equipped { border-color: #ac823e; background: #f8edca; }
+#modal .panel[data-kind="wardrobe"] .signature83 .acc8.is-equipped { border-color: #759a91; background: #e1efe8; }
 @media (min-width: 850px) and (min-height: 720px) {
     #modal .panel[data-kind="wardrobe"] .signature83 .fashionmirror9 { position: sticky; top: 66px; }
 }
@@ -88,15 +88,19 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     background: var(--studio-soft); border: 1px solid var(--studio-line);
     border-radius: 6px; padding: clamp(10px,2vw,18px);
 }
-#modal .mapPanel13 .map13 h3 { font-size: clamp(24px,3.3vw,34px); }
+#modal .mapPanel13 .map13 h3,
+#modal .panel[data-kind="wardrobe"] .signature83 .heading83 h3 {
+    font: 650 clamp(23px,3.3vw,34px)/1.2 system-ui,sans-serif;
+    letter-spacing: -.035em;
+}
 #modal .mapPanel13 .maphead13 p { margin: 4px 0 0; }
 .mapstatus13 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
 .mapstatus13 button { margin-inline-start: 4px; }
 #modal .mapPanel13 .map13 button.soft {
-    color: var(--studio-ink); background: #fffdf6; border-color: var(--studio-line); border-radius: 5px;
+    color: var(--studio-ink); background: #fafbf9; border-color: var(--studio-line); border-radius: 5px;
 }
 #modal .mapPanel13 .map13 button[aria-pressed="true"] {
-    color: #fff8e8; background: var(--studio-blue); border-color: var(--studio-blue);
+    color: #f4f6f3; background: var(--studio-blue); border-color: var(--studio-blue);
 }
 #modal .mapPanel13 .mapcontrols13 button { min-height: 38px; }
 .mapindex13 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin: 8px 0; }
@@ -106,12 +110,12 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
 }
 .mapindex13 button > span { grid-row: 1 / span 2; color: inherit; font: 650 11px ui-monospace,monospace; }
 .mapindex13 button > small { grid-column: 2; opacity: .92; font-size: 11px; }
-#modal .mapPanel13 .mapdetail13 { border-color: var(--studio-line); background: #fffdf6; border-radius: 6px; }
+#modal .mapPanel13 .mapdetail13 { border-color: var(--studio-line); background: #fafbf9; border-radius: 6px; }
 #modal .mapPanel13 .mapdetail13 .primary { background: var(--studio-blue); border-color: var(--studio-blue); color: white; }
 #modal .mapPanel13 .mapdetailbody13 p { font-size: 14px; }
 #modal .mapPanel13 .mapscroll13 { border: 1px solid #aca68d; border-radius: 6px; }
 #modal .mapPanel13 .pin13 { border-color: #817d72; color: var(--studio-ink); }
-#modal .mapPanel13 .pin13[aria-pressed="true"] { color: var(--studio-paper); outline-color: #b9812c; }
+#modal .mapPanel13 .pin13[aria-pressed="true"] { color: var(--studio-paper); outline-color: #62887f; }
 #modal .mapPanel13 .pin13 span { background: var(--studio-blue); }
 #modal .mapPanel13 .pin13[data-here="true"] span { background: #3d6d56; }
 @media (max-width: 740px) { .mapindex13 { grid-template-columns: repeat(2,minmax(0,1fr)); } }

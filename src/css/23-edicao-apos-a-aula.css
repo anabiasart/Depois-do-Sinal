@@ -5,30 +5,30 @@
     place-content: center;
     gap: 12px;
     padding: 20px;
-    background: #182437;
-    color: #fbefd6;
+    background: #151e29;
+    color: #eff5f3;
     text-align: center;
 }
 .bell-startup h1 { margin: 0; font: 400 clamp(32px,6vw,60px)/1.05 Georgia,serif; }
 .bell-startup p { margin: 0; font: 15px/1.45 system-ui,sans-serif; }
 
-/* Após a Aula: azul de caderno, papel quente e amarelo de marca-texto.
+/* Após a Aula: azul grafite, cinza claro e verde mineral.
    O BellPhone conserva a paleta do aparelho, independente da interface do jogo. */
 .bloom-cover.bell-cover,
 .shell12.bell-editorial.bloom-shell,
 body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
-    --edition-night: #182437;
-    --edition-blue: #2c405e;
-    --edition-light: #fbefd6;
-    --edition-yellow: #edc985;
-    --edition-rule: #cfc0a4;
+    --edition-night: #151e29;
+    --edition-blue: #25394b;
+    --edition-light: #eff5f3;
+    --edition-highlight: #b9d6d0;
+    --edition-rule: #bdc9c8;
     --edition-mono: ui-monospace, Consolas, monospace;
-    --bloom-ink: #253347;
-    --bloom-muted: #515b6a;
-    --bloom-paper: #fbf3e4;
-    --bloom-accent: #365175;
-    --bloom-line: #deceb2;
-    --bloom-soft: #f0e5ce;
+    --bloom-ink: #223440;
+    --bloom-muted: #4c5f66;
+    --bloom-paper: #f4f6f3;
+    --bloom-accent: #2d5058;
+    --bloom-line: #ccd6d3;
+    --bloom-soft: #e6eeea;
 }
 
 /* Capa: a composição do elenco é a imagem de uma página, não o fundo do menu. */
@@ -50,11 +50,11 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     gap: 12px;
     min-height: 56px;
     margin-bottom: clamp(18px, 4vh, 52px);
-    border-bottom: 1px solid #f7e3bc44;
+    border-bottom: 1px solid #a7babc42;
     font: 600 11px/1.3 var(--edition-mono);
     letter-spacing: .16em;
 }
-.bell-cover-masthead i { color: var(--edition-yellow); font-style: normal; text-align: right; }
+.bell-cover-masthead i { color: var(--edition-highlight); font-style: normal; text-align: right; }
 .bloom-cover .bell-cover-visual {
     position: relative;
     inset: auto;
@@ -65,8 +65,8 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     min-height: 460px;
     overflow: hidden;
     background: var(--edition-blue);
-    border: 1px solid #f7e3bc77;
-    border-radius: 22px 22px 6px 6px;
+    border: 1px solid #a7babc64;
+    border-radius: 8px;
 }
 .bloom-cover .bell-cover-visual::after {
     z-index: 2;
@@ -75,17 +75,6 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 .bloom-cover .bell-cover-bg { opacity: .85; filter: saturate(.79) brightness(.86); }
 .bloom-cover .bell-cover-bg > .bg { object-fit: cover; }
 .bloom-cover .bell-cast { inset: 7% 2% 4%; }
-.bell-cover-plate {
-    position: absolute;
-    inset: auto 15px 13px;
-    z-index: 3;
-    display: flex;
-    justify-content: space-between;
-    gap: 7px;
-    font: 600 10px/1.4 var(--edition-mono);
-    letter-spacing: .13em;
-    color: var(--edition-light);
-}
 .bloom-cover .bell-cover-copy {
     grid-area: 2 / 1;
     padding: 8px 0 0;
@@ -97,27 +86,29 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     text-align: left;
 }
 .bloom-cover .bell-cover-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-align: left;
-    color: var(--edition-yellow);
-}
-.bloom-cover .bell-cover-brand .bell-crest { display: block; width: 24px; height: 28px; }
-.bloom-cover .bell-cover-brand span { font: 600 11px/1.4 var(--edition-mono); letter-spacing: .15em; }
-.bloom-cover .bell-title {
     display: block;
-    margin: 16px 0 0;
-    font: 400 clamp(54px, 7vw, 108px)/.93 var(--bell-display);
-    letter-spacing: -.07em;
-    color: var(--edition-light);
+    margin: 0;
+    color: var(--edition-highlight);
+    font: 650 11px/1.4 var(--edition-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
 }
-.bloom-cover .bell-title i { color: var(--edition-yellow); font-size: 1.22em; }
+.bloom-cover .bell-title {
+    margin: 12px 0 0;
+    color: var(--edition-light);
+    font: 730 clamp(46px, 6.2vw, 94px)/.94 system-ui,sans-serif;
+    letter-spacing: -.075em;
+}
+.bloom-cover .bell-title i {
+    color: var(--edition-light);
+    font: inherit;
+    letter-spacing: inherit;
+}
 .bloom-cover .bell-cover-line {
-    max-width: 36ch;
-    margin: 18px 0 22px;
-    font: 400 clamp(16px, 1.55vw, 22px)/1.45 var(--bell-script);
-    color: #e1d8c5;
+    max-width: 33ch;
+    margin: 18px 0 24px;
+    font: 400 clamp(15px, 1.4vw, 19px)/1.55 system-ui,sans-serif;
+    color: #bccbcd;
 }
 .bloom-cover .bell-cover-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -137,22 +128,32 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     letter-spacing: normal;
 }
 .bloom-cover .bell-cover-actions .primary {
-    background: var(--edition-yellow);
-    border-color: var(--edition-yellow);
+    background: var(--edition-highlight);
+    border-color: var(--edition-highlight);
     color: var(--edition-night);
 }
-.bloom-cover .bell-cover-actions button:hover:not(:disabled) { background: #ffebba; color: var(--edition-night); }
-.bloom-cover .bell-cover-actions [data-act="import14"] {
+.bloom-cover .bell-cover-actions button:hover:not(:disabled) { background: #d7ebe5; color: var(--edition-night); }
+.bell-cover-secondary {
     grid-column: 1 / -1;
-    justify-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    align-items: center;
+    margin-top: 3px;
+}
+.bloom-cover .bell-cover-secondary button {
     width: auto;
     padding-inline: 0;
-    background: transparent;
+    color: #c7d9d6;
     border-color: transparent;
+    background: transparent;
     text-underline-offset: 4px;
+}
+.bloom-cover .bell-cover-secondary button:hover:not(:disabled) {
+    color: white;
+    background: transparent;
     text-decoration: underline;
 }
-.bloom-cover .bell-cover-actions [data-act="import14"]:hover { background: transparent; color: var(--edition-yellow); }
 
 /* Jogo: moldura fixa em torno da janela de cena, uma faixa de leitura abaixo. */
 .shell12.bell-editorial.bloom-shell,
@@ -160,25 +161,34 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 .shell12.bell-editorial.bloom-shell > :is(.top, .bloom-mobile-nav) {
     background: var(--edition-night);
     color: var(--edition-light);
-    border-color: #eedbb147;
+    border-color: #a7babc49;
 }
 .shell12.bell-editorial.bloom-shell > .top { padding-inline: clamp(12px, 2.4vw, 34px); }
+.bloom-shell .top .brand { font: 650 clamp(16px, 1.5vw, 22px)/1.3 system-ui,sans-serif; letter-spacing: -.035em; }
 .bloom-shell .top .brand,
 .bloom-shell .top .sub { color: var(--edition-light); }
 .bloom-shell .top :is(.dateBadge12, .coins12) {
     background: var(--edition-blue); color: var(--edition-light);
-    border-color: #eedbb147;
+    border-color: #a7babc49;
 }
-.bloom-shell .top .dateBadge12 small { color: #e8d7b1; }
+.bloom-shell .top .dateBadge12 small { color: #c2d2d1; }
+.bloom-shell .top button[data-act="fullscreen12"] {
+    color: var(--edition-light);
+    background: transparent;
+    border: 1px solid #a7babc64;
+    border-radius: 5px;
+    box-shadow: none;
+}
+.bloom-shell .top button[data-act="fullscreen12"]:is(:hover,:focus-visible) { background: var(--edition-blue); }
 .shell12.bell-editorial.bloom-shell .rail12 .nav button,
 .shell12.bell-editorial.bloom-shell > .bloom-mobile-nav button,
 .bloom-shell .bell-nav-more summary,
 .bloom-shell .bell-nav-icon { color: var(--edition-light); }
 .shell12.bell-editorial.bloom-shell .rail12 .nav button:is(:hover,:focus-visible) { background: var(--edition-blue); color: white; }
-.bloom-shell .bell-top-dropdown { background: var(--edition-night); border-color: #eedbb147; }
+.bloom-shell .bell-top-dropdown { background: var(--edition-night); border-color: #a7babc49; }
 .shell12.bell-editorial.bloom-shell .rail12 .nav .bell-phone-shortcut,
 .shell12.bell-editorial.bloom-shell .bloom-mobile-nav .bell-phone-shortcut {
-    background: var(--edition-yellow);
+    background: var(--edition-highlight);
     color: var(--edition-night);
     border-radius: 6px;
 }
@@ -186,7 +196,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 .shell12.bell-editorial.bloom-shell .main {
     padding: 8px clamp(12px, 2.4vw, 34px) clamp(12px, 2vw, 24px);
 }
-.bloom-shell .main > .episode, .bloom-shell .main > .episode span { color: #ecdbb8; }
+.bloom-shell .main > .episode, .bloom-shell .main > .episode span { color: #bbd0ce; }
 .bloom-shell .main > .episode {
     max-width: 1500px;
     width: 100%;
@@ -197,8 +207,8 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 }
 .shell12.bell-editorial.bloom-shell .main > .bloom-stage {
     background: var(--bloom-paper);
-    border: 1px solid #bda98692;
-    border-radius: 14px 14px 5px 5px;
+    border: 1px solid #a4b3b787;
+    border-radius: 7px;
 }
 .bloom-shell .bloom-stage .scene::before {
     background: linear-gradient(90deg, #17273a4a, transparent 24%, transparent 76%, #17273a4a);
@@ -218,7 +228,7 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     align-items: center;
     gap: 9px;
     width: fit-content;
-    color: #2d466b;
+    color: #2d5058;
     font: 700 13px/1.25 var(--edition-mono);
     letter-spacing: .06em;
 }
@@ -227,34 +237,30 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
     position: static;
     flex: 0 0 15px;
     width: 15px; height: 3px;
-    background: #9c722f;
+    background: #50867c;
 }
 .bloom-shell .bloom-stage .dialog p {
     max-width: 78ch;
-    font-size: clamp(17px, 1.5vw, 22px);
-    line-height: 1.48;
+    font: 450 clamp(16px, 1.35vw, 20px)/1.58 system-ui,sans-serif;
     margin: 8px 0;
 }
 .bloom-shell .bloom-stage .choice {
     display: flex; align-items: center; gap: 10px;
     min-height: 44px;
-    background: #fffaf0;
+    background: #fafbf9;
     border: 1px solid var(--edition-rule);
     border-radius: 5px;
     color: var(--bloom-ink);
 }
-.bloom-shell .bloom-stage .choice::before {
-    content: "";
-    flex: 0 0 6px;
-    height: 6px;
-    transform: rotate(45deg);
-    background: #7c5a24;
+.bloom-shell .bloom-stage .choice::before { content: none; }
+.bloom-shell .bloom-stage .choice:is(:hover,:focus-visible) {
+    background: #deebe5;
+    border-color: #6a918a;
 }
-.bloom-shell .bloom-stage .choice:is(:hover,:focus-visible) { background: #f6e5c2; border-color: #a98652; }
 .bloom-shell .bloom-controls .primary { min-height: 44px; border-radius: 6px; background: var(--edition-blue); }
 .bloom-shell .bloom-controls .soft { border-radius: 6px; background: var(--bloom-soft); }
 .bloom-shell :is(.rail12,.bloom-mobile-nav) button:focus-visible,
-.bloom-shell .bell-nav-more summary:focus-visible { outline: 2px solid var(--edition-yellow); outline-offset: -2px; }
+.bloom-shell .bell-nav-more summary:focus-visible { outline: 2px solid var(--edition-highlight); outline-offset: -2px; }
 .bloom-shell .main > .map { border-radius: 8px; }
 body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) .panelhead :is(h2,button) { color: var(--bloom-ink); }
 
@@ -263,15 +269,13 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) .panelhead :is(h2,b
     .bell-cover-masthead { grid-area: 1 / 1; min-height: 38px; margin-bottom: 10px; font-size: 10px; letter-spacing: .07em; }
     .bloom-cover .bell-cover-visual {
         grid-area: 2 / 1;
-        height: clamp(145px, 47vw, 310px);
+        height: clamp(165px, 52vw, 360px);
         min-height: 0;
-        border-radius: 13px 13px 4px 4px;
+        border-radius: 6px;
     }
     .bloom-cover .bell-cast { inset: 0 0 4%; }
-    .bell-cover-plate { inset: auto 9px 7px; font-size: 9px; }
     .bloom-cover .bell-cover-copy { grid-area: 3 / 1; margin: 13px auto 0; padding: 0; }
-    .bloom-cover .bell-cover-brand .bell-crest { width: 18px; height: 21px; }
-    .bloom-cover .bell-title { font-size: clamp(41px, 10vw, 72px); line-height: .99; margin-top: 8px; }
+    .bloom-cover .bell-title { font-size: clamp(36px, 9vw, 72px); line-height: .99; margin-top: 8px; }
     .bloom-cover .bell-title :is(span,i) { display: inline; }
     .bloom-cover .bell-title i { margin-inline-start: 0; }
     .bloom-cover .bell-cover-line { margin: 9px 0 13px; }
