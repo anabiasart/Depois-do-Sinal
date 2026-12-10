@@ -1,7 +1,7 @@
-/* Plano próximo só nas conversas de um personagem. A arte não passa por
+/* Plano próximo nos diálogos e nas cenas finais de um personagem. A arte não passa por
    sombra, escala transformada ou desfoque do fundo. */
-.bloom-shell .bloom-stage .scene.bloom-camera-close { container-type: size; }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite:has(> .anime-sprite) {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close { container-type: size; }
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .sprite:has(> .anime-sprite) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -13,7 +13,7 @@
     filter: none;
     animation: none;
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite > .anime-sprite {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .sprite > .anime-sprite {
     display: block;
     aspect-ratio: var(--scene-portrait-ratio);
     width: min(96cqw, calc((100cqh - 8px) * var(--scene-portrait-ratio)), var(--scene-portrait-limit)) !important;
@@ -25,10 +25,10 @@
     image-rendering: auto;
     overflow: hidden;
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .bg {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .bg {
     filter: brightness(.86) saturate(.86);
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
     filter: brightness(.73) saturate(.8);
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close .petals { z-index: 1; }
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close .petals { z-index: 1; }

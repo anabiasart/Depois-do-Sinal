@@ -209,6 +209,8 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 }
 .bloom-shell .bloom-stage .speaker::before {
     content: "";
+    position: static;
+    flex: 0 0 15px;
     width: 15px; height: 3px;
     background: #a17428;
 }

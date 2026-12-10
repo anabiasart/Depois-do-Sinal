@@ -235,6 +235,50 @@ class Bellmont(unittest.TestCase):
         expect(case).to_contain_text("CASO ENCERRADO")
         expect(case).to_contain_text("falei com ela no privado")
 
+    def test_episode_three_summary_and_raven_invitation(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.new_game()
+        self.page.evaluate("""() => {
+            state.episode = 3;
+            state.node = 'e3ending';
+            state.loc = 'library';
+            state.ending3 = 'soren';
+            state.gallery3 = ['soren'];
+            state.raven93.step = 0;
+            render();
+        }""")
+        invite = self.page.locator(".raven-invite93")
+        expect(invite).to_contain_text("Conheça Raven")
+        self.assertEqual(self.page.locator(".bloom-stage .speaker").evaluate(
+            "(el) => getComputedStyle(el, '::before').position"), "static")
+        self.action("next").click()
+        self.action("next").click()
+        end = self.page.locator(".main > .ending")
+        contrast = """el => {
+            const surface = el.closest('.ending,.raven-invite93');
+            const luminance = value => {
+                const channels = value.match(/[0-9.]+/g).slice(0, 3)
+                    .map(n => Number(n) / 255)
+                    .map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
+                return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+            };
+            const fg = luminance(getComputedStyle(el).color), bg = luminance(getComputedStyle(surface).backgroundColor);
+            return (Math.max(fg,bg) + .05) / (Math.min(fg,bg) + .05);
+        }"""
+        for width, height in [(1882, 900), (390, 844), (320, 568)]:
+            self.page.set_viewport_size({"width": width, "height": height})
+            expect(end.get_by_role("heading", name="Entre páginas")).to_be_visible()
+            expect(end.locator(".bloom-camera-close .sprite svg")).to_be_visible()
+            self.assertGreaterEqual(end.locator("p").first.evaluate(contrast), 4.5)
+            self.assertGreaterEqual(invite.locator("p").evaluate(contrast), 4.5)
+            self.assertTrue(self.page.locator(".main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"))
+        self.action("ravenmeet93").click()
+        expect(self.page.locator('#modal [data-kind="raven93"]')).to_be_visible()
+        self.page.locator("#modal .close").click()
+        expect(end.get_by_role("heading", name="Entre páginas")).to_be_visible()
+        self.action("episode4").click()
+        self.assertEqual(self.save()["episode"], 4)
+
     def test_dialogue_camera_keeps_original_character_art(self):
         self.page.emulate_media(reduced_motion="reduce")
         self.new_game()

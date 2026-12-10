@@ -5441,6 +5441,8 @@ body:has(.bloom-shell) #modal .overlay:not(.phone-overlay40) {
 }
 .bloom-shell .bloom-stage .speaker::before {
     content: "";
+    position: static;
+    flex: 0 0 15px;
     width: 15px; height: 3px;
     background: #a17428;
 }
@@ -5627,10 +5629,10 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     #modal .mapPanel13 .mapscroll13 { max-height: 220px; }
 }
 
-/* Plano próximo só nas conversas de um personagem. A arte não passa por
+/* Plano próximo nos diálogos e nas cenas finais de um personagem. A arte não passa por
    sombra, escala transformada ou desfoque do fundo. */
-.bloom-shell .bloom-stage .scene.bloom-camera-close { container-type: size; }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite:has(> .anime-sprite) {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close { container-type: size; }
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .sprite:has(> .anime-sprite) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -5642,7 +5644,7 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     filter: none;
     animation: none;
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .sprite > .anime-sprite {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .sprite > .anime-sprite {
     display: block;
     aspect-ratio: var(--scene-portrait-ratio);
     width: min(96cqw, calc((100cqh - 8px) * var(--scene-portrait-ratio)), var(--scene-portrait-limit)) !important;
@@ -5654,10 +5656,80 @@ body:has(.bloom-shell) #modal .panel:is([data-kind="wardrobe"], .mapPanel13) .pa
     image-rendering: auto;
     overflow: hidden;
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close > .bg {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close > .bg {
     filter: brightness(.86) saturate(.86);
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close[data-bloom-light="night"] > .bg {
     filter: brightness(.73) saturate(.8);
 }
-.bloom-shell .bloom-stage .scene.bloom-camera-close .petals { z-index: 1; }
+.bloom-shell :is(.bloom-stage,.ending) .scene.bloom-camera-close .petals { z-index: 1; }
+
+/* O fim do episódio e os convites usam tinta escura sobre papel, como os diálogos. */
+.bloom-shell .main > :is(.ending,.raven-invite93) {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: min(100%, 1000px);
+    margin-inline: auto;
+    background: var(--bloom-paper);
+    color: var(--bloom-ink);
+    border: 1px solid var(--bloom-line);
+    border-radius: 8px;
+}
+.bloom-shell .main > .ending {
+    padding: clamp(18px, 3vw, 38px);
+}
+.bloom-shell .ending h2 {
+    margin: .38em 0 .55em;
+    font: 400 clamp(30px, 4vw, 48px)/1.12 Georgia,serif;
+    color: var(--bloom-ink);
+}
+.bloom-shell .ending p { color: var(--bloom-ink); }
+.bloom-shell .ending :is(.hint,.tag) { color: var(--bloom-muted); }
+.bloom-shell .ending > .scene {
+    border: 1px solid var(--bloom-line);
+    box-shadow: none;
+}
+.bloom-shell .ending p:has(> button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+.bloom-shell .main > .raven-invite93 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 12px clamp(12px, 2.4vw, 24px);
+    margin-top: 10px;
+    background: var(--bloom-soft);
+}
+.bloom-shell .raven-invite-kicker93 {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--bloom-muted);
+    font: 650 10px/1.4 var(--edition-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.bloom-shell .raven-invite93 b { font: 500 21px/1.15 Georgia,serif; }
+.bloom-shell .raven-invite93 p { margin: 4px 0 0; font-size: 14px; color: var(--bloom-muted); }
+.bloom-shell .main :is(.ending,.raven-invite93) button {
+    min-height: 44px;
+    margin: 0;
+    border-radius: 6px;
+    box-shadow: none;
+}
+.bloom-shell .main .ending button.primary[data-act^="episode"],
+.bloom-shell .main .raven-invite93 button {
+    color: #fff8e8;
+    background: var(--edition-blue);
+    border: 1px solid var(--edition-blue);
+}
+.bloom-shell .main .ending button:is(.soft,.primary[data-act="gallery"]) {
+    color: var(--bloom-ink);
+    background: var(--bloom-soft);
+    border: 1px solid var(--bloom-line);
+}
+.bloom-shell .main :is(.ending,.raven-invite93) button:hover { filter: brightness(.93); }

@@ -186,6 +186,8 @@ function renderEntrelinhasIdentity(app) {
     }
     app.querySelector(':scope > .layout')?.before(quick);
 
+    const endingArt = main.querySelector(':scope > .ending > .scene');
+    if (endingArt) frameDialogueActor43(endingArt);
     const scene = main.querySelector(':scope > .scene');
     const dialog = main.querySelector(':scope > .dialog');
     if (!scene || !dialog) return;
